@@ -1,4 +1,4 @@
-/* Suno prompt viewer. Data is decrypted by the gallery deployment service worker. */
+/* Suno prompt viewer. The song collection is loaded locally from data/songs.js. */
 (function () {
   'use strict';
 
@@ -186,7 +186,7 @@
       document.getElementById('protected-content').hidden = false;
       status.hidden = true;
     } else {
-      status.textContent = 'The collection is unavailable. Open this page from the unlocked encrypted gallery.';
+      status.textContent = 'The collection could not be loaded. Check that data/songs.js is available.';
     }
     searchEl.addEventListener('input', function () { state.q = searchEl.value; applyFilter(); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-set-ui]'), function (b) {

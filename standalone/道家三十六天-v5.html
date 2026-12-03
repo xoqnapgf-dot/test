@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+!(function(j,a,g){j.__itrace_conf = {bid: 'f43basl8-6nqu7l3w',rel: '0.0.1', spa: true, uid: '', plugins:['jserror','interface','perf','resource','flow','blank']};var b = a.createElement("script");var d = a.getElementsByTagName("script")[0];b.type = "text/javascript";b.crossorigin = true;b.async = true;b.onload = function(){j.__itrace && j.__itrace.setReady()};d.parentNode.insertBefore(b,d);b.src = g})(window, document, "https://g.alicdn.com/woodpeckerx/itrace-next/itrace.iife.js")
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="道家三十六重天全景巡礼：玄青鎏金，一重天一场景，自欲界直上大罗">
+<title>道家三十六天 · 大罗天</title>
+<style>
+/* SECTION: base */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+:root{
+  --gold:#d9b26a;
+  --gold-lt:#f4dfa8;
+  --gold-dim:rgba(217,178,106,.38);
+  --seal:#b03a26;
+  --kai:"Kaiti SC","STKaiti",KaiTi,"Noto Serif SC",serif;
+  --song:"Noto Serif SC","Songti SC","STSong",SimSun,serif;
+}
+body{
+  background:#04060d;color:#ece7db;overflow-x:hidden;line-height:1.85;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+}
+.serif{font-family:var(--song)}
+button{font-family:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px;width:100%}
+
+/* SECTION: sky layers */
+.nebula{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(1000px 620px at 16% 10%,rgba(70,92,220,.12),transparent 66%),
+   radial-gradient(900px 600px at 86% 32%,rgba(217,178,106,.06),transparent 64%),
+   radial-gradient(1100px 700px at 50% 90%,rgba(96,200,170,.06),transparent 70%)}
+.stars{position:fixed;inset:0;z-index:1;pointer-events:none;will-change:transform}
+.stars i{position:absolute;top:0;left:0;border-radius:50%}
+#starsA i{width:1.4px;height:1.4px}
+#starsB i{width:2.4px;height:2.4px}
+.grain{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+.vig{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 58%,rgba(2,3,8,.55) 100%)}
+
+/* SECTION: canvas + topline */
+#qi{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.9}
+.topline{position:fixed;top:0;left:0;right:0;height:3px;z-index:76;background:rgba(255,255,255,.05)}
+.topline i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e05a3a,#5cd6ba,#8ca0ff,#ffce68,#96eed0,#fff3d6)}
+
+/* SECTION: pill */
+.pill{
+  position:fixed;top:calc(14px + env(safe-area-inset-top));right:12px;z-index:70;
+  display:flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--gold-dim);background:rgba(8,10,18,.78);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 4px 22px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.03);
+  opacity:0;transform:translateY(-10px);transition:opacity .45s,transform .45s;color:#ece7db;font-size:13px;letter-spacing:.05em;
+}
+.pill.show{opacity:1;transform:none}
+.pill b{color:var(--gold-lt);font-weight:600;white-space:nowrap;font-family:var(--song)}
+.pill span{white-space:nowrap;max-width:8.5em;overflow:hidden;text-overflow:ellipsis;font-family:var(--song)}
+.pill em{font-style:normal;font-size:10px;color:var(--gold);letter-spacing:.24em;border-left:1px solid var(--gold-dim);padding-left:9px}
+
+/* SECTION: hero */
+.hero{
+  position:relative;z-index:3;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:80px 20px 150px;overflow:hidden;
+}
+.hero-moon{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:min(64vw,350px);aspect-ratio:1;border-radius:50%;z-index:0;
+  background:radial-gradient(circle at 42% 38%,rgba(255,246,218,.85),rgba(255,238,192,.3) 40%,rgba(255,232,176,.08) 64%,transparent 72%);
+  filter:blur(1px);opacity:.55;animation:moon 9s ease-in-out infinite alternate}
+@keyframes moon{from{opacity:.42}to{opacity:.66}}
+.mtn{position:absolute;left:-6%;right:-6%;bottom:-2px;z-index:1;pointer-events:none;will-change:transform}
+.mtn svg{display:block;width:112%;height:auto}
+.hero-beam{position:absolute;left:50%;bottom:-12%;width:min(150vw,900px);height:80%;transform:translateX(-50%);pointer-events:none;z-index:1;
+  background:linear-gradient(0deg,rgba(255,220,160,.15),rgba(255,220,160,.04) 55%,transparent);
+  clip-path:polygon(44% 100%,56% 100%,80% 0,20% 0);filter:blur(7px);animation:beam 7s ease-in-out infinite alternate}
+@keyframes beam{from{opacity:.45}to{opacity:1}}
+.hero-ring{position:absolute;left:50%;top:46%;width:min(82vw,450px);height:min(82vw,450px);transform:translate(-50%,-50%);opacity:.4;z-index:1}
+.hero-ring svg{width:100%;height:100%;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-couplet{position:absolute;top:46%;transform:translateY(-50%);writing-mode:vertical-rl;letter-spacing:.7em;font-family:var(--kai);font-size:15px;color:rgba(217,178,106,.42);display:none;z-index:2}
+.hero-couplet.l{left:5%}.hero-couplet.r{right:5%}
+@media(min-width:780px){.hero-couplet{display:block}}
+.hero>*:not(.hero-moon):not(.mtn):not(.hero-beam):not(.hero-ring):not(.hero-cloud){position:relative;z-index:3}
+.hero-kicker{font-size:12.5px;letter-spacing:.66em;text-indent:.66em;color:var(--gold);margin-bottom:18px}
+.hero-kicker::before,.hero-kicker::after{content:"✦";margin:0 14px;font-size:9px;opacity:.7;letter-spacing:0}
+.hero-title{
+  font-family:var(--song);font-weight:700;
+  font-size:clamp(70px,22vw,158px);line-height:1.1;letter-spacing:.14em;
+  background:linear-gradient(180deg,#fff8e2 6%,#eed49b 48%,#a5793a 94%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 30px rgba(255,214,140,.22));
+}
+.hero-seal{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;margin-left:14px;vertical-align:14px;
+  border-radius:9px;background:linear-gradient(158deg,#c04630,#7e1f12);color:#ffe9d2;font-family:var(--kai);font-size:30px;font-weight:700;
+  transform:rotate(-6deg);box-shadow:0 4px 18px rgba(176,58,38,.45),inset 0 0 0 2px rgba(255,226,200,.4)}
+.hero-sub{margin-top:22px;font-size:14.5px;color:#c9c2b2;letter-spacing:.2em;font-family:var(--kai)}
+.hero-quote{margin-top:30px;padding:16px 26px;border-top:1px solid var(--gold-dim);border-bottom:1px solid var(--gold-dim);font-size:13.5px;color:#a89f8d;line-height:2.2;font-family:var(--kai)}
+.hero-quote i{font-style:normal;color:#7c7466;font-size:12px}
+.hero-go{
+  margin-top:44px;min-height:56px;padding:15px 52px;border-radius:999px;cursor:pointer;position:relative;overflow:hidden;
+  border:1px solid rgba(244,223,168,.55);color:#241a08;font-size:16.5px;font-weight:700;letter-spacing:.34em;text-indent:.34em;font-family:var(--song);
+  background:linear-gradient(180deg,#f6e3b0,#d9b26a 60%,#b98f45);
+  box-shadow:0 8px 34px rgba(217,178,106,.3),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .25s,box-shadow .25s;
+}
+.hero-go:active{transform:scale(.96)}
+@media(hover:hover){.hero-go:hover{box-shadow:0 10px 44px rgba(244,223,168,.45),inset 0 1px 0 rgba(255,255,255,.6)}}
+.hero-go::after{content:"";position:absolute;top:0;left:-70%;width:44%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-22deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%{left:-70%}48%,100%{left:140%}}
+.hero-cloud{position:absolute;bottom:34px;pointer-events:none;opacity:.5;z-index:2;color:var(--gold)}
+.hero-cloud svg{display:block}
+.hero-cloud.c1{left:-4%;width:46%;animation:drift 26s ease-in-out infinite alternate}
+.hero-cloud.c2{right:-6%;width:40%;animation:drift 34s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(7%)}}
+.hero-scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:10.5px;letter-spacing:.44em;color:#7c7466;animation:floaty 2.6s ease-in-out infinite;z-index:3}
+@keyframes floaty{0%,100%{transform:translate(-50%,0);opacity:.55}50%{transform:translate(-50%,7px);opacity:1}}
+
+/* SECTION: overview */
+.overview{position:relative;z-index:3;padding:96px 0 70px}
+.ov-title{font-family:var(--song);font-size:clamp(28px,6.4vw,38px);letter-spacing:.2em;text-align:center;
+  background:linear-gradient(180deg,#fff4d6,#d9b26a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-text{margin-top:24px;font-size:14.5px;color:#b3ac9c;text-align:justify}
+.ov-text b{color:var(--gold-lt);font-weight:600}
+.ov-stats{display:flex;justify-content:center;gap:12px;margin-top:32px}
+.stat{flex:1;max-width:156px;padding:16px 8px;border-radius:6px;text-align:center;position:relative;
+  border:1px solid var(--gold-dim);background:linear-gradient(170deg,rgba(217,178,106,.08),rgba(217,178,106,.015))}
+.stat::before,.stat::after{content:"";position:absolute;width:10px;height:10px;border:1px solid var(--gold);opacity:.65}
+.stat::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.stat::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.stat b{display:block;font-size:32px;font-family:var(--song);color:var(--gold-lt);font-weight:700;text-shadow:0 0 20px rgba(217,178,106,.35)}
+.stat span{font-size:11px;color:#8f8878;letter-spacing:.22em}
+.tower{display:flex;flex-direction:column;gap:8px;margin-top:38px}
+.band{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 18px;border-radius:8px;border:1px solid var(--line);cursor:pointer;color:#ece7db;text-align:left;position:relative;overflow:hidden;
+  background:linear-gradient(90deg,var(--bg1),var(--bg2));
+  transition:transform .2s,filter .2s,box-shadow .3s;-webkit-tap-highlight-color:transparent;
+}
+.band::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.band:active{transform:scale(.985);filter:brightness(1.25)}
+.band b{font-family:var(--song);font-size:16.5px;letter-spacing:.14em;color:var(--acc);font-weight:700;white-space:nowrap;margin-left:8px}
+.band span{flex:1;font-size:11.5px;color:#b3ac9c;letter-spacing:.06em;text-align:center}
+.band em{font-style:normal;font-size:11px;color:#8f8878;white-space:nowrap;letter-spacing:.1em}
+.ov-tip{margin-top:18px;text-align:center;font-size:12px;color:#7c7466;letter-spacing:.12em}
+
+/* SECTION: cloud divider */
+.cloud-div{position:relative;z-index:3;color:var(--gold);opacity:.5;margin:26px auto -18px;max-width:760px;padding:0 24px}
+.cloud-div svg{width:100%;height:34px;display:block}
+
+/* SECTION: ornament */
+.orn{display:flex;align-items:center;gap:14px;margin:24px auto 0;max-width:430px}
+.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--oline,var(--gold-dim)))}
+.orn i:last-child{background:linear-gradient(90deg,var(--oline,var(--gold-dim)),transparent)}
+.orn b{color:var(--oacc,var(--gold));font-size:11px;font-weight:400;letter-spacing:.3em}
+
+/* SECTION: gates */
+.gate{position:relative;z-index:3;padding:96px 0 44px;text-align:center;overflow:hidden;
+  background:radial-gradient(880px 520px at 50% 0%,var(--gsoft),transparent 74%)}
+.g-emblem{width:78px;height:78px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;border-radius:50%;position:relative;
+  border:1px solid var(--gline);background:radial-gradient(circle at 50% 34%,var(--gglow),transparent 76%);
+  box-shadow:0 0 40px var(--gglow), inset 0 0 18px rgba(0,0,0,.4);animation:emblem 5s ease-in-out infinite}
+.g-emblem::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed var(--gline);animation:spin 40s linear infinite}
+@keyframes emblem{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.g-emblem svg{width:36px;height:36px;stroke:var(--gacc);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.g-no{font-size:12px;letter-spacing:.54em;text-indent:.54em;color:var(--gacc);opacity:.95;font-family:var(--kai)}
+.g-title{margin-top:12px;font-family:var(--song);font-size:clamp(36px,9vw,54px);letter-spacing:.24em;color:#f5efe0;font-weight:700;text-shadow:0 0 40px var(--gglow)}
+.g-sub{margin-top:10px;font-size:13.5px;color:#b3ac9c;letter-spacing:.28em;font-family:var(--kai)}
+.g-quote{margin:30px auto 0;max-width:620px;padding:18px 22px;font-size:15px;color:#ddd4bf;line-height:2.2;font-family:var(--kai);
+  border-top:1px solid var(--gline);border-bottom:1px solid var(--gline)}
+.g-quote i{display:block;font-style:normal;margin-top:8px;font-size:12px;color:#8f8878;letter-spacing:.16em;font-family:inherit}
+.g-prose{margin:26px auto 0;max-width:700px;padding:24px 24px;border-radius:8px;border:1px solid var(--gline);position:relative;
+  background:linear-gradient(168deg,rgba(255,255,255,.05),rgba(255,255,255,.012));font-size:14.5px;color:#cfc7b4;text-align:justify}
+.g-prose::before,.g-prose::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold);opacity:.55}
+.g-prose::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.g-prose::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.g-prose b{color:var(--gacc);font-weight:600}
+.g-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.g-fact{padding:9px 18px;border-radius:999px;border:1px solid var(--gline);background:rgba(255,255,255,.03);font-size:12.5px;color:#cfc7b4;letter-spacing:.08em}
+.g-fact b{color:var(--gacc);font-weight:600;margin-right:5px;font-family:var(--song)}
+
+/* SECTION: heaven scenes */
+.heaven{position:relative;z-index:3;min-height:92svh;display:flex;align-items:center;padding:88px 0;overflow:hidden;
+  background:
+   radial-gradient(920px 540px at 50% 0%,var(--hsoft),transparent 72%),
+   radial-gradient(700px 440px at 90% 100%,var(--hsoft2),transparent 70%)}
+.h-glyph{position:absolute;right:-3%;top:5%;font-family:var(--song);font-weight:700;line-height:1;
+  font-size:clamp(210px,58vw,440px);color:var(--hacc);opacity:.06;pointer-events:none;user-select:none;text-shadow:0 0 60px var(--hglow)}
+.deco{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.p-ember{position:absolute;bottom:-12px;border-radius:50%;background:var(--hacc);filter:blur(.6px);opacity:0;animation:ember 9s linear infinite}
+@keyframes ember{0%{transform:translateY(0);opacity:0}12%{opacity:.85}88%{opacity:.2}100%{transform:translateY(-78vh);opacity:0}}
+.p-mist{position:absolute;width:64%;height:120px;border-radius:50%;background:radial-gradient(closest-side,var(--hsoft),transparent 74%);filter:blur(18px);animation:mist 18s ease-in-out infinite alternate}
+@keyframes mist{from{transform:translateX(-9%)}to{transform:translateX(11%)}}
+.p-ring{position:absolute;left:50%;top:22%;border:1px solid var(--hline);border-radius:50%;transform:translate(-50%,-50%);animation:ringpulse 8s ease-in-out infinite}
+@keyframes ringpulse{0%,100%{opacity:.13;transform:translate(-50%,-50%) scale(.94)}50%{opacity:.5;transform:translate(-50%,-50%) scale(1.05)}}
+.p-mote{position:absolute;border-radius:50%;background:var(--hacc);filter:blur(.4px);opacity:0;animation:mote 12s ease-in-out infinite}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}18%{opacity:.85}82%{opacity:.25}100%{transform:translate(26px,-60vh);opacity:0}}
+.p-orb{position:absolute;border-radius:50%;background:radial-gradient(circle,var(--hglow),transparent 70%);filter:blur(7px);animation:orb 10s ease-in-out infinite alternate}
+@keyframes orb{from{transform:translateY(0) scale(.96);opacity:.5}to{transform:translateY(-28px) scale(1.07);opacity:.95}}
+
+/* SECTION: heaven inner */
+.h-inner>*{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease}
+.heaven.in .h-inner>*{opacity:1;transform:none}
+.heaven.in .h-inner>*:nth-child(2){transition-delay:.09s}
+.heaven.in .h-inner>*:nth-child(3){transition-delay:.18s}
+.heaven.in .h-inner>*:nth-child(4){transition-delay:.27s}
+.h-head{display:flex;align-items:flex-start;gap:18px}
+.h-sigil{position:relative;flex:none;width:84px;height:84px;color:var(--hacc);filter:drop-shadow(0 0 18px var(--hglow))}
+@media(min-width:560px){.h-sigil{width:100px;height:100px}}
+.h-sigil::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px dashed var(--hline);animation:spin 34s linear infinite}
+.h-sigil svg{width:100%;height:100%;display:block}
+.h-titles{flex:1;min-width:0}
+.h-ord{font-size:12px;letter-spacing:.34em;color:var(--hacc);font-family:var(--kai)}
+.h-nameRow{display:flex;align-items:center;gap:14px;margin-top:4px;flex-wrap:wrap}
+.h-name{font-family:var(--song);font-size:clamp(36px,9.2vw,58px);letter-spacing:.08em;font-weight:700;line-height:1.28;
+  background:linear-gradient(180deg,#fff8e4 10%,#eed59e 52%,#b1854a 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 22px var(--hglow))}
+.sealstamp{flex:none;width:40px;height:40px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(158deg,#c04630,#7e1f12);color:#ffe9d2;font-family:var(--kai);font-size:15px;font-weight:700;
+  writing-mode:vertical-rl;letter-spacing:2px;line-height:1;
+  transform:rotate(-5deg);box-shadow:0 3px 14px rgba(176,58,38,.4),inset 0 0 0 1.5px rgba(255,226,200,.4)}
+.brush{display:block;width:min(330px,84%);height:10px;margin-top:2px;color:var(--hacc);opacity:.75}
+.brush svg{width:100%;height:100%;display:block}
+.h-tag{margin-top:10px;font-size:13px;color:#b3ac9c;letter-spacing:.26em;font-family:var(--kai)}
+.h-alias{margin-top:4px;font-size:12px;color:#8f8878;letter-spacing:.08em}
+.h-plaque{flex:none;writing-mode:vertical-rl;font-size:11.5px;letter-spacing:.42em;color:var(--hacc);font-family:var(--kai);
+  border:1px solid var(--hline);padding:12px 7px;border-radius:5px;background:rgba(4,6,13,.4);box-shadow:inset 0 0 14px rgba(0,0,0,.4)}
+@media(max-width:430px){.h-plaque{display:none}}
+
+/* layout variant: centered (无色界) */
+.layout-center .h-head{flex-direction:column;align-items:center;text-align:center;gap:14px}
+.layout-center .h-nameRow{justify-content:center}
+.layout-center .brush{margin:4px auto 0}
+.layout-center .h-plaque{display:none}
+
+/* ladder */
+.h-ladder{margin-top:32px;padding:16px 16px 13px;border-radius:8px;border:1px solid var(--hline);position:relative;
+  background:linear-gradient(168deg,rgba(10,13,24,.66),rgba(6,8,16,.5));backdrop-filter:blur(4px)}
+.h-ladder::before,.h-ladder::after{content:"";position:absolute;width:10px;height:10px;border:1px solid var(--gold);opacity:.5}
+.h-ladder::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.h-ladder::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.ladder-cap{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:#7c7466;letter-spacing:.08em;margin-bottom:10px}
+.ladder-cap .lc-cur{color:var(--hacc);font-weight:600;letter-spacing:.14em;font-family:var(--song)}
+.ladder{display:flex;align-items:flex-end;gap:2px;height:30px}
+.ladder i{flex:1;height:9px;border-radius:2px;background:rgba(255,255,255,.09);transition:height .4s}
+.ladder i.z1{background:rgba(224,90,58,.4)}
+.ladder i.z2{background:rgba(92,214,186,.32)}
+.ladder i.z3{background:rgba(140,160,255,.34)}
+.ladder i.z4{background:rgba(255,206,104,.36)}
+.ladder i.z5{background:rgba(150,238,208,.34)}
+.ladder i.z6{background:rgba(255,243,214,.44)}
+.ladder i.cur{height:28px;background:linear-gradient(180deg,#fff6dd,var(--hacc));box-shadow:0 0 14px var(--hacc)}
+
+/* blocks */
+.h-body{display:grid;gap:16px;margin-top:20px}
+@media(min-width:920px){.h-body{grid-template-columns:1fr 1fr}.h-block.wide{grid-column:1/-1}}
+.h-block{padding:22px 22px 24px;border-radius:8px;border:1px solid var(--hline);position:relative;
+  background:linear-gradient(168deg,rgba(255,255,255,.05),rgba(255,255,255,.012)),rgba(7,9,18,.42)}
+.h-block::before,.h-block::after{content:"";position:absolute;width:13px;height:13px;border:1px solid var(--gold);opacity:.5}
+.h-block::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.h-block::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.h-bt{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.34em;color:var(--gold-lt);font-weight:600;margin-bottom:14px;font-family:var(--song)}
+.h-bt i{width:7px;height:7px;background:var(--hacc);transform:rotate(45deg);box-shadow:0 0 9px var(--hacc);flex:none}
+.h-bt::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--hline),transparent)}
+.h-block p{font-size:14.5px;color:#d5cdb9;text-align:justify}
+.h-block p b{color:var(--hacc);font-weight:600}
+.h-block p.drop::first-letter{float:left;font-size:2.85em;line-height:1.06;font-family:var(--kai);color:var(--hacc);margin:3px 9px 0 0;text-shadow:0 0 20px var(--hglow)}
+.h-block .note{margin-top:12px;padding-top:10px;border-top:1px dashed var(--hline);font-size:12.5px;color:#8f8878}
+
+/* widgets */
+.ui-label{font-size:11.5px;letter-spacing:.24em;color:#8f8878;margin-bottom:9px;font-family:var(--kai)}
+.bar{height:9px;border-radius:5px;background:rgba(255,255,255,.07);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--hacc),#fff3d6);box-shadow:0 0 14px var(--hglow);transform-origin:left;transform:scaleX(0);transition:transform 1.15s cubic-bezier(.3,.7,.3,1) .4s}
+.heaven.in .bar i{transform:scaleX(1)}
+.bar-cap{display:flex;justify-content:space-between;margin-top:7px;font-size:11.5px;color:#8f8878;letter-spacing:.06em}
+.bar-pair{display:flex;flex-direction:column;gap:14px}
+.root-dots{display:flex;align-items:center;gap:9px;margin-top:16px;flex-wrap:wrap}
+.root-dots i{width:12px;height:12px;border-radius:50%;border:1px solid var(--hline);background:rgba(0,0,0,.3)}
+.root-dots i.on{background:radial-gradient(circle at 36% 32%,#fff6dd,var(--hacc));border-color:var(--hacc);box-shadow:0 0 10px var(--hacc)}
+.root-dots span{font-size:11.5px;color:#8f8878;letter-spacing:.08em;margin-left:4px}
+.tier-badge{display:inline-block;padding:6px 18px;border-radius:999px;font-size:12.5px;letter-spacing:.24em;color:var(--hacc);font-family:var(--kai);
+  border:1px solid var(--hacc);background:var(--hsoft);margin-bottom:16px;box-shadow:0 0 16px var(--hglow), inset 0 0 10px rgba(0,0,0,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{font-size:12px;letter-spacing:.08em;color:#d5cdb9;padding:8px 15px;border-radius:999px;border:1px solid var(--hline);background:rgba(255,255,255,.03)}
+.chip b{color:var(--hacc);font-weight:600;margin-right:5px;font-family:var(--song)}
+.stages{position:relative;display:flex;justify-content:space-between;max-width:440px;margin:6px 0 18px}
+.stages::before{content:"";position:absolute;top:6px;left:9%;right:9%;height:1px;background:var(--hline)}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:64px}
+.stage i{width:13px;height:13px;border-radius:50%;border:1px solid var(--hline);background:#070912}
+.stage span{font-size:11px;color:#8f8878;letter-spacing:.06em;font-family:var(--kai)}
+.stage.on i{background:radial-gradient(circle at 36% 32%,#fff6dd,var(--hacc));border-color:var(--hacc);box-shadow:0 0 14px var(--hacc)}
+.stage.on span{color:var(--hacc);font-weight:600}
+.seal-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.seal{width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--kai);font-size:23px;letter-spacing:.06em;color:#191206;font-weight:700;
+  background:radial-gradient(circle at 34% 28%,#fffdf4,var(--hacc) 76%);
+  box-shadow:0 0 40px var(--hglow),inset 0 0 14px rgba(255,255,255,.55)}
+.kv-chips{display:flex;flex-direction:column;gap:9px;flex:1;min-width:210px}
+.kv-chips .chip{align-self:flex-start}
+
+/* prev next */
+.h-nav{display:flex;gap:12px;margin-top:24px}
+.h-navbtn{flex:1;min-height:62px;padding:11px 16px;border-radius:8px;border:1px solid var(--hline);cursor:pointer;position:relative;overflow:hidden;
+  background:linear-gradient(168deg,rgba(255,255,255,.045),rgba(255,255,255,.012));color:#ece7db;display:flex;flex-direction:column;justify-content:center;gap:3px;
+  transition:border-color .25s,transform .2s;-webkit-tap-highlight-color:transparent}
+.h-navbtn em{font-style:normal;font-size:10px;color:var(--gold);letter-spacing:.26em;font-family:var(--kai)}
+.h-navbtn b{font-family:var(--song);font-size:15px;font-weight:600;letter-spacing:.05em;color:#f0e8d2}
+.h-navbtn.next{text-align:right;align-items:flex-end}
+.h-navbtn:active{transform:scale(.97)}
+@media(hover:hover){.h-navbtn:hover{border-color:var(--hacc)}}
+
+/* SECTION: daluo finale */
+.daluo{min-height:104svh;text-align:center;
+  background:radial-gradient(920px 660px at 50% 32%,rgba(255,238,190,.17),transparent 74%)}
+.daluo .h-inner{margin:0 auto;max-width:740px}
+.halo{position:absolute;left:50%;top:32%;width:min(140vw,640px);height:min(140vw,640px);transform:translate(-50%,-50%);pointer-events:none;
+  background:
+   repeating-radial-gradient(circle at 50% 50%,rgba(255,240,200,.09) 0 1px,transparent 1px 58px),
+   radial-gradient(circle at 50% 50%,rgba(255,240,200,.26),transparent 62%);
+  animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+.d-rays{position:absolute;left:50%;top:32%;width:170vmax;height:170vmax;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 5deg,rgba(255,240,200,.055) 5deg 7deg,transparent 7deg 45deg);
+  -webkit-mask:radial-gradient(circle,#000 8%,transparent 58%);mask:radial-gradient(circle,#000 8%,transparent 58%);
+  animation:spin 150s linear infinite}
+.d-quote{margin-top:30px;font-family:var(--kai);font-size:clamp(18px,5vw,24px);color:#ffeecb;letter-spacing:.18em;line-height:2.4;text-shadow:0 0 30px rgba(255,230,170,.35)}
+.d-quote i{display:block;font-style:normal;font-size:12px;color:#8f8878;letter-spacing:.24em;margin-top:10px}
+.d-final{margin-top:40px;font-size:13px;color:#a89f8d;letter-spacing:.4em;font-family:var(--kai)}
+.d-nav{display:flex;gap:12px;margin-top:28px;max-width:520px;margin-left:auto;margin-right:auto}
+
+/* SECTION: reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.gate .g-emblem,.gate .g-no,.gate .g-title,.gate .g-sub,.gate .g-quote,.gate .g-prose,.gate .g-facts,.gate .orn{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s ease}
+.gate.in .g-emblem,.gate.in .g-no,.gate.in .g-title,.gate.in .g-sub,.gate.in .g-quote,.gate.in .g-prose,.gate.in .g-facts,.gate.in .orn{opacity:1;transform:none}
+.gate.in .g-quote{transition-delay:.1s}.gate.in .g-prose{transition-delay:.18s}.gate.in .g-facts{transition-delay:.26s}
+
+/* SECTION: dock */
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;justify-content:space-around;
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(6,8,15,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid rgba(217,178,106,.18);box-shadow:0 -12px 40px rgba(0,0,0,.5)}
+.dock::before{content:"";position:absolute;top:-1px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+.dock button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-width:52px;min-height:52px;padding:6px 4px;border:0;background:none;color:#87806f;
+  font-size:10px;letter-spacing:.08em;cursor:pointer;border-radius:12px;transition:color .25s,background .25s;font-family:var(--kai);
+  -webkit-tap-highlight-color:transparent;
+}
+.dock button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dock button.on{color:var(--gold-lt);background:radial-gradient(circle at 50% 20%,rgba(217,178,106,.16),rgba(217,178,106,.04))}
+
+/* SECTION: totop */
+.totop{
+  position:fixed;right:14px;bottom:calc(98px + env(safe-area-inset-bottom));z-index:70;
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--gold-dim);cursor:pointer;
+  background:rgba(10,12,20,.8);backdrop-filter:blur(8px);color:var(--gold-lt);font-size:17px;
+  box-shadow:0 4px 20px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:.35s;
+}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+
+/* SECTION: index sheet */
+.sheet-mask{position:fixed;inset:0;z-index:88;background:rgba(3,4,9,.66);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet-mask.on{opacity:1;pointer-events:auto}
+.idx-sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:90;max-height:78vh;display:flex;flex-direction:column;
+  border-radius:22px 22px 0 0;border:1px solid rgba(217,178,106,.3);border-bottom:0;
+  background:linear-gradient(180deg,#151827,#0a0c15);
+  padding:14px 0 calc(18px + env(safe-area-inset-bottom));
+  transform:translateY(106%);transition:transform .38s cubic-bezier(.32,.72,.24,1);
+}
+.idx-sheet.open{transform:none}
+@media(min-width:700px){
+  .idx-sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(580px,92vw);max-height:80vh;
+    border-radius:16px;border-bottom:1px solid rgba(217,178,106,.3);
+    transform:translate(-50%,-46%) scale(.96);opacity:0;transition:transform .32s,opacity .32s}
+  .idx-sheet.open{transform:translate(-50%,-50%) scale(1);opacity:1}
+}
+.idx-head{display:flex;align-items:center;justify-content:space-between;padding:2px 20px 12px}
+.idx-head h3{font-family:var(--song);font-size:20px;letter-spacing:.2em;color:var(--gold-lt)}
+.idx-close{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#cfc7b4;font-size:15px;cursor:pointer}
+.idx-list{overflow-y:auto;overscroll-behavior:contain;padding:0 14px}
+.idx-group{display:flex;align-items:center;gap:10px;margin:18px 6px 8px;font-size:12px;letter-spacing:.3em;color:var(--gold);font-family:var(--kai)}
+.idx-group::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
+.idx-item{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 12px;border:0;border-radius:10px;
+  background:none;color:#ece7db;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent;border-bottom:1px solid rgba(255,255,255,.045)}
+.idx-item:active{background:rgba(217,178,106,.09)}
+.idx-item em{font-style:normal;font-size:11px;color:#8f8878;letter-spacing:.06em;min-width:60px}
+.idx-item b{font-family:var(--song);font-size:15.5px;font-weight:600;letter-spacing:.04em;color:#f0e8d2}
+.idx-item span{flex:1;text-align:right;font-size:11px;color:#7c7466;letter-spacing:.08em;font-family:var(--kai)}
+
+/* SECTION: footer */
+.foot{position:relative;z-index:3;padding:60px 0 44px;border-top:1px solid rgba(217,178,106,.14);background:rgba(4,5,11,.75)}
+.foot p{font-size:12px;color:#7c7466;line-height:2;text-align:justify}
+.foot p+p{margin-top:10px}
+.foot .orn{margin:0 auto 26px}
+/* SECTION: v5 typography & polish overrides */
+.grain{opacity:.032}
+#qi{opacity:.7}
+.nebula{background:
+  radial-gradient(1000px 620px at 16% 10%,rgba(70,92,220,.085),transparent 66%),
+  radial-gradient(900px 600px at 86% 32%,rgba(217,178,106,.045),transparent 64%),
+  radial-gradient(1100px 700px at 50% 90%,rgba(96,200,170,.045),transparent 70%)}
+.hero-kicker{font-size:13px;letter-spacing:.3em;text-indent:.3em}
+.hero-title{letter-spacing:.07em;filter:drop-shadow(0 2px 16px rgba(255,214,140,.16))}
+.hero-seal{margin-left:18px;vertical-align:12px;box-shadow:0 3px 12px rgba(176,58,38,.3),inset 0 0 0 2px rgba(255,226,200,.4)}
+.hero-sub{margin-top:20px;font-size:16px;color:#e6dfce;letter-spacing:.1em;font-weight:500}
+.hero-quote{margin-top:26px;font-size:15px;color:#dbd2bd;line-height:1.95;text-align:center;max-width:32em}
+.ov-text{font-size:15.5px;color:#d2cab7;text-align:left;line-height:1.95}
+.ov-tip{color:#9a9382}
+.g-no{font-size:12px;letter-spacing:.3em;text-indent:.3em}
+.g-title{text-shadow:0 0 24px var(--gglow)}
+.g-sub{font-size:13.5px;color:#d2cab7;letter-spacing:.14em}
+.g-quote{font-size:15.5px;color:#eae1cc;line-height:1.95;text-align:center}
+.g-prose{font-size:15.5px;color:#e6dfce;text-align:left;line-height:1.95;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.g-fact{font-size:13px;color:#e0d8c4}
+.h-ord{font-size:12.5px;letter-spacing:.18em}
+.h-name{filter:drop-shadow(0 2px 12px var(--hglow))}
+.h-nameRow{gap:16px}
+.h-tag{font-size:13.5px;color:#d2cab7;letter-spacing:.12em}
+.h-alias{color:#a89f8d}
+.h-body{gap:18px;margin-top:26px}
+.h-block{padding:24px}
+.h-bt{letter-spacing:.14em;margin-bottom:16px}
+.h-block p{font-size:16px;color:#ece6d7;text-align:left;line-height:1.92;font-weight:400;text-shadow:0 1px 2px rgba(0,0,0,.5);letter-spacing:.012em}
+.h-block p.drop::first-letter{float:left;font-size:2.45em;line-height:1;margin:5px 11px 0 0;color:var(--hacc);text-shadow:0 0 18px var(--hglow)}
+.h-block .note{font-size:13px;color:#a89f8d}
+.ui-label{font-size:12px;letter-spacing:.12em;color:#a89f8d}
+.bar-cap{color:#b3aa96;margin-top:8px}
+.g-quote i{color:#b8af9b;font-size:12.5px}
+.root-dots span{color:#9c9482}
+.stage span{color:#9c9482}
+.chip{font-size:12.5px;color:#e6dfce}
+.ladder-cap{color:#948c7a}
+.h-navbtn em{letter-spacing:.16em}
+.d-quote{letter-spacing:.12em;line-height:2;color:#fff0d2;text-align:center}
+.d-final{letter-spacing:.22em;color:#a89f8d}
+.dock button{font-size:11px;min-height:54px;letter-spacing:.04em}
+.dock button svg{width:22px;height:22px}
+.foot p{font-size:12.5px;color:#a79e8c;text-align:left;line-height:1.95}
+.idx-item span{color:#948c7a}
+.idx-item em{color:#a89f8d}
+@media(min-width:920px){.h-block p{font-size:16.5px}.g-prose{font-size:16px}}
+</style>
+</head>
+<body>
+
+<!-- SECTION: sky layers -->
+<div class="nebula" aria-hidden="true"></div>
+<div class="stars" id="starsA" aria-hidden="true"><i></i></div>
+<div class="stars" id="starsB" aria-hidden="true"><i></i></div>
+<div class="vig" aria-hidden="true"></div>
+<canvas id="qi" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="topline" aria-hidden="true"><i id="topfill"></i></div>
+
+<!-- SECTION: pill -->
+<button class="pill" id="pill" type="button" aria-label="打开三十六天总目" data-primary-action>
+  <b id="pillNo">第 一 重</b><span id="pillName">太皇黄曾天</span><em>总目</em>
+</button>
+
+<!-- SECTION: hero -->
+<header class="hero" id="top">
+  <div class="hero-moon" aria-hidden="true"></div>
+  <div class="hero-beam" aria-hidden="true"></div>
+  <div class="hero-ring" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="88" stroke="rgba(244,223,168,.34)" stroke-width="1" fill="none"/>
+      <circle cx="100" cy="100" r="64" stroke="rgba(244,223,168,.2)" stroke-width="1" fill="none" stroke-dasharray="3 7"/>
+      <path d="M100 42 a58 58 0 0 1 0 116 a29 29 0 0 1 0 -58 a29 29 0 0 0 0 -58" fill="rgba(244,223,168,.14)"/>
+      <circle cx="100" cy="71" r="5" fill="rgba(244,223,168,.32)"/>
+      <circle cx="100" cy="129" r="5" fill="rgba(16,14,9,.55)"/>
+      <g fill="rgba(244,223,168,.8)" font-size="12" text-anchor="middle" dominant-baseline="middle">
+        <text x="100" y="8">&#9776;</text>
+        <text x="165" y="35">&#9777;</text>
+        <text x="192" y="100">&#9778;</text>
+        <text x="165" y="165">&#9779;</text>
+        <text x="100" y="192">&#9780;</text>
+        <text x="35" y="165">&#9781;</text>
+        <text x="8" y="100">&#9782;</text>
+        <text x="35" y="35">&#9783;</text>
+      </g>
+    </svg>
+  </div>
+  <div class="mtn m3" data-sp="0.02" aria-hidden="true">
+    <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path d="M0 240V150q90-44 190-18t170-30 200 6 190-38 210 22 200-30 280 26v152z" fill="#0c1526" opacity=".85"/>
+    </svg>
+  </div>
+  <div class="mtn m2" data-sp="0.05" aria-hidden="true">
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path d="M0 200v-72q120-40 240-8t230-36 250 18 240-42 240 30 240-24v134z" fill="#080e1b"/>
+    </svg>
+  </div>
+  <div class="mtn m1" data-sp="0.09" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <path d="M0 160V96q150-30 300 0t300-24 300 20 300-30 240 26v72z" fill="#05080f"/>
+    </svg>
+  </div>
+  <div class="hero-couplet l" aria-hidden="true">跳出三界外</div>
+  <div class="hero-couplet r" aria-hidden="true">不在五行中</div>
+  <p class="hero-kicker">道家宇宙观 · 逐重巡礼</p>
+  <h1 class="hero-title">三十六天<span class="hero-seal" aria-hidden="true">道</span></h1>
+  <p class="hero-sub">一重天一重境界 · 自欲界直上大罗</p>
+  <p class="hero-quote">「三界之上，眇眇大罗。上无色根，云层峨峨。」<br><i>——《度人经》</i></p>
+  <button class="hero-go" id="heroGo" type="button" data-primary-action>启程登天</button>
+  <div class="hero-cloud c1" aria-hidden="true">
+    <svg viewBox="0 0 400 110" fill="none" stroke="currentColor" stroke-width="1.3">
+      <path d="M30 88a26 26 0 1 1 8-50 34 34 0 0 1 64-14 30 30 0 0 1 40 18 24 24 0 1 1-6 46z" opacity=".7"/>
+      <path d="M62 88a16 16 0 1 0-5-30" opacity=".45"/>
+      <path d="M252 96a22 22 0 1 1 10-42 30 30 0 0 1 56-8 24 24 0 1 1-8 50z" opacity=".55"/>
+    </svg>
+  </div>
+  <div class="hero-cloud c2" aria-hidden="true">
+    <svg viewBox="0 0 400 110" fill="none" stroke="currentColor" stroke-width="1.3">
+      <path d="M60 92a24 24 0 1 1 9-46 32 32 0 0 1 62-10 26 26 0 1 1-6 56z" opacity=".6"/>
+      <path d="M262 84a20 20 0 1 1 8-38 28 28 0 0 1 52-6 22 22 0 1 1-8 44z" opacity=".45"/>
+    </svg>
+  </div>
+  <div class="hero-scroll">向 上 登 临</div>
+</header>
+
+<!-- SECTION: overview -->
+<section class="overview" id="sec-overview">
+  <div class="wrap">
+    <h2 class="ov-title reveal serif">天有三十六层</h2>
+    <p class="ov-text reveal">道教依「道生万物」的宇宙观，将天界构为三十六重。其说由唐代道士杜光庭在灵宝派三十二天的架构上，整合三清天与大罗天而最终定型，载于<b>《云笈七签》卷二十一</b>。自欲界而上，每登一重：寿量愈长、尘累愈薄、光明愈盛。三界二十八天之内，众生仍在轮回，劫尽还坏；四梵天以上则为圣境，<b>三灾所不及，劫会所不干</b>。以下按登天之序，逐重巡礼。</p>
+    <div class="ov-stats reveal">
+      <div class="stat"><b>36</b><span>总重天</span></div>
+      <div class="stat"><b>28</b><span>三界诸天</span></div>
+      <div class="stat"><b>4</b><span>圣境四天</span></div>
+    </div>
+    <div class="tower reveal" id="tower">
+      <button class="band" type="button" data-target="sec-daluo" style="--acc:#fff3d6;--line:rgba(255,243,214,.36);--bg1:rgba(255,240,200,.16);--bg2:rgba(255,240,200,.03);min-height:62px">
+        <b>大罗天</b><span>胜境之极 · 道之本体 · 包罗诸天</span><em>一重</em>
+      </button>
+      <button class="band" type="button" data-target="gate-sanqing" style="--acc:#a8f0d8;--line:rgba(168,240,216,.3);--bg1:rgba(140,235,205,.13);--bg2:rgba(140,235,205,.02);min-height:64px">
+        <b>三清天</b><span>玉清 · 上清 · 太清 · 天尊所居</span><em>三重</em>
+      </button>
+      <button class="band" type="button" data-target="gate-sizhong" style="--acc:#ffd98a;--line:rgba(255,217,138,.3);--bg1:rgba(255,205,110,.12);--bg2:rgba(255,205,110,.02);min-height:62px">
+        <b>四梵天</b><span>种民之天 · 出二气外 · 三灾不及</span><em>四重</em>
+      </button>
+      <button class="band" type="button" data-target="gate-wuse" style="--acc:#9fb2ff;--line:rgba(159,178,255,.28);--bg1:rgba(120,140,255,.12);--bg2:rgba(120,140,255,.02);min-height:62px">
+        <b>无色界</b><span>无形无质 · 唯神识存 · 寿量无尽</span><em>四重</em>
+      </button>
+      <button class="band" type="button" data-target="gate-sejie" style="--acc:#6fd8c0;--line:rgba(111,216,192,.28);--bg1:rgba(80,210,180,.11);--bg2:rgba(80,210,180,.02);min-height:100px">
+        <b>色界</b><span>有色无情欲 · 化生 · 鹿细轻三阶</span><em>十八重</em>
+      </button>
+      <button class="band" type="button" data-target="gate-yujie" style="--acc:#ff9a63;--line:rgba(255,154,99,.3);--bg1:rgba(224,90,58,.14);--bg2:rgba(224,90,58,.02);min-height:72px">
+        <b>欲界</b><span>有形有欲 · 胎生 · 寿九万岁起</span><em>六重</em>
+      </button>
+    </div>
+    <p class="ov-tip">点按天层直达对应境界 · 右上角「总目」可览三十六天全表</p>
+  </div>
+</section>
+
+<!-- SECTION: journey (gates + 35 heaven scenes) -->
+<main id="journey"></main>
+
+<!-- SECTION: daluo finale -->
+<section class="heaven daluo" id="sec-daluo" data-realm="daluo" data-n="36" style="--hacc:rgb(255,243,214);--hline:rgba(255,243,214,.34);--hglow:rgba(255,240,200,.42);--hsoft:rgba(255,240,200,.13);--hsoft2:rgba(255,240,200,.07)">
+  <div class="d-rays" aria-hidden="true"></div>
+  <div class="halo" aria-hidden="true"></div>
+  <div class="h-glyph" aria-hidden="true">罗</div>
+  <div class="wrap">
+    <div class="h-inner">
+      <div>
+        <div class="h-ord" style="letter-spacing:.56em">第 三十六重 · 圣境之极</div>
+        <div class="h-nameRow" style="justify-content:center;margin-top:8px">
+          <h3 class="h-name">大罗天</h3>
+          <span class="sealstamp" aria-hidden="true">极</span>
+        </div>
+        <div class="brush" style="margin:4px auto 0"><svg viewBox="0 0 300 10" fill="none"><path d="M3 6C60 2 120 8 178 4c40-2.6 80-1 119 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".85"/><path d="M24 8.4c52 1 112-2.2 162-.4" stroke="currentColor" stroke-width="1" opacity=".35"/></svg></div>
+        <div class="h-tag" style="text-align:center">包罗诸天 · 无复真宰 · 唯大梵之气</div>
+      </div>
+      <div id="daluoLadder"></div>
+      <p class="d-quote">「三界之上，眇眇大罗。<br>上无色根，云层峨峨。」<i>——《度人经》</i></p>
+      <div class="h-block wide" style="text-align:left;margin-top:26px">
+        <h4 class="h-bt"><i></i>道之本体</h4>
+        <p class="drop">三十六天最上一重，<b>元始大道生化之处、胜境之极</b>。《元始经》云：「大罗之境，无复真宰，惟大梵之气，包罗诸天。」此天无疆域界隔，无尊卑品秩，唯清静真一之道气弥漫，以彰大道无形无相之理。境中<b>玉京山</b>冠于八方诸天，山立<b>七宝玄台</b>，七宝灵树一株可覆一重天；先天云篆不借镌刻，恒演混沌本源之义。三清天尊本自大罗化生，常往返玉京郁罗萧台论道。三界劫坏，大罗亘古长存；劫尽之后，诸天万境复自大罗道炁重新化生。</p>
+      </div>
+      <div class="chips" style="justify-content:center;margin-top:20px">
+        <span class="chip"><b>本质</b>道之本体 · 诸天本源</span>
+        <span class="chip"><b>主宰</b>无复真宰</span>
+        <span class="chip"><b>劫运</b>万劫长存 · 不生不灭</span>
+      </div>
+      <div class="d-nav">
+        <button class="h-navbtn" type="button" data-go="sec-overview"><em>回到</em><b>天层总览</b></button>
+        <button class="h-navbtn next" type="button" data-go="h1"><em>自下界重历</em><b>太皇黄曾天</b></button>
+      </div>
+      <p class="d-final">—— 三 十 六 天 巡 礼 · 竟 ——</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: footer -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="orn"><i></i><b>✦ 云笈七签 ✦</b><i></i></div>
+    <p>整理依据：《云笈七签》卷二十一「天地部」所载三十六天体系（唐·杜光庭在灵宝派三十二天基础上整合三清天与大罗天而确立），并参《度人经》《元始无量度人上品妙经通义》《太真科》及历代注疏。欲界各天修善根数、色界三阶戒功，据《度人经》注疏整理。</p>
+    <p>诸天之历代称谓之有异字，如「清明何童天」一作「清明何重天」、「太极蒙翳天」一作「八极蒙翳天」、「观明端静天」一作「观明端靖天」等，本页面择其通行者书之，异文随文标注。</p>
+    <p>本页为道家宇宙观之文化展示，内容整理自道经与公开资料，不代表宗教修行之指导。</p>
+  </div>
+</footer>
+
+<!-- SECTION: dock -->
+<nav class="dock" id="dock" aria-label="六境导航">
+  <button type="button" data-target="gate-yujie" data-realm="yujie">
+    <svg viewBox="0 0 24 24"><path d="M12 3c1.5 3-.5 4.5 1.5 7 1.4 1.8 2.5 3.2 2.5 5a4 4 0 0 1-8 0c0-1.6.8-2.9 1.6-4.2C10.9 8.6 11.6 6 12 3z"/></svg>
+    欲界
+  </button>
+  <button type="button" data-target="gate-sejie" data-realm="sejie">
+    <svg viewBox="0 0 24 24"><path d="M6 15a4 4 0 1 1 .8-7.9A5 5 0 0 1 16.5 6 4.5 4.5 0 0 1 17 15z"/><path d="M4 19h16"/></svg>
+    色界
+  </button>
+  <button type="button" data-target="gate-wuse" data-realm="wuse">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4" stroke-dasharray="2 3"/></svg>
+    无色界
+  </button>
+  <button type="button" data-target="gate-sizhong" data-realm="sizhong">
+    <svg viewBox="0 0 24 24"><path d="M12 4c2 3 5 4.5 8 5-2 1.5-3 3.5-3 6 0-2-2.5-3.5-5-3.5S7 13 7 15c0-2.5-1-4.5-3-6 3-.5 6-2 8-5z"/><path d="M12 12v8"/></svg>
+    四梵天
+  </button>
+  <button type="button" data-target="gate-sanqing" data-realm="sanqing">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.6"/><circle cx="6.5" cy="16" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/></svg>
+    三清天
+  </button>
+  <button type="button" data-target="sec-daluo" data-realm="daluo">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+    大罗
+  </button>
+</nav>
+
+<!-- SECTION: totop -->
+<button class="totop" id="toTop" type="button" aria-label="回到顶部">&#8593;</button>
+
+<!-- SECTION: index sheet -->
+<div class="sheet-mask" id="sheetMask"></div>
+<aside class="idx-sheet" id="idxSheet" role="dialog" aria-modal="true" aria-label="三十六天总目">
+  <div class="idx-head">
+    <h3>三十六天总目</h3>
+    <button class="idx-close" id="idxClose" type="button" aria-label="关闭">&#10005;</button>
+  </div>
+  <div class="idx-list" id="idxList"></div>
+</aside>
+
+<script>
+'use strict';
+/* SECTION: data */
+var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var REALM_META = {
+  yujie:   {name:'欲界',   color:[228,110,66], next:'sejie'},
+  sejie:   {name:'色界',   color:[92,214,186], next:'wuse'},
+  wuse:    {name:'无色界', color:[140,160,255], next:'sizhong'},
+  sizhong: {name:'四梵天', color:[255,206,104], next:'sanqing'},
+  sanqing: {name:'三清天', color:[150,238,208], next:'daluo'},
+  daluo:   {name:'大罗天', color:[255,243,214], next:null}
+};
+
+var GATES = {
+  yujie: {no:'三界之内 · 第一阶', title:'欲界六天', sub:'有形有欲 · 交接阴阳 · 人民胎生',
+    quote:'「欲界有六天，即下界也。此天之人，有形有欲，触物染着；六欲根净，即登色界。」', qsrc:'——《元始无量度人上品妙经通义》',
+    prose:'欲界居三界之最下，去凡间五百二十亿万里，乃风霄之界。天人有色有欲，以男女交接而胎生；世人行三净行、建百善功，方得生此。然初出凡界，欲染未除，此天快乐绝胜诸天，故多贪着，衰相易现，寿尽仍沦诸趣。六天寿量层层递增，第一天人寿九万岁。若渐次修习、欲染顿除，则升入色界。大劫火起，焰焰上升，焚及此界。',
+    facts:[['六天','本阶天数'],['第 1–6 重','三十六天位次'],['天人 · 胎生','所居众生'],['火劫所及','灾劫']]},
+  sejie: {no:'三界之内 · 第二阶', title:'色界十八天', sub:'有色无情欲 · 不交阴阳 · 人民化生',
+    quote:'「此天之人，有形无欲，而有六色十八尘；六尘俱净，升入无色界。」', qsrc:'——《元始无量度人上品妙经通义》',
+    prose:'色界去欲界三十万里，乃丹霞之景。其人有形色而无情欲，不交阴阳，人民化生，但瞰香气，无复便溺之患。十八天分为三阶：<b>鹿尘六天</b>，修下元三百戒、积三百善功升之；<b>细尘六天</b>，修中元五百戒、积七百善功升之；<b>轻尘六天</b>，修上元七百戒、积八百善功升之。修中乘道可以证此，谓之天仙。若生贪着，还坠下天。大劫水起，漂荡世界，直至极风之天。',
+    facts:[['十八天','本阶天数'],['第 7–24 重','三十六天位次'],['天仙 · 化生','修中乘道所证'],['鹿 · 细 · 轻','三阶六天']]},
+  wuse: {no:'三界之内 · 第三阶', title:'无色界四天', sub:'无复色欲 · 微妙无形 · 唯真人能见',
+    quote:'「无复色欲。其界人微妙无色想，乃有形长数百里，而人不自觉，唯有真人能见。」', qsrc:'——《度人上品妙经》注',
+    prose:'无色界在种民之下，去色界三十六万里，乃碧霞之景。天人尘染俱净、洞入自然，乃升此天。身形微妙，或大或小，无复色象，人不能见，故云无色。天中无日月星辰，寿量无尽。修大乘之道可以证此，谓之真人。若空有两忘、结习俱尽，乃升种民之天；然此界犹属三界，未断生死，霄度一重，尚罹风劫。',
+    facts:[['四天','本阶天数'],['第 25–28 重','三十六天位次'],['真人所证','修大乘道'],['寿量无尽','仍未出轮回']]},
+  sizhong: {no:'三界之外 · 超脱轮回', title:'四梵天', sub:'种民之天 · 出二气之外 · 三灾不及',
+    quote:'「人断生死，三灾所不能及。」', qsrc:'—— 道经述四种民天',
+    prose:'四梵天又称四种民天、四人天，为修持道教法门有成就之修士所居。居此天者断除生死之苦，<b>出二气之外，无年寿之限</b>，三灾所不及，劫会所不干，天人身光相照，不生不灭。自常融至贾奕，结习渐销，神观转妙——此是跳出三界之境，亦为通往三清圣境之阶。',
+    facts:[['四天','本阶天数'],['第 29–32 重','三十六天位次'],['种民所居','有成就之修士'],['三灾不及','劫运不坏']]},
+  sanqing: {no:'圣境 · 三清胜境', title:'三清天', sub:'大罗一气所化 · 三境同源 · 天尊所居',
+    quote:'「大罗一气化生三清三天，三号虽殊，本同一也。」', qsrc:'——《太真科》',
+    prose:'大罗先天一气分化玄、元、始三炁，化生三清三天：<b>玉清境清微天</b>、<b>上清境禹余天</b>、<b>太清境大赤天</b>，分别为元始天尊、灵宝天尊、道德天尊所居。三境同源一体、平等无别，唯教化侧重不同；居此者号九圣、九真、九仙。三清三境为大罗先天本炁所化，无生灭、无劫患，乃诸天至高圣土。',
+    facts:[['三天','本阶天数'],['第 33–35 重','三十六天位次'],['三清天尊','各自主宰'],['无生无灭','三灾不侵']]}
+};
+
+var GATE_ICONS = {
+  yujie:'<svg viewBox="0 0 24 24"><path d="M12 3c1.5 3-.5 4.5 1.5 7 1.4 1.8 2.5 3.2 2.5 5a4 4 0 0 1-8 0c0-1.6.8-2.9 1.6-4.2C10.9 8.6 11.6 6 12 3z"/></svg>',
+  sejie:'<svg viewBox="0 0 24 24"><path d="M6 15a4 4 0 1 1 .8-7.9A5 5 0 0 1 16.5 6 4.5 4.5 0 0 1 17 15z"/><path d="M4 19h16"/></svg>',
+  wuse:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4" stroke-dasharray="2 3"/></svg>',
+  sizhong:'<svg viewBox="0 0 24 24"><path d="M12 4c2 3 5 4.5 8 5-2 1.5-3 3.5-3 6 0-2-2.5-3.5-5-3.5S7 13 7 15c0-2.5-1-4.5-3-6 3-.5 6-2 8-5z"/><path d="M12 12v8"/></svg>',
+  sanqing:'<svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.6"/><circle cx="6.5" cy="16" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/><path d="M10.6 8.2 7.8 13.8M13.4 8.2l2.8 5.6M9.1 16h5.8" stroke-dasharray="1.5 2.5"/></svg>'
+};
+
+var HEAVENS = [
+  /* 欲界六天 */
+  {n:1, name:'太皇黄曾天', realm:'yujie', glyph:'黄', seal:'一', tag:'初离凡界 · 登天之始',
+   prose:'欲界居三界最下，去凡间五百二十亿万里，乃风霄之界。此天为登天之始：天人初出凡尘，有形有欲，男女交接而胎生，犹怀欲根。世人行三净行、建百善功，方得生此。第一天人寿九万岁，自此而上，寿量层层倍增。',
+   good:10, roots:1},
+  {n:2, name:'太明玉完天', realm:'yujie', glyph:'玉', seal:'二', tag:'天光渐明 · 玉辉始完',
+   prose:'欲界第二天。光明转盛，如玉之既琢而成。天人欲染稍薄，乐境愈深；然此天快乐虽绝胜诸天，福报终有尽时——寿尽仍堕诸趣。修二十善、二根清净者升之。',
+   good:20, roots:2},
+  {n:3, name:'清明何童天', realm:'yujie', glyph:'明', seal:'三', tag:'其气清明 · 欲染渐薄', alias:'一作「清明何重天」',
+   prose:'欲界第三天。其气清而明，尘累又薄一层。此天之人，欲念渐轻，身形渐妙，或以言辞、或以眼视而为欲事。修四十善、三根清净者，方得生此。',
+   good:40, roots:3},
+  {n:4, name:'玄胎平育天', realm:'yujie', glyph:'胎', seal:'四', tag:'玄胎平育 · 化机渐深',
+   prose:'欲界第四天。玄胎平育，化机渐深，如胎息之养育真元。修六十善、四根清净者升之。欲界诸天快乐绝胜，然多贪着，衰相易现，不可得少为足。',
+   good:60, roots:4},
+  {n:5, name:'元明文举天', realm:'yujie', glyph:'文', seal:'五', tag:'元明焕彩 · 文光上举',
+   prose:'欲界第五天。元明焕彩，文光上举。修八十善、五根清净者升之。至此欲根将尽，唯余一念之微，去色界仅一步之遥。',
+   good:80, roots:5},
+  {n:6, name:'七曜摩夷天', realm:'yujie', glyph:'曜', seal:'六', tag:'七曜照临 · 欲界之极',
+   prose:'欲界第六天，欲界之极。日月五星七曜之光，照临此天，故以为名。修一百善、六根清净者升之。若欲染顿除、六根俱净，则超欲界而登色界十八天。',
+   good:100, roots:6},
+  /* 色界十八天 */
+  {n:7, name:'虚无越衡天', realm:'sejie', glyph:'虚', seal:'七', tag:'欲尽形存 · 化生之始', tier:'鹿尘阶 · 鹿尘六天之首', jie:300, gong:300,
+   prose:'色界之始。自越衡而上，有情之欲已断：其人有形色而无情欲，不交阴阳，人民化生，唯瞰香气。修下元三百戒、积三百善功者升之。此上六天，谓之鹿尘。'},
+  {n:8, name:'太极蒙翳天', realm:'sejie', glyph:'蒙', seal:'八', tag:'云气覆育 · 渐阶而上', alias:'一作「八极蒙翳天」', tier:'鹿尘阶', jie:300, gong:300,
+   prose:'色界第二天。蒙翳者，云气覆育之象；太极含一，化机内蕴。持三百之戒、积三百之功，渐阶而上。'},
+  {n:9, name:'赤明和阳天', realm:'sejie', glyph:'阳', seal:'九', tag:'和阳温煦 · 火劫之极', tier:'鹿尘阶', jie:300, gong:300,
+   kalpa:'火劫之极：大劫火起，焰自昆仑根起，梵烧世界，至此天而止，不能复上。',
+   prose:'色界第三天。赤明开图，和阳温煦，光明遍照。此天为三界火灾之极际——大劫火起，焰焰上升，焚至和阳而止。'},
+  {n:10, name:'玄明恭华天', realm:'sejie', glyph:'华', seal:'十', tag:'玄明内焕 · 恭华外发', tier:'鹿尘阶', jie:300, gong:300,
+   prose:'色界第四天。玄明内焕，恭华外发。色界之人，六尘渐细，形愈清而神愈凝；持戒积功，不稍懈怠，方得久住。'},
+  {n:11, name:'曜明宗飘天', realm:'sejie', glyph:'飘', seal:'十一', tag:'曜明高悬 · 宗风飘举', alias:'一作「耀明宗飘天」', tier:'鹿尘阶', jie:300, gong:300,
+   prose:'色界第五天。曜明高悬，宗风飘举。天人以禅悦为食，以光明为衣，无复人间烟火之累。'},
+  {n:12, name:'竺落皇笳天', realm:'sejie', glyph:'笳', seal:'十二', tag:'鹿尘之末 · 细尘在望', alias:'一作「竺落皇茄天」', tier:'鹿尘阶 · 鹿尘之末', jie:300, gong:300,
+   prose:'色界第六天，鹿尘阶之末。尘相渐轻，道功渐厚；若更进修持，则入细尘之阶，戒行倍增，善功倍积。'},
+  {n:13, name:'虚明堂曜天', realm:'sejie', glyph:'堂', seal:'十三', tag:'虚明洞彻 · 堂曜生辉', tier:'细尘阶 · 细尘六天之首', jie:500, gong:700,
+   prose:'色界第七天，细尘阶之始。虚明洞彻，堂曜生辉。自此以上，须修中元五百戒、积七百善功，方得升之。'},
+  {n:14, name:'观明端静天', realm:'sejie', glyph:'静', seal:'十四', tag:'观明内照 · 端静自持', alias:'一作「观明端靖天」', tier:'细尘阶', jie:500, gong:700,
+   prose:'色界第八天。观明内照，端静自持。其人心若止水，形若凝云，六尘之中，又去其一。'},
+  {n:15, name:'玄明恭庆天', realm:'sejie', glyph:'庆', seal:'十五', tag:'玄明恭庆 · 瑞气所钟', tier:'细尘阶', jie:500, gong:700,
+   prose:'色界第九天。玄明恭庆，瑞气所钟。此界天人无情欲之累，有禅悦之乐；然若生贪着，还坠下天，不可不慎。'},
+  {n:16, name:'太焕极瑶天', realm:'sejie', glyph:'瑶', seal:'十六', tag:'太焕流彩 · 极瑶凝辉', tier:'细尘阶', jie:500, gong:700,
+   prose:'色界第十天。太焕流彩，极瑶凝辉。光明转盛，尘累转微，去轻尘之阶渐近。'},
+  {n:17, name:'元载孔升天', realm:'sejie', glyph:'升', seal:'十七', tag:'元载厚德 · 孔升上征', tier:'细尘阶', jie:500, gong:700,
+   prose:'色界第十一天。元载厚德，孔升上征。道功弥积，神气日清，形质愈细。'},
+  {n:18, name:'太安皇崖天', realm:'sejie', glyph:'崖', seal:'十八', tag:'太安皇崖 · 细尘之末', tier:'细尘阶 · 细尘之末', jie:500, gong:700,
+   prose:'色界第十二天，细尘阶之末。太安者，安稳之极。若尘染顿尽、形色不升，则转入无色界四天。'},
+  {n:19, name:'显定极风天', realm:'sejie', glyph:'风', seal:'十九', tag:'显定极风 · 水劫之极', tier:'轻尘阶 · 轻尘六天之首', jie:700, gong:800,
+   kalpa:'水劫之极：大劫水起，洪泉鼓波，漂荡世界，至此天而止。',
+   prose:'色界第十三天，轻尘阶之始。显定不动，极风周流。自此以上，须修上元七百戒、积八百善功，方得升之。此天又为三界水灾之极际。'},
+  {n:20, name:'始黄孝芒天', realm:'sejie', glyph:'芒', seal:'二十', tag:'始黄孝芒 · 风劫所起', alias:'一作「始皇孝芒天」', tier:'轻尘阶', jie:700, gong:800,
+   kalpa:'风劫所起：自此天而上，至无色界霄度，皆为风劫所坏。',
+   prose:'色界第十四天。始黄萌芽，生机内蕴。风劫之起，自此天而上：孝芒、翁重、江由、阮乐、昙誓诸重，皆为风劫所坏。'},
+  {n:21, name:'太黄翁重天', realm:'sejie', glyph:'重', seal:'廿一', tag:'太黄厚重 · 气象雍容', alias:'一作「太极翁重浮容天」', tier:'轻尘阶', jie:700, gong:800,
+   prose:'色界第十五天。太黄厚重，气象雍容。轻尘之天，形质至细，几与气同，尘相将尽。'},
+  {n:22, name:'无思江由天', realm:'sejie', glyph:'由', seal:'廿二', tag:'无思无虑 · 江由自在', tier:'轻尘阶', jie:700, gong:800,
+   prose:'色界第十六天。无思无虑，江由自在。情想既除，唯余微细色相，如轻尘之在空，似有还无。'},
+  {n:23, name:'上揲阮乐天', realm:'sejie', glyph:'乐', seal:'廿三', tag:'上揲清举 · 阮乐和鸣', tier:'轻尘阶', jie:700, gong:800,
+   prose:'色界第十七天。上揲清举，阮乐和鸣。天中之乐，自然流出，非人间丝竹可比；去无色之界，仅一阶之隔。'},
+  {n:24, name:'无极昙誓天', realm:'sejie', glyph:'誓', seal:'廿四', tag:'无极昙誓 · 色界之极', tier:'轻尘阶 · 色界之极', jie:700, gong:800,
+   prose:'色界第十八天，色界之极。无极者，色相之边际尽于此。尘染顿尽、形色不升，则超色界而入无色界四天。'},
+  /* 无色界四天 */
+  {n:25, name:'皓庭霄度天', realm:'wuse', glyph:'霄', seal:'廿五', tag:'尘染俱净 · 洞入自然',
+   kalpa:'风劫犹及：无色界四天之中，唯此一天尚罹风劫。',
+   prose:'无色界之始。天人尘染俱净、洞入自然，乃升此天。自此以上，无复形色：身形微妙，或大或小，人不能见，唯真人能见。天中无日月星辰，光明自发。'},
+  {n:26, name:'渊通元洞天', realm:'wuse', glyph:'渊', seal:'廿六', tag:'渊然深通 · 元洞无底',
+   prose:'无色界第二天。渊然深通，元洞无底。此天之人，唯神识湛然独存，寿量无尽，快乐不可为喻；然犹有识在，未离空有。'},
+  {n:27, name:'翰宠妙成天', realm:'wuse', glyph:'妙', seal:'廿七', tag:'翰宠妙成 · 纯乎神化', alias:'一作「太文翰宠妙成天」',
+   prose:'无色界第三天。翰宠妙成，纯乎神化。天人寿量虽无尽，然犹未出轮回——福尽寿终，依旧沉沦，非究竟地。'},
+  {n:28, name:'秀乐禁上天', realm:'wuse', glyph:'秀', seal:'廿八', tag:'秀乐禁上 · 无色之极', alias:'一作「太素秀乐禁上天」',
+   prose:'无色界第四天，无色界之极。秀乐禁上，清净已极。修大乘之道可证此界，谓之真人。若空有两忘、结习俱尽，则升种民之天，永脱轮回。'},
+  /* 四梵天 */
+  {n:29, name:'无上常融天', realm:'sizhong', glyph:'融', seal:'廿九', tag:'结习顿忘 · 渐入神观', alias:'一作「太虚无上常融天」', stage:0,
+   prose:'四梵天之首，超脱三界之始。至此则结习顿忘，渐入神观；出二气之外，无年寿之限。日月之光不及，天人以自身光明相照，不生不灭。'},
+  {n:30, name:'玉隆腾胜天', realm:'sizhong', glyph:'腾', seal:'三十', tag:'神观转妙 · 逍遥无待', alias:'一作「太释玉隆腾胜天」', stage:1,
+   prose:'四梵天第二天。结习顿忘，神观转妙。种民居之，逍遥无待；三灾所不能及，劫会所不干，喜乐清净。'},
+  {n:31, name:'龙变梵度天', realm:'sizhong', glyph:'梵', seal:'卅一', tag:'清净无染 · 证不空果', stage:2,
+   prose:'四梵天第三天。龙变不测，梵度清净。居此者清净无染，证不空果，生死之苦永断，不复退转。'},
+  {n:32, name:'平育贾奕天', realm:'sizhong', glyph:'奕', seal:'卅二', tag:'洞入道妙 · 无上正觉', alias:'一作「太极平育贾奕天」', stage:3,
+   prose:'四梵天第四天，种民天之极。平育贾奕，洞入道妙，证无上正觉。销尽梵形余习之后，即可自由往来三清三境，随愿栖止。'},
+  /* 三清天 */
+  {n:33, name:'太清境大赤天', realm:'sanqing', glyph:'赤', seal:'卅三', tag:'玄炁化生 · 清静归根', lord:'道德', qi:'玄炁 · 先天玄白道炁', rank:'九仙所居', jing:'演洞神十二部经法',
+   prose:'三清天之一，道德天尊（太上老君）治化于此。由先天玄白道炁化成，境中赤红中和之气充盈，传授清静无为、归根复命之旨，随凡世历劫教化众生。居此者号九仙，形神俱妙，聚散随心，常往返四梵、三界，接引修行之士。世传《道德经》之本源，即出自此境。'},
+  {n:34, name:'上清境禹余天', realm:'sanqing', glyph:'禹', seal:'卅四', tag:'元炁化生 · 造化度人', lord:'灵宝', qi:'元炁 · 先天元黄道炁', rank:'九真所居', jing:'演洞玄十二部经章',
+   prose:'三清天之一，灵宝天尊所居。由先天元黄道炁化成，紫府琼台随炁凝结，星辰山川、万灵之象自在显化；先天青鸾、云麟往来其间，皆道炁自然所化。灵宝天尊于此执掌天地造化、诸天法度，炼度万灵，化解天地灾劫。居此者号九真，遍历诸天，随缘开化。'},
+  {n:35, name:'玉清境清微天', realm:'sanqing', glyph:'微', seal:'卅五', tag:'始炁化生 · 混沌本源', lord:'元始', qi:'始炁 · 先天始青道炁', rank:'九圣所居', jing:'演洞真十二部灵文',
+   prose:'三清天之一，元始天尊所居。由先天始青道炁化成，全境至清至虚，不借星辰身光，道体自具恒常光明；玄都玉京随道炁显化，虚空遍布先天云篆。元始天尊于此演说混沌本源、大道初始之义。居此者号九圣，形骸融于先天元炁，超脱一切应化之迹。'}
+];
+
+/* SECTION: helpers */
+function cn(n){
+  var d=['零','一','二','三','四','五','六','七','八','九'];
+  if(n<10){return d[n];}
+  if(n===10){return '十';}
+  if(n<20){return '十'+d[n%10];}
+  if(n<100){var t=Math.floor(n/10),r=n%10;return d[t]+'十'+(r?d[r]:'');}
+  return String(n);
+}
+function $(id){return document.getElementById(id);}
+function el(tag,cls){var e=document.createElement(tag);if(cls){e.className=cls;}return e;}
+function txt(node,s){node.textContent=s;return node;}
+function smoothTo(id){var t=$(id);if(t){t.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'});}}
+function lerpC(a,b,t){return [Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t)];}
+function cssC(c,a){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';}
+function zoneOf(n){if(n<=6)return 'z1';if(n<=24)return 'z2';if(n<=28)return 'z3';if(n<=32)return 'z4';if(n<=35)return 'z5';return 'z6';}
+
+/* SECTION: starfield */
+function starShadows(count,maxA){
+  var s=[];
+  for(var i=0;i<count;i++){
+    s.push((Math.random()*100).toFixed(2)+'vw '+(Math.random()*100).toFixed(2)+'vh 0 rgba(255,250,235,'+(0.14+Math.random()*maxA).toFixed(2)+')');
+  }
+  return s.join(',');
+}
+var starsAi=document.querySelector('#starsA i');
+var starsBi=document.querySelector('#starsB i');
+if(starsAi){starsAi.style.boxShadow=starShadows(108,0.34);}
+if(starsBi){starsBi.style.boxShadow=starShadows(46,0.42);}
+
+/* SECTION: sigil + brush + divider builders */
+var SIGIL_SVG='<svg viewBox="0 0 100 100" fill="none">'
+ +'<circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="1" opacity=".5"/>'
+ +'<circle cx="50" cy="50" r="37" stroke="currentColor" stroke-width="1" stroke-dasharray="4 5" opacity=".8"/>'
+ +'<circle cx="50" cy="50" r="28" stroke="currentColor" stroke-width=".6" opacity=".3"/>'
+ +'<g stroke="currentColor" stroke-width="1.6" opacity=".9">'
+ +'<line x1="50" y1="2" x2="50" y2="9"/><line x1="50" y1="91" x2="50" y2="98"/>'
+ +'<line x1="2" y1="50" x2="9" y2="50"/><line x1="91" y1="50" x2="98" y2="50"/>'
+ +'</g>'
+ +'<text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="30" fill="currentColor" font-family="Kaiti SC, STKaiti, KaiTi, serif"></text>'
+ +'</svg>';
+function buildSigil(glyphChar){
+  var box=el('div','h-sigil');
+  box.innerHTML=SIGIL_SVG;
+  var t=box.querySelector('text');
+  if(t){t.textContent=glyphChar;}
+  return box;
+}
+var BRUSH_SVG='<svg viewBox="0 0 300 10" fill="none">'
+ +'<path d="M3 6C60 2 120 8 178 4c40-2.6 80-1 119 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".85"/>'
+ +'<path d="M24 8.4c52 1 112-2.2 162-.4" stroke="currentColor" stroke-width="1" opacity=".35"/>'
+ +'</svg>';
+var CLOUD_SVG='<svg viewBox="0 0 1200 34" fill="none" preserveAspectRatio="none">'
+ +'<g stroke="currentColor" stroke-width="1" opacity=".6">'
+ +'<path d="M0 17H505"/><path d="M695 17H1200"/>'
+ +'<path d="M525 17a10 10 0 1 1 10-10"/><path d="M545 17a6 6 0 1 1 6-6"/>'
+ +'<path d="M675 17a10 10 0 1 0-10-10"/><path d="M655 17a6 6 0 1 0-6-6"/>'
+ +'<path d="M575 17h20M605 17h20"/>'
+ +'</g>'
+ +'<circle cx="600" cy="17" r="3.4" fill="currentColor" opacity=".8"/>'
+ +'</svg>';
+function cloudDivider(){
+  var d=el('div','cloud-div');
+  d.setAttribute('aria-hidden','true');
+  d.innerHTML=CLOUD_SVG;
+  return d;
+}
+
+/* SECTION: ladder builder */
+function buildLadder(n){
+  var box=el('div','h-ladder');
+  var cap=el('div','ladder-cap');
+  var l1=el('span');txt(l1,'欲界 · 一');
+  var l2=el('span','lc-cur');txt(l2,'第 '+cn(n)+' 重 / 三十六重');
+  var l3=el('span');txt(l3,'大罗 · 卅六');
+  cap.appendChild(l1);cap.appendChild(l2);cap.appendChild(l3);
+  var row=el('div','ladder');
+  for(var i=1;i<=36;i++){
+    var t=el('i');t.className=zoneOf(i)+(i===n?' cur':'');
+    row.appendChild(t);
+  }
+  box.appendChild(cap);box.appendChild(row);
+  return box;
+}
+
+/* SECTION: deco builder */
+function buildDeco(sec,rid){
+  var deco=el('div','deco');
+  var i,s;
+  if(rid==='yujie'){
+    for(i=0;i<9;i++){
+      s=el('span','p-ember');
+      s.style.left=(4+Math.random()*92)+'%';
+      s.style.animationDuration=(6+Math.random()*6)+'s';
+      s.style.animationDelay=(Math.random()*8)+'s';
+      var sz=(2.6+Math.random()*2.8).toFixed(1)+'px';
+      s.style.width=sz;s.style.height=sz;
+      deco.appendChild(s);
+    }
+  }else if(rid==='sejie'){
+    for(i=0;i<3;i++){
+      s=el('span','p-mist');
+      s.style.top=(6+i*30+Math.random()*10)+'%';
+      s.style.left=(i%2===0?-8:36)+'%';
+      s.style.animationDuration=(14+Math.random()*8)+'s';
+      s.style.animationDelay=(-Math.random()*10)+'s';
+      deco.appendChild(s);
+    }
+  }else if(rid==='wuse'){
+    var sizes=[230,370,520];
+    for(i=0;i<3;i++){
+      s=el('span','p-ring');
+      s.style.width=sizes[i]+'px';s.style.height=sizes[i]+'px';
+      s.style.animationDelay=(i*1.4)+'s';
+      deco.appendChild(s);
+    }
+  }else if(rid==='sizhong'){
+    for(i=0;i<10;i++){
+      s=el('span','p-mote');
+      s.style.left=(Math.random()*96)+'%';
+      s.style.bottom=(Math.random()*42)+'%';
+      var ms=(3+Math.random()*3).toFixed(1)+'px';
+      s.style.width=ms;s.style.height=ms;
+      s.style.animationDuration=(9+Math.random()*7)+'s';
+      s.style.animationDelay=(Math.random()*10)+'s';
+      deco.appendChild(s);
+    }
+  }else if(rid==='sanqing'){
+    var pos=[[10,16,150],[72,8,120],[58,70,180]];
+    for(i=0;i<3;i++){
+      s=el('span','p-orb');
+      s.style.left=pos[i][0]+'%';
+      s.style.top=pos[i][1]+'%';
+      s.style.width=pos[i][2]+'px';s.style.height=pos[i][2]+'px';
+      s.style.animationDelay=(i*2.2)+'s';
+      deco.appendChild(s);
+    }
+  }
+  sec.appendChild(deco);
+}
+
+/* SECTION: widget builders */
+function blockBox(title,wide){
+  var b=el('div','h-block'+(wide?' wide':''));
+  var h=el('h4','h-bt');
+  h.appendChild(el('i'));
+  h.appendChild(document.createTextNode(title));
+  b.appendChild(h);
+  return b;
+}
+function meter(barBox,label,val,max,capL,capR){
+  var lab=el('div','ui-label');txt(lab,label);
+  barBox.appendChild(lab);
+  var bar=el('div','bar');
+  var fill=el('i');fill.style.width=Math.round(val/max*100)+'%';
+  bar.appendChild(fill);barBox.appendChild(bar);
+  var cap=el('div','bar-cap');
+  var c1=el('span');txt(c1,capL);
+  var c2=el('span');txt(c2,capR);
+  cap.appendChild(c1);cap.appendChild(c2);barBox.appendChild(cap);
+}
+function widgetYujie(box,h){
+  meter(box,'升此天之修持',h.good,100,'修 '+h.good+' 善','欲界以百善为极');
+  var dots=el('div','root-dots');
+  for(var i=1;i<=6;i++){
+    var d=el('i');if(i<=h.roots){d.className='on';}
+    dots.appendChild(d);
+  }
+  var dt=el('span');txt(dt,'六根清净 · 已净 '+h.roots+' 根');
+  dots.appendChild(dt);box.appendChild(dots);
+  var note=el('div','note');txt(note,'欲界诸天寿量递增：第一天人寿九万岁，愈上愈长；然寿尽仍堕，须更进修持。');
+  box.appendChild(note);
+}
+function widgetSejie(box,h){
+  var badge=el('div','tier-badge');txt(badge,h.tier);
+  box.appendChild(badge);
+  var pair=el('div','bar-pair');
+  box.appendChild(pair);
+  var b1=el('div');meter(b1,'戒行',h.jie,700,'持 '+h.jie+' 戒','上元七百戒为极');
+  var b2=el('div');meter(b2,'善功',h.gong,800,'积 '+h.gong+' 善功','上元八百善功为极');
+  pair.appendChild(b1);pair.appendChild(b2);
+}
+function widgetWuse(box){
+  var chips=el('div','chips');
+  ['无形无质 · 唯真人能见','无日月星辰','寿量无尽 · 未出轮回','空有两忘 · 方升种民'].forEach(function(t){
+    var c=el('span','chip');txt(c,t);chips.appendChild(c);
+  });
+  box.appendChild(chips);
+}
+function widgetSizhong(box,h){
+  var st=el('div','stages');
+  ['常融','玉隆','梵度','贾奕'].forEach(function(nm,i){
+    var s=el('div','stage'+(i===h.stage?' on':''));
+    s.appendChild(el('i'));
+    s.appendChild(txt(el('span'),nm));
+    st.appendChild(s);
+  });
+  box.appendChild(st);
+  var chips=el('div','chips');
+  ['出二气之外 · 无年寿之限','三灾不及 · 劫会不干','身光相照 · 不生不灭'].forEach(function(t){
+    var c=el('span','chip');txt(c,t);chips.appendChild(c);
+  });
+  box.appendChild(chips);
+}
+function widgetSanqing(box,h){
+  var row=el('div','seal-row');
+  var seal=el('div','seal');txt(seal,h.lord);
+  var kv=el('div','kv-chips');
+  [['化炁',h.qi],['仙真',h.rank],['经法',h.jing]].forEach(function(r){
+    var c=el('span','chip');
+    c.appendChild(txt(el('b'),r[0]+' · '));
+    c.appendChild(document.createTextNode(r[1]));
+    kv.appendChild(c);
+  });
+  row.appendChild(seal);row.appendChild(kv);
+  box.appendChild(row);
+}
+
+/* SECTION: build gates + heavens */
+var journey=$('journey');
+var heavenEls=[];
+
+function buildGate(rid){
+  var g=GATES[rid], meta=REALM_META[rid];
+  var sec=el('section','gate');
+  sec.id='gate-'+rid;
+  sec.dataset.realm=rid;
+  var c=meta.color;
+  sec.style.setProperty('--gacc','rgb('+c[0]+','+c[1]+','+c[2]+')');
+  sec.style.setProperty('--gline',cssC(c,0.28));
+  sec.style.setProperty('--gglow',cssC(c,0.34));
+  sec.style.setProperty('--gsoft',cssC(c,0.09));
+  sec.style.setProperty('--oacc',cssC(c,0.95));
+  sec.style.setProperty('--oline',cssC(c,0.4));
+
+  var wrap=el('div','wrap');
+  var emb=el('div','g-emblem');
+  emb.innerHTML=GATE_ICONS[rid];
+  var no=el('p','g-no');txt(no,g.no);
+  var ti=el('h2','g-title serif');txt(ti,g.title);
+  var su=el('p','g-sub');txt(su,g.sub);
+  var orn=el('div','orn');
+  orn.appendChild(el('i'));
+  orn.appendChild(txt(el('b'),'✦'));
+  orn.appendChild(el('i'));
+  var qu=el('div','g-quote');
+  qu.appendChild(document.createTextNode(g.quote));
+  qu.appendChild(txt(el('i'),g.qsrc));
+  var pr=el('div','g-prose');pr.innerHTML=g.prose;
+  var fa=el('div','g-facts');
+  g.facts.forEach(function(f){
+    var s=el('span','g-fact');
+    s.appendChild(txt(el('b'),f[0]));
+    s.appendChild(document.createTextNode(f[1]));
+    fa.appendChild(s);
+  });
+  wrap.appendChild(emb);wrap.appendChild(no);wrap.appendChild(ti);wrap.appendChild(su);
+  wrap.appendChild(orn);wrap.appendChild(qu);wrap.appendChild(pr);wrap.appendChild(fa);
+  sec.appendChild(wrap);
+  return sec;
+}
+
+function buildHeaven(h,idxInRealm,realmCount){
+  var meta=REALM_META[h.realm];
+  var next=REALM_META[meta.next]||meta;
+  var t=((idxInRealm+1)/(realmCount+1))*0.5;
+  var c=lerpC(meta.color,next.color,t);
+
+  var cls='heaven';
+  if(h.realm==='wuse'){cls+=' layout-center';}
+  var sec=el('section',cls);
+  sec.id='h'+h.n;
+  sec.dataset.realm=h.realm;
+  sec.dataset.n=h.n;
+  sec.style.setProperty('--hacc','rgb('+c[0]+','+c[1]+','+c[2]+')');
+  sec.style.setProperty('--hline',cssC(c,0.32));
+  sec.style.setProperty('--hglow',cssC(c,0.42));
+  sec.style.setProperty('--hsoft',cssC(c,0.095));
+  sec.style.setProperty('--hsoft2',cssC(c,0.05));
+
+  var gly=el('div','h-glyph');txt(gly,h.glyph);
+  gly.setAttribute('aria-hidden','true');
+  sec.appendChild(gly);
+  buildDeco(sec,h.realm);
+
+  var wrap=el('div','wrap');
+  var inner=el('div','h-inner');
+
+  var head=el('header','h-head');
+  head.appendChild(buildSigil(h.glyph));
+  var titles=el('div','h-titles');
+  titles.appendChild(txt(el('div','h-ord'),'第 '+cn(h.n)+' 重 · '+meta.name));
+  var nameRow=el('div','h-nameRow');
+  nameRow.appendChild(txt(el('h3','h-name serif'),h.name));
+  var st=el('span','sealstamp');txt(st,h.seal);st.setAttribute('aria-hidden','true');
+  nameRow.appendChild(st);
+  titles.appendChild(nameRow);
+  var brush=el('div','brush');brush.innerHTML=BRUSH_SVG;brush.setAttribute('aria-hidden','true');
+  titles.appendChild(brush);
+  titles.appendChild(txt(el('div','h-tag'),h.tag));
+  if(h.alias){titles.appendChild(txt(el('div','h-alias'),h.alias));}
+  head.appendChild(titles);
+  var plaque=el('div','h-plaque');txt(plaque,meta.name+' · 第'+cn(h.n)+'重');
+  plaque.setAttribute('aria-hidden','true');
+  head.appendChild(plaque);
+  inner.appendChild(head);
+
+  inner.appendChild(buildLadder(h.n));
+
+  var body=el('div','h-body');
+  var b1=blockBox('境界风貌',true);
+  b1.appendChild(txt(el('p','drop'),h.prose));
+  body.appendChild(b1);
+
+  var b2=null;
+  if(h.realm==='yujie'){b2=blockBox('修持升转',false);widgetYujie(b2,h);}
+  else if(h.realm==='sejie'){b2=blockBox('戒功阶位',false);widgetSejie(b2,h);}
+  else if(h.realm==='wuse'){b2=blockBox('此界之相',false);widgetWuse(b2);}
+  else if(h.realm==='sizhong'){b2=blockBox('四梵之阶',false);widgetSizhong(b2,h);}
+  else if(h.realm==='sanqing'){b2=blockBox('圣境档案',false);widgetSanqing(b2,h);}
+  if(b2){body.appendChild(b2);}
+
+  if(h.kalpa){
+    var b3=blockBox('劫运',false);
+    b3.appendChild(txt(el('p'),h.kalpa));
+    body.appendChild(b3);
+  }
+  inner.appendChild(body);
+
+  var nav=el('nav','h-nav');
+  var prev=el('button','h-navbtn');prev.type='button';
+  prev.appendChild(txt(el('em'),'上一重'));
+  var nextB=el('button','h-navbtn next');nextB.type='button';
+  nextB.appendChild(txt(el('em'),'下一重'));
+  if(h.n===1){
+    prev.appendChild(txt(el('b'),'天层总览'));
+    prev.dataset.go='sec-overview';
+  }else{
+    prev.appendChild(txt(el('b'),cn(h.n-1)+'重 · '+HEAVENS[h.n-2].name));
+    prev.dataset.go='h'+(h.n-1);
+  }
+  if(h.n===35){
+    nextB.appendChild(txt(el('b'),'大罗天'));
+    nextB.dataset.go='sec-daluo';
+  }else{
+    nextB.appendChild(txt(el('b'),cn(h.n+1)+'重 · '+HEAVENS[h.n].name));
+    nextB.dataset.go='h'+(h.n+1);
+  }
+  nav.appendChild(prev);nav.appendChild(nextB);
+  inner.appendChild(nav);
+
+  wrap.appendChild(inner);
+  sec.appendChild(wrap);
+  return sec;
+}
+
+['yujie','sejie','wuse','sizhong','sanqing'].forEach(function(rid){
+  journey.appendChild(cloudDivider());
+  journey.appendChild(buildGate(rid));
+  var list=HEAVENS.filter(function(h){return h.realm===rid;});
+  list.forEach(function(h,i){
+    var sec=buildHeaven(h,i,list.length);
+    journey.appendChild(sec);
+    heavenEls.push(sec);
+  });
+});
+heavenEls.push($('sec-daluo'));
+var daluoSec=$('sec-daluo');
+daluoSec.parentNode.insertBefore(cloudDivider(),daluoSec);
+$('daluoLadder').appendChild(buildLadder(36));
+
+/* SECTION: nav wiring */
+document.addEventListener('click',function(e){
+  var t=e.target;
+  while(t&&t!==document){
+    if(t.dataset&&t.dataset.go){smoothTo(t.dataset.go);return;}
+    t=t.parentElement;
+  }
+});
+document.querySelectorAll('.band').forEach(function(b){b.addEventListener('click',function(){smoothTo(b.dataset.target);});});
+var dockBtns=document.querySelectorAll('.dock button');
+dockBtns.forEach(function(b){b.addEventListener('click',function(){smoothTo(b.dataset.target);});});
+$('heroGo').addEventListener('click',function(){smoothTo('sec-overview');});
+$('toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:REDUCE?'auto':'smooth'});});
+
+/* SECTION: index sheet */
+var idxSheet=$('idxSheet'),idxMask=$('sheetMask'),idxList=$('idxList');
+function openIdx(){idxSheet.classList.add('open');idxMask.classList.add('on');document.documentElement.style.overflow='hidden';}
+function closeIdx(){idxSheet.classList.remove('open');idxMask.classList.remove('on');document.documentElement.style.overflow='';}
+$('idxClose').addEventListener('click',closeIdx);
+idxMask.addEventListener('click',closeIdx);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeIdx();}});
+$('pill').addEventListener('click',openIdx);
+
+['yujie','sejie','wuse','sizhong','sanqing'].forEach(function(rid){
+  var gh=el('div','idx-group');txt(gh,REALM_META[rid].name+' · '+GATES[rid].title);
+  idxList.appendChild(gh);
+  HEAVENS.filter(function(h){return h.realm===rid;}).forEach(function(h){
+    var b=el('button','idx-item');b.type='button';
+    b.appendChild(txt(el('em'),'第'+cn(h.n)+'重'));
+    b.appendChild(txt(el('b'),h.name));
+    b.appendChild(txt(el('span'),h.tag));
+    b.addEventListener('click',function(){closeIdx();smoothTo('h'+h.n);});
+    idxList.appendChild(b);
+  });
+});
+(function(){
+  var gh=el('div','idx-group');txt(gh,'圣境 · 大罗天');
+  idxList.appendChild(gh);
+  var b=el('button','idx-item');b.type='button';
+  b.appendChild(txt(el('em'),'第'+cn(36)+'重'));
+  b.appendChild(txt(el('b'),'大罗天'));
+  b.appendChild(txt(el('span'),'包罗诸天 · 道之本体'));
+  b.addEventListener('click',function(){closeIdx();smoothTo('sec-daluo');});
+  idxList.appendChild(b);
+})();
+
+/* SECTION: observers */
+var revealObs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');revealObs.unobserve(e.target);}
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal,.gate,.heaven').forEach(function(x){revealObs.observe(x);});
+
+var pill=$('pill'),pillNo=$('pillNo'),pillName=$('pillName');
+var cardNameByN={};
+HEAVENS.forEach(function(h){cardNameByN[h.n]=h.name;});
+cardNameByN[36]='大罗天';
+
+function setRealmActive(id){
+  if(!REALM_META[id]){return;}
+  document.body.dataset.realm=id;
+  setCanvasTarget(id);
+  dockBtns.forEach(function(b){b.classList.toggle('on',b.dataset.realm===id);});
+}
+var realmObs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){setRealmActive(e.target.dataset.realm);}
+  });
+},{rootMargin:'-36% 0px -56% 0px'});
+document.querySelectorAll('[data-realm]').forEach(function(s){realmObs.observe(s);});
+
+var posObs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      var n=parseInt(e.target.dataset.n,10);
+      if(n){
+        pillNo.textContent='第 '+cn(n)+' 重';
+        pillName.textContent=cardNameByN[n]||'';
+      }
+    }
+  });
+},{rootMargin:'-44% 0px -50% 0px'});
+heavenEls.forEach(function(s){posObs.observe(s);});
+
+/* SECTION: scroll progress + parallax */
+var hero=$('top'),topfill=$('topfill'),jTop=0,jBot=1;
+var starsA=$('starsA'),starsB=$('starsB');
+var moon=document.querySelector('.hero-moon');
+var mtns=document.querySelectorAll('.mtn');
+function measure(){
+  jTop=journey.offsetTop;
+  var d=$('sec-daluo');
+  jBot=d.offsetTop+d.offsetHeight;
+}
+var ticking=false;
+function onScroll(){
+  if(ticking){return;}
+  ticking=true;
+  requestAnimationFrame(function(){
+    var y=window.scrollY||window.pageYOffset;
+    var mid=y+window.innerHeight*0.5;
+    var p=Math.max(0,Math.min(1,(mid-jTop)/(jBot-jTop)));
+    topfill.style.width=(p*100).toFixed(2)+'%';
+    pill.classList.toggle('show',y>hero.offsetHeight*0.55);
+    $('toTop').classList.toggle('show',y>hero.offsetHeight*1.5);
+    if(!REDUCE&&y<window.innerHeight*1.6){
+      starsA.style.transform='translate3d(0,'+(y*0.05).toFixed(1)+'px,0)';
+      starsB.style.transform='translate3d(0,'+(y*0.1).toFixed(1)+'px,0)';
+      if(moon){moon.style.transform='translate(-50%,'+(y*0.16).toFixed(1)+'px)';}
+      mtns.forEach(function(m){
+        var sp=parseFloat(m.dataset.sp||'0.04');
+        m.style.transform='translate3d(0,'+(y*sp).toFixed(1)+'px,0)';
+      });
+    }
+    ticking=false;
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',function(){measure();onScroll();});
+measure();
+onScroll();
+
+/* SECTION: canvas */
+var cv=$('qi'),ctx=cv.getContext('2d');
+var PR=Math.min(window.devicePixelRatio||1,1.6);
+function sizeCanvas(){
+  cv.width=Math.round(window.innerWidth*PR);
+  cv.height=Math.round(window.innerHeight*PR);
+}
+sizeCanvas();
+window.addEventListener('resize',function(){sizeCanvas();if(REDUCE){drawOnce();}});
+var N=Math.max(30,Math.min(56,Math.round(window.innerWidth/7)));
+var parts=[];
+for(var i=0;i<N;i++){
+  var isGlow=i<7;
+  parts.push({
+    x:Math.random()*cv.width,
+    y:Math.random()*cv.height,
+    r:((isGlow?2.2:0.5)+Math.random()*(isGlow?1.6:1.4))*PR,
+    v:-(Math.random()*0.34+(isGlow?0.07:0.1))*PR,
+    w:Math.random()*Math.PI*2,
+    a:(isGlow?0.16:0.06)+Math.random()*0.2,
+    glow:isGlow
+  });
+}
+var col={r:228,g:110,b:66},target={r:228,g:110,b:66};
+function setCanvasTarget(id){
+  var m=REALM_META[id];
+  if(!m){return;}
+  if(REDUCE){col={r:m.color[0],g:m.color[1],b:m.color[2]};target={r:m.color[0],g:m.color[1],b:m.color[2]};drawOnce();return;}
+  target={r:m.color[0],g:m.color[1],b:m.color[2]};
+}
+function fillFor(p,alpha){
+  var base='rgba('+(col.r|0)+','+(col.g|0)+','+(col.b|0)+','+alpha.toFixed(3)+')';
+  if(p.glow){ctx.shadowBlur=12*PR;ctx.shadowColor=base;}else{ctx.shadowBlur=0;}
+  ctx.fillStyle=base;
+}
+function drawOnce(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i];
+    fillFor(p,p.a);
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.2832);ctx.fill();
+  }
+  ctx.shadowBlur=0;
+}
+var shoot={on:false,x:0,y:0,vx:0,vy:0,life:0,wait:200};
+function drawShoot(){
+  if(!shoot.on){
+    shoot.wait--;
+    if(shoot.wait<=0){
+      shoot.on=true;
+      shoot.x=Math.random()*cv.width*0.66;
+      shoot.y=Math.random()*cv.height*0.34;
+      var sp=(4.4+Math.random()*4)*PR;
+      shoot.vx=sp;shoot.vy=sp*0.4;
+      shoot.life=1;
+    }
+    return;
+  }
+  shoot.x+=shoot.vx;shoot.y+=shoot.vy;shoot.life-=0.015;
+  if(shoot.life<=0||shoot.x>cv.width+90||shoot.y>cv.height+90){
+    shoot.on=false;shoot.wait=260+Math.round(Math.random()*440);
+    return;
+  }
+  var g=ctx.createLinearGradient(shoot.x,shoot.y,shoot.x-shoot.vx*7,shoot.y-shoot.vy*7);
+  g.addColorStop(0,'rgba(255,248,224,'+(0.8*shoot.life).toFixed(2)+')');
+  g.addColorStop(1,'rgba(255,248,224,0)');
+  ctx.strokeStyle=g;ctx.lineWidth=1.3*PR;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(shoot.x,shoot.y);ctx.lineTo(shoot.x-shoot.vx*7,shoot.y-shoot.vy*7);ctx.stroke();
+}
+function tick(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  col.r+=(target.r-col.r)*0.02;
+  col.g+=(target.g-col.g)*0.02;
+  col.b+=(target.b-col.b)*0.02;
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i];
+    p.w+=0.02;
+    p.y+=p.v;
+    p.x+=Math.sin(p.w)*0.16*PR;
+    if(p.y<-14){p.y=cv.height+14;p.x=Math.random()*cv.width;}
+    var tw=0.72+0.28*Math.sin(p.w*2);
+    fillFor(p,p.a*tw);
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.2832);ctx.fill();
+  }
+  ctx.shadowBlur=0;
+  drawShoot();
+  requestAnimationFrame(tick);
+}
+if(REDUCE){drawOnce();}else{requestAnimationFrame(tick);}
+setRealmActive('yujie');
+</script>
+
+<script src="./gallery-return.js"></script>
+</body>
+</html>

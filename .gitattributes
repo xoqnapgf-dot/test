@@ -1,0 +1,2 @@
+# Preserve original whitespace in imported standalone HTML works.
+standalone/*.html -whitespace

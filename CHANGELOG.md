@@ -10,3 +10,9 @@
 - No sensitive document contents or passwords are recorded here.
 - Added an experimental separate static build that encrypts project resources and decrypts them through a service worker; the original checkout and Git history remain unchanged.
 - Removed the separate Suno unlock screen; its dataset is protected by the gallery encryption in a private static build.
+
+## Public gallery restoration
+
+- Removed the password gate and experimental encryption deployment.
+- Restored the 11 standalone HTML works and the Suno collection as public files; opening any exhibit no longer requires a password.
+- Refreshed the gallery cache and retained the independent project entry points and return controls.
