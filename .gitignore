@@ -1,0 +1,5 @@
+# Encrypted deployment output is generated locally, not part of the source checkout.
+/private-deployment/
+/private-deployment.tmp-*/
+# Standalone plaintext must never be committed accidentally.
+/standalone/*.html

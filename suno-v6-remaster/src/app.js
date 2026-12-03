@@ -1,8 +1,8 @@
-/* Suno v6 Remaster - viewer. Classic script, no network, no fetch(): data comes from data/songs.js. */
+/* Suno prompt viewer. Data is decrypted by the gallery deployment service worker. */
 (function () {
   'use strict';
 
-  var SONGS = window.SUNO_SONGS || [];
+  var SONGS = [];
   var UI = {
     en: {
       search: 'Search title, language, lyrics…',
@@ -180,6 +180,14 @@
     chipsEl = document.getElementById('chips');
     searchEl = document.getElementById('q');
     countEl = document.getElementById('count');
+    var status = document.getElementById('data-status');
+    if (Array.isArray(window.SUNO_SONGS)) {
+      SONGS = window.SUNO_SONGS;
+      document.getElementById('protected-content').hidden = false;
+      status.hidden = true;
+    } else {
+      status.textContent = 'The collection is unavailable. Open this page from the unlocked encrypted gallery.';
+    }
     searchEl.addEventListener('input', function () { state.q = searchEl.value; applyFilter(); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-set-ui]'), function (b) {
       b.addEventListener('click', function () {
