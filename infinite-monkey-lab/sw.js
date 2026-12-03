@@ -1,5 +1,5 @@
 /* Keep APP_VERSION in sync with app.js FALLBACK_VERSION before publishing an update. */
-const APP_VERSION = "1.0.0";
+const APP_VERSION = "1.0.1";
 const CACHE_NAME = `infinite-monkey-lab-v${APP_VERSION}`;
 const CACHE_PREFIX = "infinite-monkey-lab-";
 const PRECACHE_URLS = [

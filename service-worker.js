@@ -1,11 +1,10 @@
 /* Cache the gallery shell and self-contained works; projects may cache their own assets. */
-const CACHE_NAME = 'ai-works-gallery-v3';
+const CACHE_NAME = 'ai-works-gallery-v4';
 const SHELL_FILES = [
   "./",
   "./index.html",
   "./gallery.css",
   "./gallery.js",
-  "./gallery-return.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -19,8 +18,6 @@ const SHELL_FILES = [
   "./suno-v6-remaster/src/app.js",
   "./suno-v6-remaster/src/style.css",
   "./suno-v6-remaster/data/songs.js",
-  "./suno-v6-remaster/gallery-return.js",
-  "./standalone/gallery-return.js",
   "./standalone/gpt-6-sol-max鹈鹕自行车我就是.html",
   "./standalone/match_p5brush.html",
   "./standalone/opus5.5high一纸为证.html",

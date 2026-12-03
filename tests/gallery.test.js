@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
-test('all project and single-file entries exist and have return-to-gallery controls', () => {
+test('all project and single-file entries exist without added overlay controls', () => {
   const source = read('gallery.js');
   const block = source.split('const categories =')[0];
   const ids = Array.from(block.matchAll(/\{ id: '([a-z0-9-]+)'/g), m => m[1]);
@@ -14,15 +14,14 @@ test('all project and single-file entries exist and have return-to-gallery contr
   assert.equal(new Set(ids).size, 11);
   assert.equal(new Set(standalone).size, 11);
   for (const id of ids) {
-    assert.match(read(`${id}/index.html`), /src=["']\.\/gallery-return\.js["']/);
-    assert.ok(fs.existsSync(path.join(root, id, 'gallery-return.js')));
+    assert.ok(fs.existsSync(path.join(root, id, 'index.html')));
+    assert.doesNotMatch(read(`${id}/index.html`), /gallery-return\.js/);
   }
   for (const name of standalone) {
-    assert.match(read(`standalone/${name}`), /src=["']\.\/gallery-return\.js["']/);
+    assert.doesNotMatch(read(`standalone/${name}`), /gallery-return\.js/);
     assert.ok(read('service-worker.js').includes(name), `${name} missing from cache`);
   }
-  assert.ok(fs.existsSync(path.join(root, 'standalone/gallery-return.js')));
-  assert.match(source, /gallery-close-preview/);
+  assert.doesNotMatch(source, /gallery-close-preview|target = '_blank'/);
 });
 
 test('gallery opens without a gate and caches only existing files', () => {

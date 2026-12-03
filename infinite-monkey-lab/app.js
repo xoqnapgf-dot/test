@@ -3,13 +3,11 @@
 
   const Core = window.MonkeyCore;
   const STORE_KEY = "infinite-monkey-lab.state.v1";
-  const FALLBACK_VERSION = "1.0.0";
+  const FALLBACK_VERSION = "1.0.1";
   const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
   const $ = (id) => document.getElementById(id);
 
   const elements = {
-    standaloneHint: $("standaloneHint"),
-    closeStandaloneHint: $("closeStandaloneHint"),
     versionBadge: $("versionBadge"),
     storageNotice: $("storageNotice"),
     startupNotice: $("startupNotice"),
@@ -1264,19 +1262,7 @@
     }
   }
 
-  function detectStandaloneMode() {
-    let displayModeStandalone = false;
-    try {
-      displayModeStandalone = Boolean(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
-    } catch (_) {
-      displayModeStandalone = false;
-    }
-    const isStandalone = window.navigator.standalone === true || displayModeStandalone;
-    elements.standaloneHint.hidden = isStandalone;
-  }
-
   function bindEvents() {
-    elements.closeStandaloneHint.addEventListener("click", () => { elements.standaloneHint.hidden = true; });
     elements.drawButton.addEventListener("click", drawOne);
     elements.verifyButton.addEventListener("click", verifyReproducibility);
     elements.ignoreButton.addEventListener("click", ignorePending);
@@ -1388,7 +1374,6 @@
     if (loaded.firstRun || !loaded.state) persistState();
     requestPersistentStorageOnFirstRun(loaded.firstRun);
     bindEvents();
-    detectStandaloneMode();
     registerServiceWorker();
     updateStorageNotice();
     renderAll();
