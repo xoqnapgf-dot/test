@@ -54,48 +54,52 @@ test('gallery opens directly and all 22 works link to real pages', async () => {
   await page.getByRole('button', {name:'全部展品'}).click();
 });
 
-test('Suno opens without a second password and returns to the gallery', async () => {
+async function backToGallery() {
+  await page.goBack({waitUntil:'domcontentloaded'});
+  await page.locator('.exhibit-card').first().waitFor();
+}
+
+test('Suno opens in the same tab and browser back returns to the gallery', async () => {
   const card = page.locator('.exhibit-card').filter({hasText:'Suno v6 Remaster'});
-  await card.locator('.preview-button').click();
-  const frame = page.frameLocator('#preview-frame');
-  await frame.locator('details.song').first().waitFor();
-  assert.equal(await frame.locator('details.song').count(), 75);
-  assert.equal(await frame.locator('input[type=password]').count(), 0);
-  await frame.locator('#gallery-return').click();
-  await page.waitForSelector('#preview', {state:'hidden'});
+  await card.locator('.full-link').click();
+  await page.locator('details.song').first().waitFor();
+  assert.equal(await page.locator('details.song').count(), 75);
+  assert.equal(await page.locator('input[type=password], #gallery-return').count(), 0);
+  await backToGallery();
 });
 
-test('a single-file work opens in the iframe and returns', async () => {
+test('single-file work opens without overlay and browser back returns', async () => {
   const card = page.locator('.exhibit-card').filter({hasText:'葬天殇 · 界域全图'});
-  await card.locator('.preview-button').click();
-  const frame = page.frameLocator('#preview-frame');
-  await frame.locator('#gallery-return').waitFor();
-  assert.match(await page.locator('#preview-frame').getAttribute('src'), /standalone/);
-  await frame.locator('#gallery-return').click();
-  await page.waitForSelector('#preview', {state:'hidden'});
+  await card.locator('.full-link').click();
+  assert.match(page.url(), /standalone/);
+  assert.equal(await page.locator('#gallery-return').count(), 0);
+  await backToGallery();
 });
 
 test('gallery service worker installs with available offline resources', async () => {
   await page.evaluate(() => navigator.serviceWorker.ready);
   const result = await page.evaluate(async () => {
-    const cache = await caches.open('ai-works-gallery-v3');
+    const cache = await caches.open('ai-works-gallery-v4');
     return {shell:!!(await cache.match('./index.html')), songData:!!(await cache.match('./suno-v6-remaster/data/songs.js')), standalone:!!(await cache.match('./standalone/pelican-bike.html'))};
   });
   assert.deepEqual(result, {shell:true, songData:true, standalone:true});
 });
 
-test('AI cubes and the monkey app load from the gallery', async () => {
-  const cubes = [ ['六面星图', '#scene'], ['AI Orbit Cube', '#world-canvas'] ];
-  for (const [name, selector] of cubes) {
-    await page.locator('.exhibit-card').filter({hasText:name}).locator('.preview-button').click();
-    await page.frameLocator('#preview-frame').locator(selector).waitFor();
-    await page.frameLocator('#preview-frame').locator('#gallery-return').click();
-    await page.waitForSelector('#preview', {state:'hidden'});
+test('AI cubes and the monkey app load and use ordinary browser back', async () => {
+  for (const [name, selector] of [['六面星图', '#scene'], ['AI Orbit Cube', '#world-canvas']]) {
+    await page.locator('.exhibit-card').filter({hasText:name}).locator('.full-link').click();
+    await page.locator(selector).waitFor();
+    assert.equal(await page.locator('#gallery-return').count(), 0);
+    if (name === '六面星图') assert.equal(await page.locator('#hint').isVisible(), false);
+    await backToGallery();
   }
-  await page.locator('.exhibit-card').filter({hasText:'无限猴子'}).locator('.preview-button').click();
-  const frame = page.frameLocator('#preview-frame');
-  await frame.locator('#drawButton').click();
-  await frame.locator('#saveButton:not([disabled])').waitFor();
-  await frame.locator('#gallery-return').click();
-  await page.waitForSelector('#preview', {state:'hidden'});
+  await page.locator('.exhibit-card').filter({hasText:'无限猴子'}).locator('.full-link').click();
+  assert.equal(await page.locator('#standaloneHint, #gallery-return').count(), 0);
+  await page.locator('#drawButton').click();
+  await page.locator('#saveButton:not([disabled])').waitFor();
+  assert.ok(await page.evaluate(() => localStorage.getItem('infinite-monkey-lab.state.v1')));
+  await backToGallery();
+  await page.locator('.exhibit-card').filter({hasText:'无限猴子'}).locator('.full-link').click();
+  assert.ok(await page.evaluate(() => localStorage.getItem('infinite-monkey-lab.state.v1')));
+  await backToGallery();
 });

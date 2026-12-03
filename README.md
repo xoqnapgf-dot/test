@@ -9,7 +9,7 @@ Each project is a fresh test: it is built from scratch, without reading earlier 
 
 ## Gallery and iPhone home-screen app
 
-The root [`index.html`](index.html) is the gallery. It lists 11 project folders and 11 standalone HTML works in [`standalone/`](standalone/), with search, category filters, previews and links to the full works. Every work has a return-to-gallery control.
+The root [`index.html`](index.html) is the gallery. It lists 11 project folders and 11 standalone HTML works in [`standalone/`](standalone/), with search, category filters and links to the full works. Works open in the same tab, so the browser back button or supported system gesture returns to the gallery without covering the artwork.
 
 **This is a public, unencrypted website.** Anyone with the URL or repository access can browse the works and the Suno data. Do not publish private content or credentials here. Making the repository private later does not necessarily make GitHub Pages private, and old public versions may remain in copies or caches.
 

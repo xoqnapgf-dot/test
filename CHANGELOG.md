@@ -16,3 +16,8 @@
 - Removed the password gate and experimental encryption deployment.
 - Restored the 11 standalone HTML works and the Suno collection as public files; opening any exhibit no longer requires a password.
 - Refreshed the gallery cache and retained the independent project entry points and return controls.
+
+## Gallery navigation
+
+- Open works in the same tab for native browser-back navigation; remove the gallery overlay and return controls.
+- Hide the cube gesture hint and remove the optional monkey home-screen prompt; keep storage warnings.

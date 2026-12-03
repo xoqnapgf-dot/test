@@ -43,10 +43,6 @@
   const filtersEl = document.getElementById('filters');
   const search = document.getElementById('search');
   const empty = document.getElementById('empty-state');
-  const preview = document.getElementById('preview');
-  const frame = document.getElementById('preview-frame');
-  const title = document.getElementById('preview-title');
-  const fullLink = document.getElementById('open-full');
   const filter = { category: 'all', query: '' };
 
   function element(tag, className, text) {
@@ -66,8 +62,6 @@
     const cover = element('a', 'cover');
     const url = exhibitUrl(exhibit);
     cover.href = url;
-    cover.target = '_blank';
-    cover.rel = 'noopener';
     cover.setAttribute('aria-label', `打开：${exhibit.title}`);
     const indexMark = element('span', 'cover-index', `EXHIBIT ${String(index + 1).padStart(2, '0')}`);
     cover.append(indexMark);
@@ -92,21 +86,14 @@
     const heading = element('h3', 'card-title');
     const headingLink = element('a', '', exhibit.title);
     headingLink.href = url;
-    headingLink.target = '_blank';
-    headingLink.rel = 'noopener';
     heading.append(headingLink);
     const desc = element('p', 'card-desc', exhibit.description);
     const tags = element('div', 'tag-row');
     exhibit.tags.forEach(tag => tags.append(element('span', 'tech-tag', tag)));
     const actions = element('div', 'card-actions');
-    const previewButton = element('button', 'preview-button', '展厅预览');
-    previewButton.type = 'button';
-    previewButton.addEventListener('click', () => openPreview(exhibit, index));
-    const open = element('a', 'full-link', '独立展室 ↗');
+    const open = element('a', 'full-link', '进入作品 ↗');
     open.href = url;
-    open.target = '_blank';
-    open.rel = 'noopener';
-    actions.append(previewButton, open);
+    actions.append(open);
     card.append(cover, meta, heading, desc, tags, actions);
     card.dataset.category = exhibit.category;
     card.dataset.search = `${exhibit.title} ${exhibit.description} ${exhibit.categoryName} ${exhibit.tags.join(' ')}`.toLowerCase();
@@ -143,36 +130,11 @@
     empty.hidden = visible !== 0;
   }
 
-  function openPreview(exhibit, index) {
-    preview.hidden = false;
-    document.body.style.overflow = 'hidden';
-    title.textContent = exhibit.title;
-    document.getElementById('preview-number').textContent = `EXHIBIT ${String(index + 1).padStart(2, '0')}`;
-    frame.title = `作品预览：${exhibit.title}`;
-    const url = exhibitUrl(exhibit);
-    fullLink.href = url;
-    frame.src = url;
-    document.getElementById('close-preview').focus();
-  }
-
-  function closePreview() {
-    if (preview.hidden) return;
-    preview.hidden = true;
-    frame.src = 'about:blank';
-    document.body.style.overflow = '';
-  }
-
-  document.getElementById('close-preview').addEventListener('click', closePreview);
-  document.querySelectorAll('[data-close-preview]').forEach(node => node.addEventListener('click', closePreview));
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closePreview();
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       search.focus();
     }
-  });
-  window.addEventListener('message', event => {
-    if (event.source === frame.contentWindow && event.data?.type === 'gallery-close-preview') closePreview();
   });
   search.addEventListener('input', () => {
     filter.query = search.value;
