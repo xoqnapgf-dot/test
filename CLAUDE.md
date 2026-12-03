@@ -13,7 +13,8 @@ web design. Every piece of work follows the same shape:
 - Readable source lives in the project's `src/`, build/analysis scripts in `tools/`, and a
   `README.md` explains what it is and how to rebuild. `node_modules/` is never committed.
 - Animation/video work is delivered as a real-time web page, not a rendered video file.
-- Add a row for every new project to the table in the root `README.md`.
+- Keep private source text and credentials out of tracked plaintext files. Store protected material only in an encrypted archive; never store its password in the repository. Operational logs and summaries should record actions, not sensitive content.
+- Add a row for every new project to the table in the root `README.md` and the root gallery catalog. Every project entry page should include its local `gallery-return.js` so it remains self-contained and visitors can return to the lobby.
 - **Every new project starts from a blank slate.** Do not open, read or reuse the existing
   projects' code, scripts, assets or notes (including their READMEs and the root `README.md`
   table) to guide a new one, so each test shows what the model does on its own. Look at earlier

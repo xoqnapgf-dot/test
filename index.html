@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101115">
+<meta name="description" content="AI作品试验展厅：浏览、预览并进入每个独立项目。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="作品展厅">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="./gallery.css">
+<title>试验展厅 · AI Works Gallery</title>
+</head>
+<body>
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form id="gate-form" class="gate-card" autocomplete="off">
+    <span class="gate-seal" aria-hidden="true">A</span>
+    <p class="eyebrow">PRIVATE COLLECTION</p>
+    <h1 id="gate-title">试验展厅</h1>
+    <p class="gate-desc">这是一间需要门禁的收藏室。输入密码即可进入；加密展品只在你的浏览器内存中解锁。</p>
+    <label class="gate-field"><span>访问密码</span><input id="gate-password" type="password" inputmode="text" autocomplete="current-password" placeholder="请输入密码" aria-describedby="gate-error"></label>
+    <p id="gate-error" class="gate-error" role="alert" hidden>密码不正确，请重试。</p>
+    <button id="gate-submit" class="gate-submit" type="submit">进入展厅</button>
+    <p class="gate-note">密码用于本地解密单文件展品。原有项目和公开仓库历史不受此门禁保护。</p>
+  </form>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<header class="masthead">
+  <a class="wordmark" href="./" aria-label="展厅首页"><span class="seal">A</span><span>AI WORKS<span class="wordmark-small"> / 试验展厅</span></span></a>
+  <div class="masthead-right"><span class="live-dot"></span><span>OPEN COLLECTION</span><span class="edition">NO. 01 — 2026</span></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span>独立创作 · 浏览器现场</span><span class="eyebrow-rule"></span><span>AN EXPERIMENTAL ARCHIVE</span></p>
+      <h1>让每一次尝试<br><em>都有一间展室。</em></h1>
+      <p class="hero-desc">这是一个持续生长的 AI 作品试验场。动画、交互、实时影像与小工具被安放在各自的展柜里；点开即可预览，也可以进入完整作品。</p>
+      <a class="scroll-cue" href="#collection"><span class="scroll-line"></span>向下漫游 <span>↓</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+      <div class="hero-prism"><i></i><b></b><span></span></div>
+      <span class="hero-coordinate coordinate-a">FIELD 01</span><span class="hero-coordinate coordinate-b">EXHIBIT 22</span>
+      <span class="hero-index">FIELD<br>STUDY<br><strong>001</strong></span>
+      <span class="hero-caption">IDEAS IN MOTION<br>WEB / SOUND / PLAY</span>
+    </div>
+    <div class="hero-foot"><span>一座由项目构成的数字走廊</span><span>SCROLL TO EXPLORE&nbsp; ↓</span></div>
+  </section>
+
+  <section id="collection" class="collection" aria-labelledby="collection-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">THE COLLECTION <span class="eyebrow-rule"></span> <span>01—22</span></p><h2 id="collection-title">展厅目录<span> / INDEX</span></h2></div>
+      <p class="collection-note">每个项目都是独立展室。<br>预览不会覆盖或改写作品本身。</p>
+    </div>
+    <div class="controls">
+      <div id="filters" class="filters" role="group" aria-label="按类别筛选"></div>
+      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索作品 / 技术" autocomplete="off"><kbd>⌘ K</kbd></label>
+    </div>
+    <div id="collection-grid" class="collection-grid"></div>
+    <p id="empty-state" class="empty-state" hidden>没有匹配的展品。试试别的关键词。</p>
+  </section>
+
+  <section class="colophon">
+    <div class="colophon-mark">A<span>W</span></div>
+    <div><p class="eyebrow">A NOTE FROM THE STUDIO</p><h2>作品仍在继续。</h2><p>新展品会陆续加入。可交互项目的数据由各自作品在本机保存；本展厅只负责带你抵达。</p></div>
+    <a href="#collection" class="back-top">回到展品目录 <span>↑</span></a>
+  </section>
+</main>
+<footer class="site-footer"><span>AI WORKS GALLERY</span><span>静态展厅 · 适配 GitHub Pages</span><span>BUILT TO BE EXPLORED</span></footer>
+
+<div id="preview" class="preview-shell" hidden>
+  <div class="preview-backdrop" data-close-preview></div>
+  <section class="preview-dialog" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+    <header class="preview-bar">
+      <div class="preview-ident"><span class="preview-led"></span><span id="preview-number">EXHIBIT</span><h2 id="preview-title">作品预览</h2></div>
+      <div class="preview-actions"><a id="open-full" href="#" target="_blank" rel="noopener">进入完整展室 ↗</a><button id="close-preview" type="button" aria-label="关闭预览">关闭 <b>×</b></button></div>
+    </header>
+    <iframe id="preview-frame" title="作品预览" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen></iframe>
+  </section>
+</div>
+<script src="./gallery.js" defer></script>
+</body>
+</html>

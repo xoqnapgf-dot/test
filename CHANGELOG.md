@@ -1,0 +1,12 @@
+# Changelog
+
+## 2026-12-03
+
+- Removed two user-designated documents from the current working tree.
+- Added repository guidance to keep private source text and credentials out of plaintext files and logs.
+- Added a responsive project lobby, in-page previews, return-to-lobby controls, and a GitHub Pages/iPhone home-screen PWA shell.
+- Kept the prompt vault password-only online; cached ciphertext for offline access without storing the password.
+- Added a password gate to the lobby and stored eleven single-file exhibits as AES-256-GCM ciphertext under `standalone/`, decrypted in-browser only after the gate password is verified.
+- No sensitive document contents or passwords are recorded here.
+- Added an experimental separate static build that encrypts project resources and decrypts them through a service worker; the original checkout and Git history remain unchanged.
+- Removed the separate Suno unlock screen; its dataset is protected by the gallery encryption in a private static build.

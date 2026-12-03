@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "AI Works Gallery · 试验展厅",
+  "short_name": "作品展厅",
+  "description": "浏览、预览并进入 AI 作品实验项目。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "theme_color": "#101115",
+  "background_color": "#101115",
+  "categories": ["education", "entertainment", "art"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
