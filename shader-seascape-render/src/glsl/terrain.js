@@ -127,8 +127,8 @@ bool marchTerrain(vec3 ro, vec3 rd, float tMax, float quality, out float tHit, o
   }
   t = max(t, 0.0);
   float prevD = 1e9; float prevT = t;
-  int maxSteps = 40 + int(quality * 120.0);
-  for (int i = 0; i < 220; i++){
+  int maxSteps = 22 + int(quality * 110.0);
+  for (int i = 0; i < 160; i++){
     if (i >= maxSteps) break;
     vec3 p = ro + rd * t;
     float diff = p.y - terrainHeight(p.xz);
@@ -138,7 +138,7 @@ bool marchTerrain(vec3 ro, vec3 rd, float tMax, float quality, out float tHit, o
       float f = saturate(prevD / max(prevD - diff, 1e-6));
       float ta = prevT, tb = t;
       float tm = mix(ta, tb, f);
-      for (int k = 0; k < 8; k++){
+      for (int k = 0; k < 6; k++){
         float dm = (ro + rd * tm).y - terrainHeight((ro + rd * tm).xz);
         if (dm > 0.0){ ta = tm; } else { tb = tm; }
         tm = (ta + tb) * 0.5;
@@ -252,8 +252,8 @@ float shadowTerrain(vec3 p, vec3 sunDir){
   p.y = max(p.y, terrainHeight(p.xz) + 0.5);
   float t = 8.0;
   float soft = 1.0;
-  int steps = 12 + int(uQualityShadowSteps);
-  for (int i = 0; i < 64; i++){
+  int steps = 10 + int(uQualityShadowSteps * 0.85);
+  for (int i = 0; i < 52; i++){
     if (i >= steps) break;
     vec3 q = p + sunDir * t;
     float diff = q.y - terrainHeight(q.xz);

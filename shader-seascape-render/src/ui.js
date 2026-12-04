@@ -196,11 +196,16 @@
       var i1 = slider(gImg, '泛光', 'bloom', 0, 0.14, 0.002);
       var i2 = slider(gImg, '暗角', 'vignette', 0, 0.6, 0.01);
       var i3 = slider(gImg, '颗粒', 'grain', 0, 0.04, 0.001);
-      var i4 = slider(gImg, '分辨率倍率', null, 0.4, 1.0, 0.05, function (v) { return v.toFixed(2) + '×'; },
-        function (v) { R.params.renderScale = v; R.resize(); });
-      i4.set(R.params.renderScale);
+      var i4 = slider(gImg, '分辨率倍率', null, 0.3, 1.0, 0.05, function (v) { return v.toFixed(2) + '×'; },
+        function (v) {
+          var curR = SS.renderer;
+          curR.params.renderScale = v;
+          curR.stats.scale = v;
+          curR.resize();
+        });
+      i4.set(R.stats.scale || R.params.renderScale);
       var i5 = slider(gImg, '渲染质量', null, 0.2, 1.0, 0.05, null,
-        function (v) { R.params.quality = v; });
+        function (v) { SS.renderer.params.quality = v; });
       i5.set(R.params.quality);
 
       var gView = el('div', 'group', body);

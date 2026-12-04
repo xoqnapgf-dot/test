@@ -34,7 +34,13 @@
     // to be counted in frames, so on a slow renderer it never reached its floor - it sat at
     // full resolution paying minutes per frame while it waited for its 25-frame cooldown.
     startScale: 1.0,
-    minScale: 0.45
+    minScale: 0.45,
+    volumeRes: 128,
+    maxPixels: 0,
+    dprCap: 2,
+    bloomLevels: 5,
+    waterStartScale: 0.72,
+    cloudStartScale: 0.62
   };
 
   SS.FallbackRenderer = function (canvas, P, reason) {
@@ -867,7 +873,7 @@
     return R;
   };
 
-  SS.Renderer = function (canvas, opts) {
+  SS.Renderer = function (canvas, opts, onStep, onReady) {
     var P = {};
     for (var k in DEFAULTS) P[k] = DEFAULTS[k];
     // An undefined here means "the caller forgot", not "use zero": ignoring it keeps the
@@ -875,13 +881,17 @@
     if (opts) for (var k2 in opts) if (opts[k2] !== undefined) P[k2] = opts[k2];
 
     var api = SS.gl(canvas);
-    if (!api) return SS.FallbackRenderer(canvas, P, 'no-webgl2');
+    if (!api) {
+      var fb0 = SS.FallbackRenderer(canvas, P, 'no-webgl2');
+      if (onReady) setTimeout(function () { onReady(fb0); }, 0);
+      return fb0;
+    }
     var gl = api.raw;
     try {
 
     var R = {
       api: api, params: P, canvas: canvas,
-      ready: false, error: null,
+      ready: false, error: null, contextLost: false,
       stats: { ms: 0, fps: 0,
         scale: P.adaptive ? Math.max(0.05, P.startScale) : Math.max(0.08, P.renderScale),
         quality: P.quality, passes: 0 },
@@ -890,10 +900,11 @@
       frame: 0
     };
 
-    // ---------------------------------------------------------------- generation
     var t0 = performance.now();
-    R.gen = SS.Generator(api, P);
-    R.genMs = performance.now() - t0;
+    if (!onReady) {
+      R.gen = SS.Generator(api, P);
+      R.genMs = performance.now() - t0;
+    }
 
     // ---------------------------------------------------------------- programs
     var FS_SCENE = assemble(null, [
@@ -928,15 +939,27 @@
     var hdr = api.colorFloat ? gl.RGBA16F : (api.colorHalf ? gl.RGBA16F : gl.RGBA8);
     var hdrType = api.colorFloat ? gl.HALF_FLOAT : (api.colorHalf ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE);
     R.hdrInternal = hdr; R.hdrType = hdrType;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, P.dprCap || 2);
     R.dpr = dpr;
 
     function allocTargets(w, h) {
       var T = R.targets;
       T.w = w; T.h = h;
       if (T.scene) { gl.deleteTexture(T.scene.tex); gl.deleteFramebuffer(T.scene.fbo); }
+      if (T.bloomDown) {
+        for (var di = 0; di < T.bloomDown.length; di++) {
+          gl.deleteTexture(T.bloomDown[di].tex);
+          gl.deleteFramebuffer(T.bloomDown[di].fbo);
+        }
+      }
+      if (T.bloomUp) {
+        for (var ui = 0; ui < T.bloomUp.length; ui++) {
+          gl.deleteTexture(T.bloomUp[ui].tex);
+          gl.deleteFramebuffer(T.bloomUp[ui].fbo);
+        }
+      }
       T.scene = api.target(w, h, hdr, hdrType, gl.LINEAR);
-      var levels = 5;
+      var levels = Math.max(3, Math.min(5, P.bloomLevels || 5));
       T.bloomDown = []; T.bloomUp = [];
       var bw = w, bh = h;
       for (var i = 0; i < levels; i++) {
@@ -944,19 +967,24 @@
         T.bloomDown.push(api.target(bw, bh, hdr, hdrType, gl.LINEAR));
         T.bloomUp.push(api.target(bw, bh, hdr, hdrType, gl.LINEAR));
       }
-      if (!T.strip || T.strip.w !== 256) T.strip = api.target(256, 144, hdr, hdrType, gl.LINEAR);
+      if (!T.strip || T.strip.w !== 96) T.strip = api.target(96, 54, hdr, hdrType, gl.LINEAR);
       if (!T.expo || T.expo.w !== 8) T.expo = api.target(8, 8, hdr, hdrType, gl.LINEAR);
       T.levels = levels;
     }
 
     R.resize = function () {
-      var dprUse = R.qualityScale ? dpr : dpr;
-      var cssW = canvas.clientWidth || canvas.width;
-      var cssH = canvas.clientHeight || canvas.height;
+      var dprUse = Math.min(window.devicePixelRatio || 1, P.dprCap || 2);
+      var cssW = canvas.clientWidth || canvas.width || 1280;
+      var cssH = canvas.clientHeight || canvas.height || 720;
       var scale = R.stats.scale * dprUse;
       var w = Math.max(160, Math.round(cssW * scale));
       var h = Math.max(90, Math.round(cssH * scale));
-      var bw = Math.round(cssW * dprUse), bh = Math.round(cssH * dprUse);
+      if (P.maxPixels > 0 && w * h > P.maxPixels) {
+        var clampF = Math.sqrt(P.maxPixels / (w * h));
+        w = Math.max(160, Math.round(w * clampF));
+        h = Math.max(90, Math.round(h * clampF));
+      }
+      var bw = Math.max(1, Math.round(cssW * dprUse)), bh = Math.max(1, Math.round(cssH * dprUse));
       if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
       if (!R.targets.scene || R.targets.w !== w || R.targets.h !== h) allocTargets(w, h);
     };
@@ -1119,7 +1147,24 @@
     }
 
     R.render = function (dt, force) {
-      if (!R.ready) return;
+      if (!R.ready || R.contextLost) return;
+      if (gl.isContextLost && gl.isContextLost()) { R.contextLost = true; return; }
+      // Pre-emptively cap scale right before a heavy chapter stage (water or clouds) turns on,
+      // so adaptive scaling that scaled up during light chapters never triggers a sudden TDR spike.
+      if (P.adaptive && dt > 0) {
+        var tierNow = (R.s.stages[7] > 0.01 ? 2 : (R.s.stages[5] > 0.01 ? 1 : 0));
+        if (R._heavyTier !== undefined && tierNow > R._heavyTier) {
+          var capScale = tierNow >= 2 ? (P.cloudStartScale || 0.62) : (P.waterStartScale || 0.72);
+          capScale = Math.max(P.minScale, capScale);
+          if (R.stats.scale > capScale) {
+            R.stats.scale = capScale;
+            R.stats.msAvg = P.targetMs * 1.25;
+            R.stats.nextAdj = performance.now() + 350;
+            R.resize();
+          }
+        }
+        R._heavyTier = tierNow;
+      }
       R.frame++;
       updateSky(force);
       if (dt) { R.s.time += dt; P.quality = R.s.quality !== undefined ? R.s.quality : P.quality; }
@@ -1138,7 +1183,7 @@
         R.stats.passes++;
         // the readback (8x8 half floats) stalls the pipeline, so it only happens every
         // few frames; the adaptation is a slow filter anyway
-        if ((R.frame < 10 || (R.frame % 5) === 0 || !dt) && R.api.readFloats){
+        if ((R.frame < 6 || (R.frame % 12) === 0 || !dt) && R.api.readFloats){
           var buf = R.expoBuf || (R.expoBuf = new Float32Array(8 * 8 * 4));
           if (R.api.readFloats(0, 0, 8, 8, buf)){
             var ls = R.expoCells || (R.expoCells = new Float32Array(64));
@@ -1233,25 +1278,35 @@
        which is what gets a software rasteriser from its start scale to something it can
        actually draw in a handful of frames rather than a few hundred. */
     R.adapt = function (ms) {
-      if (!P.adaptive) return;
+      if (!P.adaptive || R.contextLost) return;
       var st = R.stats;
       var now = performance.now();
       st.msAvg = st.msAvg === undefined ? ms : st.msAvg * 0.75 + ms * 0.25;
       if (st.nextAdj === undefined) st.nextAdj = 0;
-      if (now < st.nextAdj) return;
       var want = P.targetMs;
+      var emergency = ms > Math.max(want * 3.2, 110);
+      if (!emergency && now < st.nextAdj) return;
       var lo = P.minScale, hi = Math.max(P.minScale, P.renderScale);
-      if (st.msAvg > want * 1.35 && st.scale > lo) {
+      if ((emergency || st.msAvg > want * 1.35) && st.scale > lo) {
         // proportional step: how far off are we? (a frame time scales with pixels)
-        var ratio = Math.min(0.75, want / Math.max(st.msAvg, 0.001));
-        var step = Math.max(0.05, st.scale * (1 - Math.max(0.35, ratio)) * 0.75);
-        st.scale = Math.max(lo, Math.round((st.scale - step) * 100) / 100);
-        st.nextAdj = now + 220; R.resize();
+        var effectiveMs = emergency ? Math.max(ms, st.msAvg) : st.msAvg;
+        var ratio = Math.min(0.75, want / Math.max(effectiveMs, 0.001));
+        var step = Math.max(0.05, st.scale * (1 - Math.max(0.35, ratio)) * 0.8);
+        var nextScale = Math.max(lo, Math.round((st.scale - step) * 100) / 100);
+        if (Math.abs(nextScale - st.scale) >= 0.03 || nextScale === lo) {
+          st.scale = nextScale;
+          R.resize();
+        }
+        st.nextAdj = now + 260;
       } else if (st.msAvg < want * 0.72 && st.scale < hi) {
-        st.scale = Math.min(hi, Math.round((st.scale + 0.05) * 100) / 100);
-        st.nextAdj = now + 600; R.resize();
+        var upScale = Math.min(hi, Math.round((st.scale + 0.05) * 100) / 100);
+        if (Math.abs(upScale - st.scale) >= 0.03 || upScale === hi) {
+          st.scale = upScale;
+          R.resize();
+        }
+        st.nextAdj = now + 700;
       } else {
-        st.nextAdj = now + 250;
+        st.nextAdj = now + 260;
       }
     };
 
@@ -1489,19 +1544,43 @@
     };
 
     R.autoExp = R.s.exposure;
-    R.ready = true;
-    R.buildInfo = {
-      renderer: api.rendererName,
-      hdr: R.hdrInternal === gl.RGBA16F ? 'RGBA16F' : (R.hdrInternal === gl.RGBA32F ? 'RGBA32F' : 'RGBA8'),
-      terrainRes: P.terrainRes,
-      genMs: Math.round(R.genMs),
-      colorFloat: api.colorFloat,
-      colorHalf: api.colorHalf
-    };
+    function finalizeReady() {
+      R.ready = true;
+      R.buildInfo = {
+        renderer: api.rendererName,
+        hdr: R.hdrInternal === gl.RGBA16F ? 'RGBA16F' : (R.hdrInternal === gl.RGBA32F ? 'RGBA32F' : 'RGBA8'),
+        terrainRes: P.terrainRes,
+        volumeRes: (R.gen && R.gen.volumeSize) || P.volumeRes || 128,
+        genMs: Math.round(R.genMs),
+        colorFloat: api.colorFloat,
+        colorHalf: api.colorHalf
+      };
+      R.resize();
+    }
+
+    if (!onReady) {
+      finalizeReady();
+      return R;
+    }
+
+    if (onStep) onStep(18, '正在烘焙地形高度场与侵蚀…');
+    R.gen = SS.Generator(api, P, onStep, function (genErr, gen) {
+      if (genErr) {
+        if (window.console && console.warn) console.warn('[Renderer] Async gen error, falling back to CPU Raymarch:', genErr);
+        onReady(SS.FallbackRenderer(canvas, P, (genErr && genErr.message) || String(genErr)));
+        return;
+      }
+      R.gen = gen;
+      R.genMs = performance.now() - t0;
+      finalizeReady();
+      onReady(R);
+    });
     return R;
     } catch (glErr) {
       if (window.console && console.warn) console.warn('[Renderer] WebGL2 init error, falling back to CPU Raymarch:', glErr);
-      return SS.FallbackRenderer(canvas, P, (glErr && glErr.message) || String(glErr));
+      var fb = SS.FallbackRenderer(canvas, P, (glErr && glErr.message) || String(glErr));
+      if (onReady) setTimeout(function () { onReady(fb); }, 0);
+      return fb;
     }
   };
 })();

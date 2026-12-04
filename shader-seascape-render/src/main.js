@@ -42,17 +42,23 @@
     } catch (e) { return 'unknown'; }
   }
   var tier = deviceTier();
+  var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') ||
+    ((navigator.maxTouchPoints || 0) > 0 && Math.min(window.innerWidth || 9999, window.screen ? window.screen.width : 9999, window.screen ? window.screen.height : 9999) < 900);
+  var dpr = window.devicePixelRatio || 1;
   window.__tier = tier;   // so a verification run can see which branch the page took
+  window.__mobile = isMobile;
   /* Which build of this file the browser actually loaded. A stale file:// resource has fooled a
      verification run before - the page behaved like the previous revision and the measurement
      made no sense until the file itself was checked. */
-  window.__build = 'wall-clock+frameMs';
-  var quality = num('quality', probeMode ? 0.35 : (tier === 'software' ? 0.5 : (window.devicePixelRatio > 1.5 ? 0.7 : 0.85)));
-  var terrainRes = num('terrainRes', probeMode ? 768 : (tier === 'software' ? 768 : 2048));
+  window.__build = 'wall-clock+frameMs+opt';
+  var quality = num('quality', probeMode ? 0.35 : (tier === 'software' ? 0.45 : (isMobile ? 0.48 : (dpr > 1.5 ? 0.65 : 0.78))));
+  var terrainRes = num('terrainRes', probeMode ? 768 : (tier === 'software' ? 768 : (isMobile ? 1024 : 1536)));
+  var volumeRes = num('volumeRes', probeMode ? 128 : ((tier === 'software' || isMobile) ? 64 : 96));
   var renderScale = num('scale', probeMode ? 1.0 : 1.0);
 
   var opts = {
     terrainRes: terrainRes,
+    volumeRes: volumeRes,
     quality: quality,
     renderScale: renderScale,
     // the adaptive controller only runs in the live page; a capture run pins the scale so
@@ -61,9 +67,14 @@
     /* A software rasteriser (SwiftShader, llvmpipe, a VM without a GPU) pays tens of seconds
        for one full-resolution frame of this shader, so it starts low and is allowed to go
        lower. Everything about this is visible in the panel's ms readout and the boot note. */
-    startScale: num('startScale', tier === 'software' ? 0.3 : 1.0),
-    minScale: num('minScale', tier === 'software' ? 0.18 : 0.45),
-    targetMs: num('targetMs', tier === 'software' ? 140 : 16.7)
+    startScale: num('startScale', tier === 'software' ? 0.3 : (isMobile ? 0.65 : (dpr > 1.25 ? 0.78 : 0.90))),
+    minScale: num('minScale', tier === 'software' ? 0.18 : (isMobile ? 0.32 : 0.40)),
+    targetMs: num('targetMs', tier === 'software' ? 140 : (isMobile ? 24 : 16.7)),
+    maxPixels: num('maxPixels', probeMode ? 0 : (tier === 'software' ? 230400 : (isMobile ? 380000 : 921600))),
+    dprCap: num('dprCap', isMobile ? 1.5 : 2),
+    bloomLevels: probeMode ? 5 : ((isMobile || tier === 'software') ? 4 : 5),
+    waterStartScale: isMobile ? 0.55 : 0.72,
+    cloudStartScale: isMobile ? 0.45 : 0.62
   };
   // Erosion passes. The relaxation is written per-pass in slope space, so the same count
   // gives the same landform at every tile resolution; scaling the count with the
@@ -82,25 +93,6 @@
     if (bv !== null) opts[BAKE[bi]] = parseFloat(bv);
   }
 
-  var renderer;
-  try {
-    renderer = SS.Renderer(canvas, opts);
-  } catch (e) {
-    renderer = { error: (e && e.message) || String(e) };
-  }
-
-  if (!renderer || renderer.failed || renderer.error) {
-    bootEl.classList.add('done');
-    failEl.hidden = false;
-    failEl.style.display = '';
-    if (renderer && renderer.error) failMsg.textContent = '着色器编译或初始化失败：' + renderer.error;
-    window.__probe = { ready: false, error: (renderer && renderer.error) || 'no-webgl2' };
-    return;
-  }
-
-  SS.renderer = renderer;
-  var R = renderer;
-
   // ---------------------------------------------------------------- state
   var app = SS.app = {
     playing: true,
@@ -112,7 +104,12 @@
     chapter: 0
   };
 
+  var R = null;
+  var loopStarted = false;
+  var contextLossTimer = null;
+
   function set(path, value) {
+    if (!R) return;
     // tiny deep set: "s.sunElev": 3
     if (path.indexOf('.') < 0) { R.s[path] = value; return; }
     var head = path.split('.')[0];
@@ -131,106 +128,161 @@
   var lastWall = 0;
   function frame(now) {
     if (!last) last = now;
-    /* Elapsed real time, measured off the monotonic clock rather than the requestAnimationFrame
-       timestamp: a frame timestamp reports when the frame was scheduled, not when the previous
-       one finished, so on a renderer that blocks for seconds the rAF deltas say "16 ms" and the
-       film creeps. Capped at 2 s so a tab that was in the background does not land the viewer in
-       a random chapter on the way back. */
     var wallNow = performance.now();
     if (!lastWall) lastWall = wallNow;
     var wall = (wallNow - lastWall) / 1000;
     lastWall = wallNow;
     var dt = Math.min(0.05, wall);           // keeps a shader step from lurching
     last = now;
-    var t0 = performance.now();
-    /* The film's clock is wall time. Driving it with the clamped render dt meant a device that
-       draws one frame every several seconds advanced the film a few hundredths of a second per
-       frame: the picture sat there looking frozen while the soundtrack (which runs on the audio
-       clock) ran away from it. Now a slow device drops frames the way a video player does and
-       keeps the clock - and keeps sound and picture together. The render itself still gets the
-       clamped dt, so the wave motion stays stable. */
-    var filmDt = Math.min(2.0, wall);
-    if (app.playing && SS.timeline) SS.timeline.update(filmDt, R, app);
-    else R.s.time += dt * (app.playing ? 1 : 0);
-    R.render(dt);
-    var ms = performance.now() - t0;
-    R.adapt(ms);
-    R.stats.ms = ms;
-    /* Frames per second of wall time. This used to accumulate the clamped render dt, which caps
-       every frame at 0.05 s: a device drawing one frame every eight seconds then reported 20 fps
-       (and took ten frames - eighty seconds - to report anything at all). */
-    fpsAcc += wall; fpsN++;
-    if (fpsAcc > 0.5) {
-      fpsShown = fpsN / fpsAcc;
-      R.stats.fps = fpsShown;
-      /* The pair the HUD shows has to be the same measurement: the readout says both "fps" and
-         "ms per frame" side by side, and a reader divides one by the other. The last frame's
-         render cost is a different quantity (it excludes the stall at swap), so the interval is
-         what gets displayed - and its reciprocal is exactly the fps beside it. */
-      R.stats.frameMs = 1000 * fpsAcc / fpsN;
-      fpsAcc = 0; fpsN = 0;
+    if (R && R.ready && !R.contextLost) {
+      var t0 = performance.now();
+      var filmDt = Math.min(2.0, wall);
+      if (app.playing && SS.timeline) SS.timeline.update(filmDt, R, app);
+      else R.s.time += dt * (app.playing ? 1 : 0);
+      R.render(dt);
+      var ms = performance.now() - t0;
+      R.adapt(ms);
+      R.stats.ms = ms;
+      fpsAcc += wall; fpsN++;
+      if (fpsAcc > 0.5) {
+        fpsShown = fpsN / fpsAcc;
+        R.stats.fps = fpsShown;
+        R.stats.frameMs = 1000 * fpsAcc / fpsN;
+        fpsAcc = 0; fpsN = 0;
+      }
+      if (SS.ui) SS.ui.tick(R, app);
+      if (SS.timeline && SS.timeline.tickDom) SS.timeline.tickDom(R, app);
+      if (SS.instruments) SS.instruments.tick(R, app);
+      if (SS.audio) SS.audio.tick(filmDt, R, app);
     }
-    if (SS.ui) SS.ui.tick(R, app);
-    if (SS.timeline && SS.timeline.tickDom) SS.timeline.tickDom(R, app);
-    if (SS.instruments) SS.instruments.tick(R, app);
-    /* The soundtrack is a continuous bed whose mix follows the chapter and the renderer's own
-       numbers, so it cannot drift out of sync; the one thing it times off a delta is its swell
-       rate, and that gets the film's own advance so a device rendering slowly hears the swells
-       at the pace it is watching at, not at a different one. */
-    if (SS.audio) SS.audio.tick(filmDt, R, app);
     requestAnimationFrame(frame);
   }
 
   // ---------------------------------------------------------------- resize
   function onResize() {
+    if (!R) return;
     R.resize();
     if (SS.ui && SS.ui.onResize) SS.ui.onResize();
     if (SS.overlays && SS.overlays.resize) SS.overlays.resize();
   }
   window.addEventListener('resize', onResize);
   window.addEventListener('orientationchange', function () { setTimeout(onResize, 200); });
-  R.resize();
 
-  // ---------------------------------------------------------------- boot
-  if (window.console && console.log) console.log('[boot] gen done in ' + R.buildInfo.genMs + ' ms');
-  bootFill.style.width = '45%';
-  bootMsg.textContent = '地形高度场与噪声图集已生成（' + R.buildInfo.genMs + ' ms）' +
-    (tier === 'software' ? ' · 检测到软件渲染器，已用 ' + R.buildInfo.terrainRes + '² 高度场' : '');
-  setTimeout(function () {
-    bootFill.style.width = '80%';
-    bootMsg.textContent = '烘焙大气查找表…';
-    R.s.stages = [1, 0, 0, 0, 0, 0, 0, 0, 0];
-    var bt = performance.now();
-    R.render(0, true);
-    if (window.console && console.log) console.log('[boot] first frame ' + Math.round(performance.now() - bt) + ' ms at ' + R.targets.w + 'x' + R.targets.h);
-    bootFill.style.width = '100%';
-    bootMsg.textContent = '就绪 · ' + R.buildInfo.renderer;
-    setTimeout(function () {
+  function switchToFallback(reason) {
+    if (!R || R.fallback) return;
+    var prevState = R.s;
+    var prevCam = R.camera;
+    var fbOpts = {};
+    for (var k in opts) fbOpts[k] = opts[k];
+    fbOpts.terrainRes = Math.min(fbOpts.terrainRes || 512, 512);
+    var fb = SS.FallbackRenderer(canvas, fbOpts, reason);
+    if (prevState) { for (var sk in prevState) fb.s[sk] = prevState[sk]; }
+    if (prevCam) fb.camera = prevCam;
+    fb.resize();
+    canvas.style.opacity = '0';
+    R = fb;
+    SS.renderer = fb;
+    if (window.__probe) { window.__probe.renderer = fb; window.__probe.info = fb.buildInfo; }
+    if (window.console && console.warn) console.warn('[boot] switched to CPU Raymarch Fallback (' + reason + ')');
+  }
+
+  canvas.addEventListener('webglcontextlost', function (e) {
+    e.preventDefault();
+    if (R) R.contextLost = true;
+    if (contextLossTimer) clearTimeout(contextLossTimer);
+    contextLossTimer = setTimeout(function () {
+      switchToFallback('webglcontextlost');
+    }, 1500);
+  });
+
+  canvas.addEventListener('webglcontextrestored', function () {
+    if (contextLossTimer) { clearTimeout(contextLossTimer); contextLossTimer = null; }
+    var prevTime = app.time;
+    var prevPlaying = app.playing;
+    opts.maxPixels = Math.max(180000, Math.round((opts.maxPixels || 500000) * 0.55));
+    opts.quality = Math.min(opts.quality, 0.45);
+    opts.startScale = Math.min(opts.startScale, 0.55);
+    opts.terrainRes = Math.min(opts.terrainRes, 1024);
+    opts.volumeRes = Math.min(opts.volumeRes || 64, 64);
+    try {
+      SS.Renderer(canvas, opts, null, function (restored) {
+        R = restored;
+        canvas.style.opacity = '';
+        SS.renderer = restored;
+        if (window.__probe) { window.__probe.renderer = restored; window.__probe.info = restored.buildInfo; }
+        R.resize();
+        if (SS.timeline) SS.timeline.seekTo(prevTime, R, app);
+        app.playing = prevPlaying;
+        R.render(0, true);
+      });
+    } catch (err) {
+      switchToFallback('restore-failed');
+    }
+  });
+
+  function onBootProgress(pct, msg) {
+    bootFill.style.width = pct + '%';
+    if (msg) bootMsg.textContent = msg;
+  }
+
+  function finishBoot(readyRenderer) {
+    R = readyRenderer;
+    if (!R || R.failed || R.error) {
       bootEl.classList.add('done');
-      document.body.classList.remove('booting');
-      if (SS.timeline) SS.timeline.enter(0, R, app);
-      if (SS.ui) SS.ui.init(R, app);
-      if (SS.audio) SS.audio.init(R, app);
-      if (loopMode) requestAnimationFrame(frame);
-      else window.__probeLooped = true;
-      // ready means "the renderer exists"; booted means "the layers are up and the film
-      // has been entered". Tools must wait for booted, or the boot's own enter() lands on
-      // top of whatever they set up.
-      window.__probe.booted = true;
-    }, 240);
-  }, 30);
+      failEl.hidden = false;
+      failEl.style.display = '';
+      if (R && R.error) failMsg.textContent = '着色器编译或初始化失败：' + R.error;
+      window.__probe = { ready: false, error: (R && R.error) || 'no-webgl2' };
+      return;
+    }
+
+    SS.renderer = R;
+    R.resize();
+
+    if (window.console && console.log) console.log('[boot] gen done in ' + R.buildInfo.genMs + ' ms');
+    bootFill.style.width = '82%';
+    bootMsg.textContent = '地形高度场与噪声图集已生成（' + R.buildInfo.genMs + ' ms）' +
+      (tier === 'software' ? ' · 检测到软件渲染器，已用 ' + R.buildInfo.terrainRes + '² 高度场' : '');
+    setTimeout(function () {
+      bootFill.style.width = '92%';
+      bootMsg.textContent = '烘焙大气查找表…';
+      R.s.stages = [1, 0, 0, 0, 0, 0, 0, 0, 0];
+      var bt = performance.now();
+      R.render(0, true);
+      if (window.console && console.log) console.log('[boot] first frame ' + Math.round(performance.now() - bt) + ' ms at ' + R.targets.w + 'x' + R.targets.h);
+      bootFill.style.width = '100%';
+      bootMsg.textContent = '就绪 · ' + R.buildInfo.renderer;
+      setTimeout(function () {
+        bootEl.classList.add('done');
+        document.body.classList.remove('booting');
+        if (SS.timeline) SS.timeline.enter(0, R, app);
+        if (SS.ui) SS.ui.init(R, app);
+        if (SS.audio) SS.audio.init(R, app);
+        if (loopMode && !loopStarted) {
+          loopStarted = true;
+          requestAnimationFrame(frame);
+        } else if (!loopMode) {
+          window.__probeLooped = true;
+        }
+        window.__probe.ready = true;
+        window.__probe.renderer = R;
+        window.__probe.info = R.buildInfo;
+        window.__probe.booted = true;
+      }, probeMode ? 240 : 120);
+    }, probeMode ? 30 : 16);
+  }
 
   // ---------------------------------------------------------------- probe API (verification only)
   window.__probe = {
-    ready: true,
-    renderer: R,
+    ready: false,
+    renderer: null,
     app: app,
-    info: R.buildInfo,
+    info: null,
     set: set,
-    state: function () { return R.s; },
-    renderAt: function (t, dt) { R.s.time = t; R.render(dt || 0); return true; },
-    step: function (dt) { R.s.time += (dt || 1 / 60); R.render(dt || 1 / 60); },
-    capture: function () { return R.capturePNG(); },
+    state: function () { return R && R.s; },
+    renderAt: function (t, dt) { if (!R) return false; R.s.time = t; R.render(dt || 0); return true; },
+    step: function (dt) { if (!R) return; R.s.time += (dt || 1 / 60); R.render(dt || 1 / 60); },
+    capture: function () { return R ? R.capturePNG() : null; },
     display: function (fracs) {          // [[x,y], ...] as fractions of the canvas
       var pts = fracs.map(function (f) { return [f[0] * R.canvas.width, f[1] * R.canvas.height]; });
       return R.canvasSample(pts);
@@ -413,4 +465,19 @@
       return R.lastExposure;
     }
   };
+
+  // ---------------------------------------------------------------- boot
+  try {
+    if (probeMode) {
+      var syncR = SS.Renderer(canvas, opts);
+      finishBoot(syncR);
+    } else {
+      onBootProgress(10, '正在编译着色器管线…');
+      SS.Renderer(canvas, opts, onBootProgress, function (asyncR) {
+        finishBoot(asyncR);
+      });
+    }
+  } catch (e) {
+    finishBoot({ error: (e && e.message) || String(e) });
+  }
 })();

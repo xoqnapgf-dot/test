@@ -288,15 +288,19 @@
     };
 
     api.debugLabel = '';
-    api.drawQuad = function (label) {
-      if (vao) gl.bindVertexArray(vao);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    api.checkError = function (label) {
       var e = gl.getError();
       if (e) {
         var msg = 'GL error 0x' + e.toString(16) + ' at pass "' + (label || api.debugLabel || '?') + '"';
         console.warn(msg);
         api.lastError = msg;
       }
+      return e;
+    };
+    api.drawQuad = function (label) {
+      if (vao) gl.bindVertexArray(vao);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (window.__GL_DEBUG) api.checkError(label);
     };
 
     return api;
