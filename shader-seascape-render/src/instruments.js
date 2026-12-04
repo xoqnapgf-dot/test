@@ -332,23 +332,23 @@
       if (SS.timeline) ch = SS.timeline.progress(t).index;
       setCaps(R);
       // the terrain map is expensive: rebuild the grid at most every 0.8 s, and only
-      // while the panel is on screen
-      if (panels.instAtlas.classList.contains('on')) {
+      // while the panel is actually visible on screen (skip when hidden on mobile).
+      if (panels.instAtlas.classList.contains('on') && panels.instAtlas.offsetParent !== null) {
         if (t - (lastPaint.atlas || -9) > 0.8 || lastGrid !== R.s.seaLevel) {
           lastPaint.atlas = t; lastGrid = R.s.seaLevel;
           try { paintAtlas(R); } catch (e) { }
         }
       }
-      if (panels.instLUT.classList.contains('on') && t - (lastPaint.lut || -9) > 0.35) {
+      if (panels.instLUT.classList.contains('on') && panels.instLUT.offsetParent !== null && t - (lastPaint.lut || -9) > 0.35) {
         lastPaint.lut = t; try { paintLut(R); } catch (e) { }
       }
-      if (panels.instMap.classList.contains('on') && t - (lastPaint.map || -9) > 0.6) {
+      if (panels.instMap.classList.contains('on') && panels.instMap.offsetParent !== null && t - (lastPaint.map || -9) > 0.6) {
         lastPaint.map = t; try { paintMap(R); } catch (e) { }
       }
-      if (panels.instHist.classList.contains('on') && t - (lastPaint.hist || -9) > 0.5) {
+      if (panels.instHist.classList.contains('on') && panels.instHist.offsetParent !== null && t - (lastPaint.hist || -9) > 0.5) {
         lastPaint.hist = t; try { paintHist(R); } catch (e) { }
       }
-      if (panels.instBloom.classList.contains('on') && t - (lastPaint.bloom || -9) > 0.7) {
+      if (panels.instBloom.classList.contains('on') && panels.instBloom.offsetParent !== null && t - (lastPaint.bloom || -9) > 0.7) {
         lastPaint.bloom = t; try { paintBloom(R); } catch (e) { }
       }
       return true;

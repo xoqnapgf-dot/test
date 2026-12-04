@@ -178,13 +178,6 @@ void main(){
   vec3 skyCol = showSky ? skyRadiance(rd) : skyNoAtmosphere(rd);
   if (showSky && uStage[4] < 1.0) skyCol = mix(skyNoAtmosphere(rd), skyCol, smoothstep(0.0, 0.4, uStage[4]));
 
-  vec3 cloudCol = vec3(0.0);
-  float cloudAlpha = 0.0;
-  if (showClouds && rd.y > -0.02){
-    cloudCol = cloudRadiance(ro, rd, jitter, quality, cloudAlpha);
-  }
-  vec3 skyWithClouds = skyCol * (1.0 - cloudAlpha) + cloudCol;
-
   // ---------- land
   float tTerrain = -1.0;
   vec3 pTerrain = vec3(0.0);
@@ -200,10 +193,25 @@ void main(){
   bool waterVisible = tWater > 0.0 && (!(tTerrain > 0.0) || tWater < tTerrain ||
                                        (tTerrain > 0.0 && pTerrain.y <= uSeaLevel));
 
+  // ---------- sky & clouds (skip volumetric cloud march when occluded below cloud base)
+  bool needClouds = showClouds && rd.y > -0.02 && (
+    uView == 25 ||
+    (!landVisible && !waterVisible) ||
+    ro.y >= uCloudBase ||
+    (landVisible && pTerrain.y >= uCloudBase)
+  );
+  vec3 cloudCol = vec3(0.0);
+  float cloudAlpha = 0.0;
+  if (needClouds){
+    cloudCol = cloudRadiance(ro, rd, jitter, quality, cloudAlpha);
+  }
+  vec3 skyWithClouds = skyCol * (1.0 - cloudAlpha) + cloudCol;
+
   vec3 col = skyWithClouds;
+  vec3 landCol = vec3(0.0);
   float depth = 1e9;
   if (landVisible){
-    vec3 landCol = aerial(shadeTerrain(pTerrain, rd, tTerrain, quality), ro, rd, tTerrain, quality);
+    landCol = aerial(shadeTerrain(pTerrain, rd, tTerrain, quality), ro, rd, tTerrain, quality);
     col = landCol; depth = tTerrain;
   }
   if (waterVisible && tWater < depth){
@@ -226,8 +234,7 @@ void main(){
     if (dy < fw){
       vec3 wAt = waterShade(ro, rd, tTerrain, tTerrain, quality);
       float cov = 1.0 - smoothstep(-0.5 * fw, 0.8 * fw, dy);
-      vec3 landA = aerial(shadeTerrain(pTerrain, rd, tTerrain, quality), ro, rd, tTerrain, quality);
-      col = mix(landA, aerial(wAt, ro, rd, tTerrain, quality), cov);
+      col = mix(landCol, aerial(wAt, ro, rd, tTerrain, quality), cov);
     }
   }
 

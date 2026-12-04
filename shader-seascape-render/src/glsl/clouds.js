@@ -150,14 +150,16 @@ vec3 cloudRadiance(vec3 ro, vec3 rd, float jitter, float quality, out float alph
   skyIrradiance(vec3(0.0, 1.0, 0.0), 1.0, ambUp);
   vec3 amb = ambUp;
 
-  // grazing rays cross much more medium: give them more samples
+  // grazing rays cross much more medium: give them more samples, scaled by quality
   float span = t1 - t0;
-  int maxSteps = int(clamp(16.0 + uCloudSteps * 56.0 + span / 90.0, 16.0, 88.0));
+  float qScale = mix(0.45, 1.0, saturate(quality));
+  int maxSteps = int(clamp((14.0 + uCloudSteps * 50.0 + span / 110.0) * qScale, 10.0, 76.0));
   float t = t0 + jitter * mix(24.0, 90.0, saturate(span / 6000.0));
   vec3 L = vec3(0.0);
   float trans = 1.0;
-  for (int i = 0; i < 100; i++){
-    if (i >= maxSteps || t > t1) break;
+  int lightSteps = 1 + int(saturate(quality) * 3.0);
+  for (int i = 0; i < 80; i++){
+    if (i >= maxSteps || t > t1 || trans < 0.02) break;
     float dt = mix(42.0, 22.0, quality) + min(t * 0.012, 140.0) + span * 0.004;
     vec3 p = ro + rd * t;
     float d = cloudDensity(p, weather, quality);
@@ -165,8 +167,7 @@ vec3 cloudRadiance(vec3 ro, vec3 rd, float jitter, float quality, out float alph
       float sigma = d * uCloudDensityScale;
       float stepT = exp(-sigma * dt);
       float lt = 26.0, ldt = 26.0, ltau = 0.0;
-      int lightSteps = 2 + int(quality * 3.0);
-      for (int j = 0; j < 8; j++){
+      for (int j = 0; j < 5; j++){
         if (j >= lightSteps) break;
         vec3 q = p + uSunDir * (lt + ldt * 0.5);
         ltau += cloudDensity(q, weather, 0.0) * ldt * uCloudDensityScale;

@@ -134,7 +134,7 @@
     return api.target(w, h, internal, type, api.raw.LINEAR);
   }
 
-  SS.Generator = function (api, params) {
+  SS.Generator = function (api, params, onStep, onDone) {
     var gl = api.raw;
     var gen = {};
     var P = params;
@@ -150,119 +150,148 @@
     var erodePassB = makePass(api, GL.erodeShader, fboB);
     var aoPass = makePass(api, GL.aoBakeShader, fboFinal);
 
-    // plainH/seaDepth/cliff/islandH were declared in the shader and present in the params
-    // from the start but never actually sent, so the coast had no cliff step, the shelf
-    // had no depth and nothing ever grew offshore as an island.
-    basePass({ uTerrainSize: TS, uRelief: P.relief, uSeed: P.seed,
-      uRidgeGain: P.ridgeGain, uMassifBias: P.massifBias, uSink: P.sink, uRidgeMix: P.ridgeMix,
-      uPlainH: P.plainH, uSeaDepth: P.seaDepth, uCliff: P.cliff, uIslandH: P.islandH }, 'terrainBase');
-    // Thermal + fluvial relaxation. Iterating on the height field is what turns white
-    // noise into something that reads as mountains: scree stops at the repose angle.
-    var src = fboRaw, dst = fboA, pass = erodePassA;
-    var dxPerTexel = TS / TN;
-    for (var i = 0; i < P.erodeIterations; i++) {
-      pass({
-        uSrc: { tex: src.tex, unit: 0 }, uTerrainSize: TS,
-        uTalus: P.talus, uTalusAmount: P.talusAmount,
-        uBlur: P.blur, uCarve: P.carve, uTalusRef: dxPerTexel, uFirstPass: i === 0 ? 1.0 : 0.0
-      }, 'erode' + i);
-      src = dst;                                   // the freshly written field
-      if (pass === erodePassA) { pass = erodePassB; dst = fboB; } else { pass = erodePassA; dst = fboA; }
+    function stepTerrain() {
+      // plainH/seaDepth/cliff/islandH were declared in the shader and present in the params
+      // from the start but never actually sent, so the coast had no cliff step, the shelf
+      // had no depth and nothing ever grew offshore as an island.
+      basePass({ uTerrainSize: TS, uRelief: P.relief, uSeed: P.seed,
+        uRidgeGain: P.ridgeGain, uMassifBias: P.massifBias, uSink: P.sink, uRidgeMix: P.ridgeMix,
+        uPlainH: P.plainH, uSeaDepth: P.seaDepth, uCliff: P.cliff, uIslandH: P.islandH }, 'terrainBase');
+      // Thermal + fluvial relaxation. Iterating on the height field is what turns white
+      // noise into something that reads as mountains: scree stops at the repose angle.
+      var src = fboRaw, dst = fboA, pass = erodePassA;
+      var dxPerTexel = TS / TN;
+      for (var i = 0; i < P.erodeIterations; i++) {
+        pass({
+          uSrc: { tex: src.tex, unit: 0 }, uTerrainSize: TS,
+          uTalus: P.talus, uTalusAmount: P.talusAmount,
+          uBlur: P.blur, uCarve: P.carve, uTalusRef: dxPerTexel, uFirstPass: i === 0 ? 1.0 : 0.0
+        }, 'erode' + i);
+        src = dst;                                   // the freshly written field
+        if (pass === erodePassA) { pass = erodePassB; dst = fboB; } else { pass = erodePassA; dst = fboA; }
+      }
+      gen.heightRaw = fboRaw;                      // kept for the before/after strip
+      gen.heightEroded = src;
+      // bake sky occlusion into the final texture
+      aoPass({ uSrc: { tex: src.tex, unit: 0 }, uTerrainSize: TS, uAoStrength: P.aoStrength }, 'aoBake');
+      gen.terrain = fboFinal;
+      if (gl.flush) gl.flush();
     }
-    gen.heightRaw = fboRaw;                      // kept for the before/after strip
-    gen.heightEroded = src;
-    // bake sky occlusion into the final texture
-    aoPass({ uSrc: { tex: src.tex, unit: 0 }, uTerrainSize: TS, uAoStrength: P.aoStrength }, 'aoBake');
-    gen.terrain = fboFinal;
 
-    // ---------------- 3D noise volumes (128^3, two of them)
-    // Rendering 128 slices into a 3D texture is both simpler and sharper than packing
+    // ---------------- 3D noise volumes (64^3..128^3, two of them)
+    // Rendering slices into a 3D texture is both simpler and sharper than packing
     // an atlas: the hardware interpolates the volume in all three axes.
-    var VOL = 128;
+    var VOL = Math.max(32, Math.min(128, (P.volumeRes || 128) | 0));
+    var volProg = null;
     function buildVolume(seedVal, label) {
       var tex = api.texture3D({ internal: gl.RGBA8, width: VOL, height: VOL, depth: VOL,
         format: gl.RGBA, type: gl.UNSIGNED_BYTE, filter: gl.LINEAR, wrap: gl.REPEAT });
-      var prog = api.program(assemble(null, [GL.volumeShader]));
-      prog.locate(['uRes', 'uZ', 'uSeed']);
+      if (!volProg) {
+        volProg = api.program(assemble(null, [GL.volumeShader]));
+        volProg.locate(['uRes', 'uZ', 'uSeed']);
+      }
       var fbo = gl.createFramebuffer();
       api.clearUnits(8);
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
       gl.viewport(0, 0, VOL, VOL);
-      prog.use();
-      prog.set('uRes', [VOL, VOL]);
-      prog.set('uSeed', seedVal);
+      volProg.use();
+      volProg.set('uRes', [VOL, VOL]);
+      volProg.set('uSeed', seedVal);
       for (var z = 0; z < VOL; z++) {
         gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, tex, 0, z);
-        prog.set('uZ', (z + 0.5) / VOL * 64.0);
+        volProg.set('uZ', (z + 0.5) / VOL * 64.0);
         api.drawQuad(label);
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.deleteFramebuffer(fbo);
+      if (gl.flush) gl.flush();
       return tex;
     }
-    gen.atlas = buildVolume(0.0, 'noiseVolShape');
-    gen.atlasDetail = buildVolume(137.0, 'noiseVolDetail');
-    gen.volumeSize = VOL;
 
-    // ---------------- sky lookup tables
-    var skyW = 256, skyH = 128;
-    var skyTarget = hdrTarget(api, skyW, skyH);
-    gen.sky = skyTarget;
-    var sunTrans = hdrTarget(api, 64, 32);
-    gen.sunTrans = sunTrans;
-    var skyPass = makePass(api, GL.atmoParams + GL.common + GL.atmo + GL.skyLUTShader, skyTarget);
-    var sunPass = makePass(api, GL.atmoParams + GL.common + GL.atmo + GL.sunTransShader, sunTrans);
-    gen.skyTarget = skyTarget;
-    gen.sunTransTarget = sunTrans;
-    gen.skyW = skyW; gen.skyH = skyH;
+    function stepFinish() {
+      // ---------------- sky lookup tables
+      var skyW = 256, skyH = 128;
+      var skyTarget = hdrTarget(api, skyW, skyH);
+      gen.sky = skyTarget;
+      var sunTrans = hdrTarget(api, 64, 32);
+      gen.sunTrans = sunTrans;
+      var skyPass = makePass(api, GL.atmoParams + GL.common + GL.atmo + GL.skyLUTShader, skyTarget);
+      var sunPass = makePass(api, GL.atmoParams + GL.common + GL.atmo + GL.sunTransShader, sunTrans);
+      gen.skyTarget = skyTarget;
+      gen.sunTransTarget = sunTrans;
+      gen.skyW = skyW; gen.skyH = skyH;
 
-    // ---------------- cloud weather map (160 km square, drifting with the wind)
-    var weatherN = 256;
-    var weatherFbo = api.target(weatherN, weatherN, gl.RGBA8, gl.UNSIGNED_BYTE, gl.LINEAR);
-    var weatherPass = makePass(api, GL.weatherShader, weatherFbo);
-    weatherPass({ uWeatherTile: 160000.0 }, 'weatherMap');
-    gen.weather = weatherFbo;
-    gen.weatherTile = 160000.0;
+      // ---------------- cloud weather map (160 km square, drifting with the wind)
+      var weatherN = 256;
+      var weatherFbo = api.target(weatherN, weatherN, gl.RGBA8, gl.UNSIGNED_BYTE, gl.LINEAR);
+      var weatherPass = makePass(api, GL.weatherShader, weatherFbo);
+      weatherPass({ uWeatherTile: 160000.0 }, 'weatherMap');
+      gen.weather = weatherFbo;
+      gen.weatherTile = 160000.0;
 
-    // ---------------- blue noise
-    var bn = SS.blueNoise(64);
-    var bnTex = api.texture({
-      internal: gl.R8, format: gl.RED, type: gl.UNSIGNED_BYTE,
-      width: 64, height: 64, filter: gl.LINEAR, wrap: gl.REPEAT, data: bn
-    });
-    gen.blueNoise = bnTex;
+      // ---------------- blue noise
+      var bn = SS.blueNoise(64);
+      var bnTex = api.texture({
+        internal: gl.R8, format: gl.RED, type: gl.UNSIGNED_BYTE,
+        width: 64, height: 64, filter: gl.LINEAR, wrap: gl.REPEAT, data: bn
+      });
+      gen.blueNoise = bnTex;
 
-    // ---------------- public
-    gen.atmo = null;
-    /* The two bakes want different things: the sky table is the full scattering integral
-       (it needs the sun's irradiance, the disk, the sky scale and the second-order term),
-       while the transmittance table is the extinction along one slant path per texel and
-       uses only the coefficients and the two scale heights. Handing both the same dict made
-       the transmittance pass set ten uniforms its shader never reads. */
-    gen.updateSky = function (atmo, cameraHeight) {
-      var multi = atmo.multiScatter === undefined ? 1.0 : atmo.multiScatter;
-      /* What each table actually reads, checked against the compiled shader (the wrapper
-         warns when a name is not a live uniform):
-           sky    the scattering integral. The table lives in the sun's own frame, so it
-                  takes the sun *direction*, not its elevation, and it is baked at unit sky
-                  scale and unit disk strength - those two are applied where the table is
-                  sampled (scene.js), so a change of exposure never needs a re-bake.
-           sunTrans  extinction along one slant path per texel. The table is indexed by view
-                  elevation and height, so the sun's position does not enter at all. */
-      skyPass({
-        uSunAzi: atmo.sunAzi, uBetaR: atmo.betaR, uBetaM: atmo.betaM, uMieG: atmo.mieG,
-        uHr: atmo.hr, uHm: atmo.hm, uOzone: atmo.ozone,
-        uSunDir: atmo.sunDir, uSunIrradiance: atmo.sunIrradiance, uMultiScatter: multi,
-        uSkyQuality: atmo.quality, uCameraHeight: cameraHeight
-      }, 'skyLUT');
-      sunPass({
-        uBetaR: atmo.betaR, uBetaM: atmo.betaM, uHr: atmo.hr, uHm: atmo.hm, uOzone: atmo.ozone
-      }, 'sunTrans');
-    };
-    gen.renderInstrument = function (kind, target, uniforms) {
-      // used by the UI panels: re-draw a small view of a generated texture
-    };
-    gen.size = { terrain: TS, terrainRes: TN, volume: VOL };
+      // ---------------- public
+      gen.atmo = null;
+      gen.updateSky = function (atmo, cameraHeight) {
+        var multi = atmo.multiScatter === undefined ? 1.0 : atmo.multiScatter;
+        skyPass({
+          uSunAzi: atmo.sunAzi, uBetaR: atmo.betaR, uBetaM: atmo.betaM, uMieG: atmo.mieG,
+          uHr: atmo.hr, uHm: atmo.hm, uOzone: atmo.ozone,
+          uSunDir: atmo.sunDir, uSunIrradiance: atmo.sunIrradiance, uMultiScatter: multi,
+          uSkyQuality: atmo.quality, uCameraHeight: cameraHeight
+        }, 'skyLUT');
+        sunPass({
+          uBetaR: atmo.betaR, uBetaM: atmo.betaM, uHr: atmo.hr, uHm: atmo.hm, uOzone: atmo.ozone
+        }, 'sunTrans');
+      };
+      gen.renderInstrument = function (kind, target, uniforms) {};
+      gen.size = { terrain: TS, terrainRes: TN, volume: VOL };
+      if (gl.flush) gl.flush();
+      return gen;
+    }
+
+    if (!onDone) {
+      stepTerrain();
+      gen.atlas = buildVolume(0.0, 'noiseVolShape');
+      gen.atlasDetail = buildVolume(137.0, 'noiseVolDetail');
+      gen.volumeSize = VOL;
+      return stepFinish();
+    }
+
+    // Async chunked generation: yield to the browser between GPU bakes so mobile and
+    // desktop drivers never stall on one multi-second command queue at page load.
+    setTimeout(function () {
+      try {
+        stepTerrain();
+        if (onStep) onStep(32, '地形高度场已生成，正在构建云体基础噪声…');
+        setTimeout(function () {
+          try {
+            gen.atlas = buildVolume(0.0, 'noiseVolShape');
+            if (onStep) onStep(55, '正在构建云体细节噪声…');
+            setTimeout(function () {
+              try {
+                gen.atlasDetail = buildVolume(137.0, 'noiseVolDetail');
+                gen.volumeSize = VOL;
+                if (onStep) onStep(75, '正在生成天气图与抖动掩膜…');
+                setTimeout(function () {
+                  try {
+                    stepFinish();
+                    onDone(null, gen);
+                  } catch (e4) { onDone(e4); }
+                }, 0);
+              } catch (e3) { onDone(e3); }
+            }, 0);
+          } catch (e2) { onDone(e2); }
+        }, 0);
+      } catch (e1) { onDone(e1); }
+    }, 0);
     return gen;
   };
 })();

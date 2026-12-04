@@ -46,11 +46,12 @@ vec2 waveGrad(vec2 p, float t, float wind, float footprint){
   float amp2All = 0.0;                      // slope variance of the whole spectrum
   float amp2Kept = 0.0;                     // ... and of the part this footprint resolves
   vec2 grad = vec2(0.0);
+  float k = kMin;
+  float w = 1.0;
+  const float K_STEP = 1.42;
+  const float INV_STEP = 1.0 / 1.42;
   for (int i = 0; i < WAVE_N; i++){
     float fi = float(i);
-    float k = kMin * pow(1.42, fi);
-    // slope spectrum: slope^2 falls as 1/k, so the short waves carry most of the tilt
-    float w = pow(k / kMin, -1.0);
     float ang = (hash11(fi * 12.9898 + uSeedW) * 2.0 - 1.0) * 0.85;
     vec2 d = rot2(ang) * d0;
     float lam = TAU / k;
@@ -60,12 +61,15 @@ vec2 waveGrad(vec2 p, float t, float wind, float footprint){
     // than a couple of pixels cannot be drawn and is faded out.
     float px = lam / max(footprint, 1e-5);
     float fade = smoothstep(0.9, 2.6, px);
-    if (fade <= 0.002) continue;
-    float omega = sqrt(WG * k) * uWaveSpeed;
-    float ph = k * dot(d, p) - omega * t + hash11(fi * 7.31 + 3.7) * TAU;
-    float a = w * fade;                    // slope amplitude of this component
-    amp2Kept += a * a;
-    grad += (a * k) * cos(ph) * d;
+    if (fade > 0.002){
+      float omega = sqrt(WG * k) * uWaveSpeed;
+      float ph = k * dot(d, p) - omega * t + hash11(fi * 7.31 + 3.7) * TAU;
+      float a = w * fade;                    // slope amplitude of this component
+      amp2Kept += a * a;
+      grad += (a * k) * cos(ph) * d;
+    }
+    k *= K_STEP;
+    w *= INV_STEP;
   }
   // Nothing resolvable at this footprint means flat water - not, as the guard in the
   // first version implied, an infinitely steep surface.
@@ -86,15 +90,20 @@ float waveHeightAt(vec2 p, float t, float wind, float ampScale){
   vec2 d0 = normalize(uWaveDir);
   float U = max(wind, 1.0);
   float kMin = min(WG / (U * U) * 0.35 * 0.35, 0.35);
+  float k = kMin;
+  float rpow = 1.0;
+  const float K_STEP = 1.42;
+  const float RPOW_STEP = 0.6230453;         // 1.42^-1.35
   float h = 0.0;
   for (int i = 0; i < 5; i++){
     float fi = float(i);
-    float k = kMin * pow(1.42, fi);
-    float a = 0.06 * U * pow(k / kMin, -1.35);
+    float a = 0.06 * U * rpow;
     float ang = (hash11(fi * 12.9898 + uSeedW) * 2.0 - 1.0) * 0.85;
     vec2 d = rot2(ang) * d0;
     float omega = sqrt(WG * k) * uWaveSpeed;
     h += a * sin(k * dot(d, p) - omega * t + hash11(fi * 7.31 + 3.7) * TAU);
+    k *= K_STEP;
+    rpow *= RPOW_STEP;
   }
   return h * ampScale;
 }
@@ -144,22 +153,21 @@ vec3 waterShade(vec3 ro, vec3 rd, float t, float dist, float quality){
   vec3 skyRefl = skyRadiance(R);
   float cloudAlpha = 0.0;
   vec3 cloudRefl = vec3(0.0);
-  if (uStage[7] > 0.01){
-    cloudRefl = cloudRadiance(p + n * 0.4, R, fract(sin((p.x + p.z) * 12.9898) * 43758.5453), quality * 0.5, cloudAlpha);
+  if (uStage[7] > 0.01 && dist < 14000.0 && R.y > 0.012){
+    cloudRefl = cloudRadiance(p + n * 0.4, R, fract(sin((p.x + p.z) * 12.9898) * 43758.5453), quality * 0.35, cloudAlpha);
   }
   vec3 refl = skyRefl * (1.0 - cloudAlpha) + cloudRefl;
   float tRefl; vec3 pRefl;
-  if (R.y > 0.03 && marchTerrain(p + n * 0.4, R, 5000.0, quality * 0.4, tRefl, pRefl)){
+  if (dist < 9000.0 && R.y > 0.03 && marchTerrain(p + n * 0.4, R, 5000.0, quality * 0.35, tRefl, pRefl)){
     float d2 = length(pRefl - p);
     vec3 rn = terrainNormal(pRefl, d2);
-    float sh = shadowTerrain(pRefl, uSunDir) * cloudShadow(pRefl, uSunDir);
+    float sh = shadowTerrain(pRefl, uSunDir);
     float matId;
     Material m = materialAt(pRefl, rn, d2, matId);
     float ndl = saturate(dot(rn, uSunDir));
-    vec3 skv;
-    vec3 E = skyIrradiance(rn, 0.85, skv);
+    vec3 E = skyRadiance(normalize(vec3(rn.x, max(rn.y, 0.08), rn.z))) * (PI * 0.85);
     vec3 c = m.albedo / PI * (sunTransmittanceAt(pRefl.y) * uSunIrradiance * ndl * sh + E * 0.35);
-    c = aerial(c, p, R, d2, quality * 0.5);
+    c = aerial(c, p, R, d2, quality * 0.4);
     refl = mix(refl, c, saturate(1.0 - smoothstep(1500.0, 5000.0, d2)));
   }
 
@@ -179,33 +187,34 @@ vec3 waterShade(vec3 ro, vec3 rd, float t, float dist, float quality){
   float seabedDepth = footW > 12.0 ? (0.25 * dA + 0.25 * dB + 0.5 * max(uSeaLevel - terrainHeight(p.xz), 0.0)) : max(uSeaLevel - terrainHeight(p.xz), 0.0);
   float pathLen = max(seabedDepth, 0.0) / max(abs(T.y), 0.06);
   vec3 seabedCol = vec3(0.0);
-  float tBed; vec3 pBed;
-  float tBedMax = clamp(pathLen * 1.5, 14.0, 1200.0);
-  bool bedHit = marchTerrain(p + T * 0.4, T, tBedMax, quality * 0.55, tBed, pBed);
-  // A miss is not a black floor. Under a grazing view the refraction ray crosses the shelf at
-  // a metre per kilometre, and whether the march finds the bed in one pixel and overshoots in
-  // the next is luck - which is why the shallow band out there speckled while the deep water
-  // did not, and why raising the absorption (killing the bed term) or setting the IOR to 1
-  // (removing the refraction) both cleared it. When the march misses, the bed is still there
-  // at the depth we already know: take that point and shade it like any other seabed, so the
-  // body term is continuous across the whole shelf.
-  if (!bedHit){ tBed = min(pathLen, tBedMax); pBed = p + T * tBed; }
-  {
+  float clarityScale = uAbsorption / max(uWaterClarity, 0.05);
+  if (pathLen * clarityScale < 58.0){
+    float tBed; vec3 pBed;
+    float tBedMax = clamp(pathLen * 1.5, 14.0, 1200.0);
+    bool bedHit = marchTerrain(p + T * 0.4, T, tBedMax, quality * 0.45, tBed, pBed);
+    // A miss is not a black floor. Under a grazing view the refraction ray crosses the shelf at
+    // a metre per kilometre, and whether the march finds the bed in one pixel and overshoots in
+    // the next is luck - which is why the shallow band out there speckled while the deep water
+    // did not, and why raising the absorption (killing the bed term) or setting the IOR to 1
+    // (removing the refraction) both cleared it. When the march misses, the bed is still there
+    // at the depth we already know: take that point and shade it like any other seabed, so the
+    // body term is continuous across the whole shelf.
+    if (!bedHit){ tBed = min(pathLen, tBedMax); pBed = p + T * tBed; }
     vec3 bn = bedHit ? terrainNormal(pBed, tBed) : vec3(0.0, 1.0, 0.0);
     float matId2;
     Material bm = materialAt(pBed, bn, tBed, matId2);
     float ndl = saturate(dot(bn, uSunDir));
     // approximate caustics: where the wave field is concave, light converges
-    float lap = (waveHeightAt(pBed.xz + vec2(2.5, 0.0), t, uWind, 1.0)
-               + waveHeightAt(pBed.xz - vec2(2.5, 0.0), t, uWind, 1.0)
-               + waveHeightAt(pBed.xz + vec2(0.0, 2.5), t, uWind, 1.0)
-               + waveHeightAt(pBed.xz - vec2(0.0, 2.5), t, uWind, 1.0)
-               - 4.0 * waveHeightAt(pBed.xz, t, uWind, 1.0)) * 0.25;
-    // caustics are a 2.5 m pattern: unresolved at distance, where the honest value is
-    // their mean rather than a per-pixel sample of them
-    float causticFade = 1.0 - smoothstep(150.0, 900.0, tBed);
-    if (!bedHit) causticFade = 0.0;
-    float caustic = mix(1.0, saturate(1.0 - lap * 0.6) * 1.3, causticFade);
+    float caustic = 1.0;
+    if (bedHit && tBed < 500.0 && dist < 800.0){
+      float lap = (waveHeightAt(pBed.xz + vec2(2.5, 0.0), t, uWind, 1.0)
+                 + waveHeightAt(pBed.xz - vec2(2.5, 0.0), t, uWind, 1.0)
+                 + waveHeightAt(pBed.xz + vec2(0.0, 2.5), t, uWind, 1.0)
+                 + waveHeightAt(pBed.xz - vec2(0.0, 2.5), t, uWind, 1.0)
+                 - 4.0 * waveHeightAt(pBed.xz, t, uWind, 1.0)) * 0.25;
+      float causticFade = 1.0 - smoothstep(150.0, 500.0, tBed);
+      caustic = mix(1.0, saturate(1.0 - lap * 0.6) * 1.3, causticFade);
+    }
     vec3 sk2;
     seabedCol = bm.albedo / PI * sunTransmittanceAt(pBed.y) * uSunIrradiance * ndl
               * (bedHit ? shadowTerrain(pBed, uSunDir) : 1.0);
@@ -213,7 +222,7 @@ vec3 waterShade(vec3 ro, vec3 rd, float t, float dist, float quality){
     seabedCol += bm.albedo / PI * skyIrradiance(bn, 0.7, sk2) * 0.3;
   }
   // Absorption over the submerged path. Pure water at 650/550/450 nm: 0.34 / 0.065 / 0.009 per m.
-  vec3 absCoeff = vec3(0.34, 0.065, 0.009) * uAbsorption / max(uWaterClarity, 0.05);
+  vec3 absCoeff = vec3(0.34, 0.065, 0.009) * clarityScale;
   vec3 atten = exp(-absCoeff * pathLen * 1.35);
   // what the water column itself sends back: sunlight scattered by the water and its
   // suspended matter, biased to blue because red is absorbed first.
@@ -288,11 +297,9 @@ vec3 waterShade(vec3 ro, vec3 rd, float t, float dist, float quality){
   // is a threshold on a field finer than the pixel.
   foam *= 1.0 - smoothstep(600.0, 2600.0, dist);
   if (foam > 0.001){
-    vec3 sk4;
     vec3 foamCol = srgbToLinear(vec3(0.87, 0.91, 0.94));
     float lit = saturate(dot(n, uSunDir));
-    vec3 skyE4 = skyIrradiance(n, 1.0, sk4);
-    vec3 fcol = foamCol / PI * (sunTransmittanceAt(p.y) * uSunIrradiance * lit * shadowTerm + skyE4);
+    vec3 fcol = foamCol / PI * (sunTransmittanceAt(p.y) * uSunIrradiance * lit * shadowTerm + skyE3);
     fcol = mix(fcol, col * 1.15, 0.16);
     col = mix(col, fcol, foam * mix(0.72, 0.94, quality));
   }

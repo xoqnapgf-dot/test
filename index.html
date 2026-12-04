@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101115">
+<meta name="theme-color" content="#0d0e12">
 <meta name="description" content="AI作品试验展厅：浏览、预览并进入每个独立项目。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,15 +18,21 @@
 <div class="grain" aria-hidden="true"></div>
 <header class="masthead">
   <a class="wordmark" href="./" aria-label="展厅首页"><span class="seal">A</span><span>AI WORKS<span class="wordmark-small"> / 试验展厅</span></span></a>
-  <div class="masthead-right"><span class="live-dot"></span><span>OPEN COLLECTION</span><span class="edition">NO. 01 — 2026</span></div>
+  <div class="masthead-right">
+    <span class="live-pill"><span class="live-dot"></span><span>22 EXHIBITS</span></span>
+    <span class="edition">NO. 01 — 2026</span>
+  </div>
 </header>
 <main>
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow"><span>独立创作 · 浏览器现场</span><span class="eyebrow-rule"></span><span>AN EXPERIMENTAL ARCHIVE</span></p>
+      <p class="eyebrow"><span>独立创作 · 浏览器现场</span><span class="eyebrow-rule"></span><span>EXPERIMENTAL ARCHIVE</span></p>
       <h1>让每一次尝试<br><em>都有一间展室。</em></h1>
-      <p class="hero-desc">这是一个持续生长的 AI 作品试验场。动画、交互、实时影像与小工具被安放在各自的展柜里；点开即可预览，也可以进入完整作品。</p>
-      <a class="scroll-cue" href="#collection"><span class="scroll-line"></span>向下漫游 <span>↓</span></a>
+      <p class="hero-desc">这是一个持续生长的 AI 作品试验场。实时 MV、3D 魔方、着色器短片与独立单文件实验被安放在各自展柜中，点开即可进入完整作品。</p>
+      <div class="hero-actions">
+        <a class="scroll-cue" href="#collection"><span class="scroll-line"></span>浏览展品目录 <span>↓</span></a>
+        <span class="hero-stats">11 个独立项目 · 11 件单文件作品</span>
+      </div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
@@ -35,20 +41,25 @@
       <span class="hero-index">FIELD<br>STUDY<br><strong>001</strong></span>
       <span class="hero-caption">IDEAS IN MOTION<br>WEB / SOUND / PLAY</span>
     </div>
-    <div class="hero-foot"><span>一座由项目构成的数字走廊</span><span>SCROLL TO EXPLORE&nbsp; ↓</span></div>
   </section>
 
   <section id="collection" class="collection" aria-labelledby="collection-title">
     <div class="section-heading">
-      <div><p class="eyebrow">THE COLLECTION <span class="eyebrow-rule"></span> <span>01—22</span></p><h2 id="collection-title">展厅目录<span> / INDEX</span></h2></div>
-      <p class="collection-note">每个项目都是独立展室。<br>点开作品即可直接浏览。</p>
+      <div>
+        <p class="eyebrow">THE COLLECTION <span class="eyebrow-rule"></span> <span>01—22</span></p>
+        <h2 id="collection-title">展厅目录<span> / INDEX</span></h2>
+      </div>
+      <p class="collection-note">每个项目都是独立展室。<br>所有作品均可在当前标签页直接进入浏览。</p>
     </div>
     <div class="controls">
-      <div id="filters" class="filters" role="group" aria-label="按类别筛选"></div>
-      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索作品 / 技术" autocomplete="off"><kbd>⌘ K</kbd></label>
+      <div class="controls-left">
+        <div id="filters" class="filters" role="group" aria-label="按类别筛选"></div>
+        <span id="result-count" class="result-count" aria-live="polite"></span>
+      </div>
+      <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索作品名称、技术或关键词" autocomplete="off"><kbd>⌘ K</kbd></label>
     </div>
     <div id="collection-grid" class="collection-grid"></div>
-    <p id="empty-state" class="empty-state" hidden>没有匹配的展品。试试别的关键词。</p>
+    <p id="empty-state" class="empty-state" hidden>没有匹配的展品。试试别的关键词或切换分类。</p>
   </section>
 
   <section class="colophon">
@@ -57,7 +68,7 @@
     <a href="#collection" class="back-top">回到展品目录 <span>↑</span></a>
   </section>
 </main>
-<footer class="site-footer"><span>AI WORKS GALLERY</span><span>静态展厅 · 适配 GitHub Pages</span><span>BUILT TO BE EXPLORED</span></footer>
+<footer class="site-footer"><span>AI WORKS GALLERY</span><span>静态展厅 · 适配 GitHub Pages &amp; 离线访问</span><span>BUILT TO BE EXPLORED</span></footer>
 
 <script src="./gallery.js" defer></script>
 </body>
