@@ -1,0 +1,20 @@
+import { chromium } from 'playwright-core';
+const EXE=process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1169/chrome-linux/headless_shell';
+const browser = await chromium.launch({ executablePath: EXE, args:['--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+await page.goto('http://localhost:4173/', {waitUntil:'networkidle'});
+await page.getByRole('button', { name: /下一步/ }).click();
+await page.getByRole('button', { name: /开立账户/ }).click();
+await page.waitForTimeout(400);
+// jump to end of day 1 at 1x by directly clicking 收盘
+await page.getByRole('button',{name:'收盘', exact:true}).click();
+await page.waitForTimeout(900);
+await page.screenshot({path:'.shots/h-report.png'});
+await page.getByRole('button',{name:/进入新交易日/}).click();
+await page.waitForTimeout(1200);
+await page.screenshot({path:'.shots/h-day2.png', fullPage:true});
+await page.goto('http://localhost:4173/#/market',{waitUntil:'networkidle'});
+await page.waitForTimeout(1000);
+const rows = await page.evaluate(()=>[...document.querySelectorAll('tbody tr')].slice(0,4).map(r=>[...r.querySelectorAll('td')].map(td=>td.innerText.replace(/\n/g,' ')).slice(0,5)));
+console.log(JSON.stringify(rows));
+await browser.close();

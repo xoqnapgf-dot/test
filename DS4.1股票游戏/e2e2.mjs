@@ -1,0 +1,25 @@
+import { chromium } from 'playwright-core';
+const EXE=process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1169/chrome-linux/headless_shell';
+const browser = await chromium.launch({ executablePath: EXE, args:['--no-sandbox'] });
+const page = await browser.newPage({ viewport:{width:1440,height:1000} });
+const errs=[]; page.on('pageerror', e=>errs.push(e.message));
+await page.goto('http://localhost:4183/',{waitUntil:'networkidle'});
+await page.getByRole('button',{name:/下一步/}).click();
+await page.getByRole('button',{name:/开立账户/}).click();
+await page.waitForTimeout(500);
+await page.goto('http://localhost:4183/#/news',{waitUntil:'networkidle'});
+await page.waitForTimeout(400);
+const unreadBefore = await page.locator('body').innerText();
+await page.getByRole('button',{name:/全部已读/}).click();
+await page.waitForTimeout(1200);
+const txt = await page.locator('body').innerText();
+console.log('HEADER_UNREAD_AFTER', txt.match(/未读\s*(\d+)/)?.[1], 'hasAllRead', txt.includes('已读 13 条'));
+const stored = await page.evaluate(()=>JSON.parse(localStorage.getItem('cangwu-paper-market-v1')).account.readNews.length);
+console.log('STORED_READ', stored);
+// expand first article click increments if not read
+await page.locator('article button').first().click();
+await page.waitForTimeout(500);
+const stored2 = await page.evaluate(()=>JSON.parse(localStorage.getItem('cangwu-paper-market-v1')).account.readNews.length);
+console.log('STORED2', stored2);
+console.log('ERRORS', errs);
+await browser.close();
