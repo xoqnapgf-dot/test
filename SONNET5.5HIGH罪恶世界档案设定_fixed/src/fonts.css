@@ -1,0 +1,6 @@
+/* 由 scripts/build-fonts.py 生成,请勿手改 */
+@font-face{font-family:"SerifSC";font-weight:400;font-style:normal;font-display:swap;src:url("./fonts/serif-400.woff2") format("woff2");}
+@font-face{font-family:"SerifSC";font-weight:700;font-style:normal;font-display:swap;src:url("./fonts/serif-700.woff2") format("woff2");}
+@font-face{font-family:"SerifSC";font-weight:900;font-style:normal;font-display:swap;src:url("./fonts/serif-900.woff2") format("woff2");}
+@font-face{font-family:"HandCang";font-weight:400;font-style:normal;font-display:swap;src:url("./fonts/hand.woff2") format("woff2");}
+@font-face{font-family:"TypeLatin";font-weight:400;font-style:normal;font-display:swap;src:url("./fonts/type.woff2") format("woff2");}
