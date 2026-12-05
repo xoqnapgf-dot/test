@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-abyss: #070b12;
+    --bg-panel: #0d1420;
+    --bg-elevated: #121c2d;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    --gold-solar: #d4a853;
+    --teal-verified: #2dd4bf;
+    --violet-core: #a78bfa;
+    --rose-falsify: #fb7185;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  }
+
+  .font-serif-sc {
+    font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
+  }
+
+  .font-mono-num {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle custom scrollbar for dossier panels */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #070b12;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
