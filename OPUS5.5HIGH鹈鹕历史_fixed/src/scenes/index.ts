@@ -1,0 +1,23 @@
+import type { Scene } from './common';
+import { sahara } from './s01_sahara';
+import { egypt } from './s02_egypt';
+import { han } from './s03_han';
+import { tang } from './s04_tang';
+import { song } from './s05_song';
+import { qingming } from './s06_qingming';
+import { maya } from './s07_maya';
+import { mughal } from './s08_mughal';
+import { bada } from './s09_bada';
+import { wayang } from './s10_wayang';
+import { ukiyoe } from './s11_ukiyoe';
+import { starry } from './s12_starry';
+import { scream } from './s13_scream';
+import { nosferatu } from './s14_nosferatu';
+import { scope } from './s15_scope';
+import { pixel } from './s16_pixel';
+import { chat } from './s17_chat';
+import { vapor } from './s18_vapor';
+import { vertical } from './s19_vertical';
+import { code } from './s20_code';
+
+export const SCENES: Scene[] = [sahara, egypt, han, tang, song, qingming, maya, mughal, bada, wayang, ukiyoe, starry, scream, nosferatu, scope, pixel, chat, vapor, vertical, code];
