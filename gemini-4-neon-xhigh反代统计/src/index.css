@@ -1,0 +1,110 @@
+@import "./styles/fonts.css";
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "ClearingSerif", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "ClearingSans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "ClearingMono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "ClearingDisplay", "ClearingSans", system-ui, sans-serif;
+
+  --color-gold-200: #F4DC9B;
+  --color-gold-300: #ECCE7F;
+  --color-gold-400: #E8C56E;
+  --color-gold-500: #C9A148;
+
+  --color-mint-200: #A7F3D0;
+  --color-mint-300: #5EEAD4;
+  --color-mint-400: #2EE59D;
+
+  --color-ivory-50: #FAF8F3;
+  --color-ivory-100: #F1EDE4;
+  --color-ivory-200: #E2DCD0;
+}
+
+@layer base {
+  html {
+    background-color: #07090E;
+    color: #F1EDE4;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #07090E;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+}
+
+/* Architectural notched ledger frame accent */
+.ledger-frame {
+  position: relative;
+}
+.ledger-frame::before,
+.ledger-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+.ledger-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid rgba(232, 197, 110, 0.72);
+  border-left: 2px solid rgba(232, 197, 110, 0.72);
+  border-top-left-radius: 12px;
+}
+.ledger-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid rgba(46, 229, 157, 0.65);
+  border-right: 2px solid rgba(46, 229, 157, 0.65);
+  border-bottom-right-radius: 12px;
+}
+
+/* Tactile mechanical precision range slider */
+.ledger-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.35), rgba(232, 197, 110, 0.55), rgba(46, 229, 157, 0.65));
+  outline: none;
+}
+.ledger-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FAF8F3;
+  border: 2.5px solid #E8C56E;
+  box-shadow: 0 0 12px rgba(232, 197, 110, 0.55);
+  cursor: pointer;
+}
+.ledger-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FAF8F3;
+  border: 2.5px solid #E8C56E;
+  box-shadow: 0 0 12px rgba(232, 197, 110, 0.55);
+  cursor: pointer;
+}
+
+/* Custom sleek dark scrollbar inside panels */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #07090E;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 197, 110, 0.45);
+}
