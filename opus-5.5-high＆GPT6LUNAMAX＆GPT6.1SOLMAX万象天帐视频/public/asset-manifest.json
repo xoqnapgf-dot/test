@@ -1,0 +1,57 @@
+{
+  "audio/narration.mp3": {
+    "bytes": 4193010,
+    "sha256": "6927a26e2550c3534e20564b8b81d1448cc88bc60d358524dc6eb361b5379f40",
+    "mime": "audio/mpeg"
+  },
+  "audio/music.mp3": {
+    "bytes": 5587739,
+    "sha256": "fe331d9477cebc956de9b927770f282fbdf4df9632870dafaea56411f1d8d886",
+    "mime": "audio/mpeg"
+  },
+  "fonts/brush.woff2": {
+    "bytes": 339404,
+    "sha256": "7af463e24c743b4e777f15022bbac9f5f125d23cf624079df8add6e39833557f",
+    "mime": "font/woff2"
+  },
+  "fonts/kai.woff2": {
+    "bytes": 199468,
+    "sha256": "19623e1b9c1b9c340ac754cfe5730ffd26e480827e666472fd850894fe1abfb6",
+    "mime": "font/woff2"
+  },
+  "fonts/song.woff2": {
+    "bytes": 188220,
+    "sha256": "8a87ef438516f4b4ccc61f792edd72cd324d652928eb58901568b57cd41903c1",
+    "mime": "font/woff2"
+  },
+  "img/mountains.webp": {
+    "bytes": 454174,
+    "sha256": "5f459481952a1741a73291a7da30fd29bfc7b6e6bdba4f23c198f6af402312dc",
+    "mime": "image/webp"
+  },
+  "img/huili.webp": {
+    "bytes": 234118,
+    "sha256": "02c50b9d09309c59deb654075127a3e7824ae5c9cfc71c8fb108388208b01002",
+    "mime": "image/webp"
+  },
+  "img/puzi.webp": {
+    "bytes": 312620,
+    "sha256": "74460ed7bd696a6bc9535ad63d7daea38e27ee33de49e0192f903fa92e724382",
+    "mime": "image/webp"
+  },
+  "img/baimian.webp": {
+    "bytes": 225328,
+    "sha256": "37d63e2124f9fd17cdc35714a9556ee22ca184597d178e09a76657c75755e675",
+    "mime": "image/webp"
+  },
+  "img/ledger-realm.webp": {
+    "bytes": 340594,
+    "sha256": "c350da6582a7db88ede508d7b24fa271286cb4f4af7dc92f168128e3f1f82daa",
+    "mime": "image/webp"
+  },
+  "img/last-lanterns.webp": {
+    "bytes": 219564,
+    "sha256": "b85cc3e6f3161fe8c909fd91380ee6ae9f603b24097ccf51bbd9148a8387e53a",
+    "mime": "image/webp"
+  }
+}
