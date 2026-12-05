@@ -1,0 +1,135 @@
+[
+ {
+  "acct": "autoclaw-intl-ac...",
+  "remaining": 800.0,
+  "unlimited": false,
+  "last_success": 1794990828957,
+  "error": null
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "remaining": 2355.0,
+  "unlimited": false,
+  "last_success": 1794990828958,
+  "error": null
+ },
+ {
+  "acct": "raccoon-account-...",
+  "remaining": 3413.0,
+  "unlimited": false,
+  "last_success": 1794990828958,
+  "error": null
+ },
+ {
+  "acct": "autoclaw-account...",
+  "remaining": 32.0,
+  "unlimited": false,
+  "last_success": 1794990828958,
+  "error": null
+ },
+ {
+  "acct": "loomy-account-59...",
+  "remaining": 3554.0,
+  "unlimited": false,
+  "last_success": 1794990828958,
+  "error": null
+ },
+ {
+  "acct": "codearts-account...",
+  "remaining": 0.0,
+  "unlimited": false,
+  "last_success": 1794990828959,
+  "error": null
+ },
+ {
+  "acct": "loomy-account-83...",
+  "remaining": 7094.0,
+  "unlimited": false,
+  "last_success": 1794990828959,
+  "error": null
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "remaining": 3712.0,
+  "unlimited": false,
+  "last_success": 1794990828959,
+  "error": null
+ },
+ {
+  "acct": "autoclaw-account...",
+  "remaining": 0.0,
+  "unlimited": false,
+  "last_success": 1794990828959,
+  "error": null
+ },
+ {
+  "acct": "raccoon-account-...",
+  "remaining": 4875.0,
+  "unlimited": false,
+  "last_success": 1794990828959,
+  "error": null
+ },
+ {
+  "acct": "trae-account-9be...",
+  "remaining": 0.0,
+  "unlimited": false,
+  "last_success": 1794990828960,
+  "error": null
+ },
+ {
+  "acct": "trae-account-66e...",
+  "remaining": 0.0,
+  "unlimited": false,
+  "last_success": 1794990828960,
+  "error": null
+ },
+ {
+  "acct": "codearts-account...",
+  "remaining": 3851.61,
+  "unlimited": false,
+  "last_success": 1794990828960,
+  "error": null
+ },
+ {
+  "acct": "qwenwork-account...",
+  "remaining": 2.1026,
+  "unlimited": false,
+  "last_success": 1794990828961,
+  "error": null
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "remaining": 3800.0,
+  "unlimited": false,
+  "last_success": 1794990828961,
+  "error": null
+ },
+ {
+  "acct": "qwenwork-account...",
+  "remaining": 135.5693,
+  "unlimited": false,
+  "last_success": 1794990828961,
+  "error": null
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "remaining": 3800.0,
+  "unlimited": false,
+  "last_success": 1794990828961,
+  "error": null
+ },
+ {
+  "acct": "workbuddy-intl-a...",
+  "remaining": 439.0,
+  "unlimited": false,
+  "last_success": 1794990828961,
+  "error": null
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "remaining": 884.0,
+  "unlimited": false,
+  "last_success": 1794990828962,
+  "error": null
+ }
+]

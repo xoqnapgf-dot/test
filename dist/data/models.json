@@ -1,0 +1,682 @@
+[
+ {
+  "model": "ds-flash",
+  "requests": 11367,
+  "ok": 11068,
+  "tokens": 2541172724,
+  "avg_dur_ms": 8980,
+  "avg_ttfb_ms": 5116
+ },
+ {
+  "model": "glm-5.3-flash",
+  "requests": 10306,
+  "ok": 9881,
+  "tokens": 2292948983,
+  "avg_dur_ms": 26013,
+  "avg_ttfb_ms": 6371
+ },
+ {
+  "model": "hy3v",
+  "requests": 2231,
+  "ok": 2166,
+  "tokens": 553201831,
+  "avg_dur_ms": 13846,
+  "avg_ttfb_ms": 7967
+ },
+ {
+  "model": "deepseek-v4-flash-1017",
+  "requests": 1622,
+  "ok": 1541,
+  "tokens": 108963718,
+  "avg_dur_ms": 5515,
+  "avg_ttfb_ms": 2659
+ },
+ {
+  "model": "hy4free",
+  "requests": 1448,
+  "ok": 1350,
+  "tokens": 447603684,
+  "avg_dur_ms": 22822,
+  "avg_ttfb_ms": 12936
+ },
+ {
+  "model": "deepseek-v4.1-flash",
+  "requests": 1317,
+  "ok": 1287,
+  "tokens": 350960462,
+  "avg_dur_ms": 9411,
+  "avg_ttfb_ms": 4123
+ },
+ {
+  "model": "hy4flash-free",
+  "requests": 1112,
+  "ok": 1087,
+  "tokens": 350091563,
+  "avg_dur_ms": 15526,
+  "avg_ttfb_ms": 12701
+ },
+ {
+  "model": "qwen3.8-flash",
+  "requests": 858,
+  "ok": 856,
+  "tokens": 423213091,
+  "avg_dur_ms": 15364,
+  "avg_ttfb_ms": 9411
+ },
+ {
+  "model": "deepseek-v4.1-flash-1017",
+  "requests": 858,
+  "ok": 764,
+  "tokens": 301165715,
+  "avg_dur_ms": 14141,
+  "avg_ttfb_ms": 12669
+ },
+ {
+  "model": "sn-deepseek-v4-1-flash-1017",
+  "requests": 826,
+  "ok": 681,
+  "tokens": 330976418,
+  "avg_dur_ms": 14759,
+  "avg_ttfb_ms": 14158
+ },
+ {
+  "model": "hy3-c",
+  "requests": 448,
+  "ok": 447,
+  "tokens": 8049538,
+  "avg_dur_ms": 11259,
+  "avg_ttfb_ms": 5094
+ },
+ {
+  "model": "glm-5.3",
+  "requests": 255,
+  "ok": 219,
+  "tokens": 44802322,
+  "avg_dur_ms": 16337,
+  "avg_ttfb_ms": 6822
+ },
+ {
+  "model": "kimi-k3.1-pro",
+  "requests": 249,
+  "ok": 226,
+  "tokens": 79614153,
+  "avg_dur_ms": 20308,
+  "avg_ttfb_ms": 13543
+ },
+ {
+  "model": "minimax-m3.1-flash",
+  "requests": 181,
+  "ok": 180,
+  "tokens": 64982360,
+  "avg_dur_ms": 17135,
+  "avg_ttfb_ms": 15240
+ },
+ {
+  "model": "mimo-v2.6-pro",
+  "requests": 179,
+  "ok": 176,
+  "tokens": 51860679,
+  "avg_dur_ms": 22524,
+  "avg_ttfb_ms": 10361
+ },
+ {
+  "model": "space-bunny",
+  "requests": 139,
+  "ok": 137,
+  "tokens": 4548576,
+  "avg_dur_ms": 22884,
+  "avg_ttfb_ms": 7134
+ },
+ {
+  "model": "hy3",
+  "requests": 133,
+  "ok": 109,
+  "tokens": 1059291,
+  "avg_dur_ms": 9313,
+  "avg_ttfb_ms": 4417
+ },
+ {
+  "model": "Qwen3.8-Max",
+  "requests": 82,
+  "ok": 74,
+  "tokens": 7524384,
+  "avg_dur_ms": 35943,
+  "avg_ttfb_ms": 7573
+ },
+ {
+  "model": "sn-kimi-k3",
+  "requests": 45,
+  "ok": 35,
+  "tokens": 11581500,
+  "avg_dur_ms": 16407,
+  "avg_ttfb_ms": 14501
+ },
+ {
+  "model": "gemini-3.8-flash-high",
+  "requests": 35,
+  "ok": 25,
+  "tokens": 12337893,
+  "avg_dur_ms": 10938,
+  "avg_ttfb_ms": 9264
+ },
+ {
+  "model": "LongCat-2.5",
+  "requests": 31,
+  "ok": 18,
+  "tokens": 0,
+  "avg_dur_ms": 8306,
+  "avg_ttfb_ms": 7914
+ },
+ {
+  "model": "claude-sonnet-4-6",
+  "requests": 30,
+  "ok": 19,
+  "tokens": 84776,
+  "avg_dur_ms": 4591,
+  "avg_ttfb_ms": 6239
+ },
+ {
+  "model": "claude-opus-4-6",
+  "requests": 27,
+  "ok": 16,
+  "tokens": 1512603,
+  "avg_dur_ms": 5080,
+  "avg_ttfb_ms": 5109
+ },
+ {
+  "model": "kimi-k3-1",
+  "requests": 23,
+  "ok": 10,
+  "tokens": 5485933,
+  "avg_dur_ms": 14815,
+  "avg_ttfb_ms": 23930
+ },
+ {
+  "model": "qwen3.8-27b",
+  "requests": 21,
+  "ok": 14,
+  "tokens": 0,
+  "avg_dur_ms": 858,
+  "avg_ttfb_ms": 558
+ },
+ {
+  "model": "sn-glm-5-3-flash",
+  "requests": 20,
+  "ok": 1,
+  "tokens": 275,
+  "avg_dur_ms": 964,
+  "avg_ttfb_ms": 4797
+ },
+ {
+  "model": "deepseek-v4.1-flash-max",
+  "requests": 17,
+  "ok": 17,
+  "tokens": 2919921,
+  "avg_dur_ms": 6193,
+  "avg_ttfb_ms": 3052
+ },
+ {
+  "model": "glm-5.3-flashx-legal",
+  "requests": 15,
+  "ok": 15,
+  "tokens": 7279,
+  "avg_dur_ms": 2940,
+  "avg_ttfb_ms": 1656
+ },
+ {
+  "model": "glm5.3-flash",
+  "requests": 13,
+  "ok": 9,
+  "tokens": 158,
+  "avg_dur_ms": 1754,
+  "avg_ttfb_ms": 1675
+ },
+ {
+  "model": "Qwen3.8-Flash",
+  "requests": 13,
+  "ok": 2,
+  "tokens": 213,
+  "avg_dur_ms": 24322,
+  "avg_ttfb_ms": 505
+ },
+ {
+  "model": "hy3-b",
+  "requests": 12,
+  "ok": 10,
+  "tokens": 58682,
+  "avg_dur_ms": 6298,
+  "avg_ttfb_ms": 3805
+ },
+ {
+  "model": "DeepSeek-Flash",
+  "requests": 11,
+  "ok": 2,
+  "tokens": 170,
+  "avg_dur_ms": 24475,
+  "avg_ttfb_ms": 2202
+ },
+ {
+  "model": "claude-opus-4-6-thinking",
+  "requests": 10,
+  "ok": 1,
+  "tokens": 93,
+  "avg_dur_ms": 18754,
+  "avg_ttfb_ms": 2875
+ },
+ {
+  "model": "",
+  "requests": 9,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 17177,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "sn-sensenova-6-8-flash",
+  "requests": 7,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 2106,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "qwen3.8-flash-max",
+  "requests": 7,
+  "ok": 1,
+  "tokens": 99,
+  "avg_dur_ms": 44541,
+  "avg_ttfb_ms": 1771
+ },
+ {
+  "model": "deepseek-v4-1-flash",
+  "requests": 7,
+  "ok": 6,
+  "tokens": 0,
+  "avg_dur_ms": 9247,
+  "avg_ttfb_ms": 6602
+ },
+ {
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "requests": 7,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 283,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "auto",
+  "requests": 7,
+  "ok": 4,
+  "tokens": 1047,
+  "avg_dur_ms": 3688,
+  "avg_ttfb_ms": 1438
+ },
+ {
+  "model": "Step-5-Preview",
+  "requests": 7,
+  "ok": 5,
+  "tokens": 308,
+  "avg_dur_ms": 9415,
+  "avg_ttfb_ms": 2505
+ },
+ {
+  "model": "高级",
+  "requests": 6,
+  "ok": 1,
+  "tokens": 127909,
+  "avg_dur_ms": 4797,
+  "avg_ttfb_ms": 6415
+ },
+ {
+  "model": "tabbit-default",
+  "requests": 6,
+  "ok": 2,
+  "tokens": 0,
+  "avg_dur_ms": 6541,
+  "avg_ttfb_ms": 9298
+ },
+ {
+  "model": "gateway-deepseek-v4.1-flash-tencent",
+  "requests": 5,
+  "ok": 4,
+  "tokens": 0,
+  "avg_dur_ms": 40167,
+  "avg_ttfb_ms": 5123
+ },
+ {
+  "model": "DeepSeek-V4-Pro",
+  "requests": 5,
+  "ok": 2,
+  "tokens": 277,
+  "avg_dur_ms": 1153,
+  "avg_ttfb_ms": 1554
+ },
+ {
+  "model": "Sonus",
+  "requests": 4,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 486,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "MiniMax-M3.1-Flash",
+  "requests": 4,
+  "ok": 1,
+  "tokens": 213,
+  "avg_dur_ms": 29777,
+  "avg_ttfb_ms": 3036
+ },
+ {
+  "model": "Cantus",
+  "requests": 4,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 586,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "hy3-x",
+  "requests": 3,
+  "ok": 3,
+  "tokens": 393569,
+  "avg_dur_ms": 25715,
+  "avg_ttfb_ms": 24558
+ },
+ {
+  "model": "gpt-6-luna",
+  "requests": 3,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 1232,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "default",
+  "requests": 3,
+  "ok": 1,
+  "tokens": 0,
+  "avg_dur_ms": 3108,
+  "avg_ttfb_ms": 4771
+ },
+ {
+  "model": "qwen3.8-max-max",
+  "requests": 2,
+  "ok": 2,
+  "tokens": 174039,
+  "avg_dur_ms": 48475,
+  "avg_ttfb_ms": 6986
+ },
+ {
+  "model": "kimi-k3-max",
+  "requests": 2,
+  "ok": 2,
+  "tokens": 403,
+  "avg_dur_ms": 4426,
+  "avg_ttfb_ms": 2115
+ },
+ {
+  "model": "hy4std",
+  "requests": 2,
+  "ok": 2,
+  "tokens": 198,
+  "avg_dur_ms": 3954,
+  "avg_ttfb_ms": 3168
+ },
+ {
+  "model": "hy4flash",
+  "requests": 2,
+  "ok": 2,
+  "tokens": 251,
+  "avg_dur_ms": 4545,
+  "avg_ttfb_ms": 3857
+ },
+ {
+  "model": "hy4",
+  "requests": 2,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 42068,
+  "avg_ttfb_ms": 10105
+ },
+ {
+  "model": "glm-5v-turbo",
+  "requests": 2,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 3624,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "requests": 2,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 3922,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "MiniMax-M3",
+  "requests": 2,
+  "ok": 1,
+  "tokens": 0,
+  "avg_dur_ms": 16340,
+  "avg_ttfb_ms": 32206
+ },
+ {
+  "model": "LongCat-2.0",
+  "requests": 2,
+  "ok": 2,
+  "tokens": 0,
+  "avg_dur_ms": 7220,
+  "avg_ttfb_ms": 4153
+ },
+ {
+  "model": "Kimi-K3",
+  "requests": 2,
+  "ok": 2,
+  "tokens": 284,
+  "avg_dur_ms": 11942,
+  "avg_ttfb_ms": 10876
+ },
+ {
+  "model": "step-5-preview",
+  "requests": 1,
+  "ok": 1,
+  "tokens": 79,
+  "avg_dur_ms": 5104,
+  "avg_ttfb_ms": 4248
+ },
+ {
+  "model": "sn-sensenova-6-8-flash-lite",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 2237,
+  "avg_ttfb_ms": 1876
+ },
+ {
+  "model": "sn-glm-5-3",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 58,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "sensenova-6.8-flash",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 3,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "kimi-k3-1-pro",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 521,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "kimi-k3",
+  "requests": 1,
+  "ok": 1,
+  "tokens": 189,
+  "avg_dur_ms": 4336,
+  "avg_ttfb_ms": 3581
+ },
+ {
+  "model": "kimi-k2.8-preview",
+  "requests": 1,
+  "ok": 1,
+  "tokens": 158,
+  "avg_dur_ms": 10140,
+  "avg_ttfb_ms": 8601
+ },
+ {
+  "model": "hy4f",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 10,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "gpt-6-astra",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 2643,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "gpt-5.6-luna",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 124,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "glm5.3max",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 5,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "glm-5.3-max",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 4,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "glm-5-3-flash",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 18074,
+  "avg_ttfb_ms": 13338
+ },
+ {
+  "model": "glm-4.6",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 2,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "gemini-4-carbon",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 304,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "gemini-3.8-flash-medium",
+  "requests": 1,
+  "ok": 1,
+  "tokens": 350,
+  "avg_dur_ms": 5858,
+  "avg_ttfb_ms": 3978
+ },
+ {
+  "model": "gemini-3-flash-preview",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 9655,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 276,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "claude-sonnet-4-6-thinking",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 4940,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "auto-fast",
+  "requests": 1,
+  "ok": 1,
+  "tokens": 132,
+  "avg_dur_ms": 5262,
+  "avg_ttfb_ms": 4280
+ },
+ {
+  "model": "Qwen-Ambassador/Qwen3.8-Max",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 4454,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "Kimi-K3.1-Pro",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 50002,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "GLM-5.3-Flash",
+  "requests": 1,
+  "ok": 1,
+  "tokens": 158,
+  "avg_dur_ms": 4042,
+  "avg_ttfb_ms": 2349
+ },
+ {
+  "model": "GLM-5.3",
+  "requests": 1,
+  "ok": 0,
+  "tokens": 0,
+  "avg_dur_ms": 50002,
+  "avg_ttfb_ms": null
+ },
+ {
+  "model": "DeepSeek-V4.1-Flash",
+  "requests": 1,
+  "ok": 1,
+  "tokens": 1225,
+  "avg_dur_ms": 12072,
+  "avg_ttfb_ms": 4337
+ }
+]

@@ -1,0 +1,326 @@
+[
+ {
+  "model": "fandai/ds-flash",
+  "in": 1882794583,
+  "out": 1749338,
+  "sessions": 6
+ },
+ {
+  "model": "deepseek-ai-2/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "in": 165653671,
+  "out": 663481,
+  "sessions": 5
+ },
+ {
+  "model": "fandai/glm-5.3-flash",
+  "in": 71236021,
+  "out": 2025419,
+  "sessions": 8
+ },
+ {
+  "model": "deepseek-ai/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "in": 70881169,
+  "out": 775763,
+  "sessions": 4
+ },
+ {
+  "model": "deepseek-ai/deepseek-ai/DeepSeek-V4-Pro-0813",
+  "in": 53102181,
+  "out": 451074,
+  "sessions": 4
+ },
+ {
+  "model": "deepseek-ai-2/Qwen/Qwen3.8-Flash-Next",
+  "in": 46069853,
+  "out": 194056,
+  "sessions": 3
+ },
+ {
+  "model": "fandai/sn-deepseek-v4-1-flash-1017",
+  "in": 40421466,
+  "out": 261345,
+  "sessions": 2
+ },
+ {
+  "model": "fandai/mimo-v2.6-pro",
+  "in": 38892525,
+  "out": 12399,
+  "sessions": 1
+ },
+ {
+  "model": "deepseek-account/deepseek-flash",
+  "in": 29780260,
+  "out": 2951308,
+  "sessions": 2
+ },
+ {
+  "model": "deepseek-ai/Qwen/Qwen3.8-Flash-Next",
+  "in": 30688349,
+  "out": 334799,
+  "sessions": 3
+ },
+ {
+  "model": "fandai/hy3v",
+  "in": 22221752,
+  "out": 660297,
+  "sessions": 5
+ },
+ {
+  "model": "fandai/hy4flash-free",
+  "in": 22657364,
+  "out": 172123,
+  "sessions": 3
+ },
+ {
+  "model": "fandai/hy4free",
+  "in": 21407970,
+  "out": 282107,
+  "sessions": 2
+ },
+ {
+  "model": "rrx/sensenova-6.8-flash-lite",
+  "in": 17651916,
+  "out": 448306,
+  "sessions": 6
+ },
+ {
+  "model": "fandai/deepseek-v4.1-flash-1017",
+  "in": 16978839,
+  "out": 167713,
+  "sessions": 2
+ },
+ {
+  "model": "fandai/qwen3.8-flash",
+  "in": 12689117,
+  "out": 233339,
+  "sessions": 1
+ },
+ {
+  "model": "fandai/glm-5.3",
+  "in": 10127219,
+  "out": 45016,
+  "sessions": 1
+ },
+ {
+  "model": "virex/grok-4.6",
+  "in": 9818728,
+  "out": 152533,
+  "sessions": 6
+ },
+ {
+  "model": "cx/qwen3.8-flash",
+  "in": 6293582,
+  "out": 52006,
+  "sessions": 2
+ },
+ {
+  "model": "deepseek-ai/deepseek-ai/DeepSeek-V4.1-Flash",
+  "in": 6105170,
+  "out": 30498,
+  "sessions": 2
+ },
+ {
+  "model": "cx/gpt-5.6-sol",
+  "in": 5409218,
+  "out": 264021,
+  "sessions": 4
+ },
+ {
+  "model": "fandai/minimax-m3.1-flash",
+  "in": 5570860,
+  "out": 26260,
+  "sessions": 1
+ },
+ {
+  "model": "fandai/deepseek-v4-flash-1017",
+  "in": 4799608,
+  "out": 134962,
+  "sessions": 2
+ },
+ {
+  "model": "modlens-deepseek-ai/deepseek-ai/DeepSeek-V4-Pro-0813",
+  "in": 4883742,
+  "out": 39720,
+  "sessions": 1
+ },
+ {
+  "model": "fandai/deepseek-v4.1-flash",
+  "in": 4118479,
+  "out": 350504,
+  "sessions": 1
+ },
+ {
+  "model": "rrx/kimi-k3",
+  "in": 4378274,
+  "out": 67642,
+  "sessions": 2
+ },
+ {
+  "model": "fandai/kimi-k3.1-pro",
+  "in": 3780024,
+  "out": 54852,
+  "sessions": 1
+ },
+ {
+  "model": "fandai/sn-kimi-k3",
+  "in": 3359550,
+  "out": 13182,
+  "sessions": 1
+ },
+ {
+  "model": "cx/deepseek-v4-flash-0731",
+  "in": 2673246,
+  "out": 17192,
+  "sessions": 1
+ },
+ {
+  "model": "kira/deepseek-v4-flash-free",
+  "in": 2469340,
+  "out": 798,
+  "sessions": 2
+ },
+ {
+  "model": "cx/gpt-5.6-luna",
+  "in": 2442633,
+  "out": 26037,
+  "sessions": 2
+ },
+ {
+  "model": "cx/gpt-6-astra",
+  "in": 1690720,
+  "out": 61215,
+  "sessions": 8
+ },
+ {
+  "model": "rrx/sensenova-6.8-flash",
+  "in": 1669572,
+  "out": 28609,
+  "sessions": 4
+ },
+ {
+  "model": "rrx/deepseek-v4-flash",
+  "in": 1434372,
+  "out": 53128,
+  "sessions": 2
+ },
+ {
+  "model": "deepseek-official/deepseek-v4-flash",
+  "in": 903003,
+  "out": 57123,
+  "sessions": 3
+ },
+ {
+  "model": "rrx/deepseek-v4-pro",
+  "in": 884298,
+  "out": 38312,
+  "sessions": 2
+ },
+ {
+  "model": "fandai/kimi-k3-1",
+  "in": 612908,
+  "out": 2953,
+  "sessions": 1
+ },
+ {
+  "model": "deepseek-official-full/deepseek-flash",
+  "in": 606862,
+  "out": 5802,
+  "sessions": 2
+ },
+ {
+  "model": "rrx/deepseek-flash",
+  "in": 468222,
+  "out": 509,
+  "sessions": 1
+ },
+ {
+  "model": "ant-ling/Ling-2.6-1T",
+  "in": 400503,
+  "out": 15704,
+  "sessions": 2
+ },
+ {
+  "model": "cx/glm-5.3-flash",
+  "in": 403580,
+  "out": 10864,
+  "sessions": 2
+ },
+ {
+  "model": "deepseek-modlens/deepseek-v4-pro",
+  "in": 352475,
+  "out": 20689,
+  "sessions": 1
+ },
+ {
+  "model": "kira/qwen3.8-flash-free",
+  "in": 273214,
+  "out": 1854,
+  "sessions": 2
+ },
+ {
+  "model": "deepseek-official/deepseek-v4-pro",
+  "in": 150684,
+  "out": 5008,
+  "sessions": 1
+ },
+ {
+  "model": "cx/deepseek-v4-pro-0813",
+  "in": 151833,
+  "out": 144,
+  "sessions": 1
+ },
+ {
+  "model": "deepseek-official/deepseek-v4-flash-vision-exp",
+  "in": 130047,
+  "out": 1872,
+  "sessions": 1
+ },
+ {
+  "model": "cx/glm-5.2",
+  "in": 128409,
+  "out": 2165,
+  "sessions": 1
+ },
+ {
+  "model": "cx/kimi-k2.7-code",
+  "in": 118901,
+  "out": 2002,
+  "sessions": 1
+ },
+ {
+  "model": "fandai/hy3",
+  "in": 101912,
+  "out": 6054,
+  "sessions": 2
+ },
+ {
+  "model": "cx/claude-fable-5",
+  "in": 77844,
+  "out": 6723,
+  "sessions": 4
+ },
+ {
+  "model": "rrx/glm-5.3",
+  "in": 51807,
+  "out": 11299,
+  "sessions": 1
+ },
+ {
+  "model": "apib/claude-fable-5.1",
+  "in": 59310,
+  "out": 1369,
+  "sessions": 2
+ },
+ {
+  "model": "cx/claude-opus-5",
+  "in": 19016,
+  "out": 547,
+  "sessions": 2
+ },
+ {
+  "model": "apib/gpt-6-astra",
+  "in": 84,
+  "out": 8467,
+  "sessions": 1
+ }
+]

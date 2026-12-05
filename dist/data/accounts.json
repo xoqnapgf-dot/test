@@ -1,0 +1,135 @@
+[
+ {
+  "id": "qwenwork-account...",
+  "provider": "qwenwork",
+  "priority": 0,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "qwenwork-account...",
+  "provider": "qwenwork",
+  "priority": 1,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "autoclaw-account...",
+  "provider": "autoclaw",
+  "priority": 2,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "autoclaw-account...",
+  "provider": "autoclaw",
+  "priority": 3,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "autoclaw-intl-ac...",
+  "provider": "autoclaw-intl",
+  "priority": 4,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "autoclaw-intl-ac...",
+  "provider": "autoclaw-intl",
+  "priority": 5,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "autoclaw-intl-ac...",
+  "provider": "autoclaw-intl",
+  "priority": 6,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "autoclaw-intl-ac...",
+  "provider": "autoclaw-intl",
+  "priority": 7,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "raccoon-account-...",
+  "provider": "raccoon",
+  "priority": 8,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "raccoon-account-...",
+  "provider": "raccoon",
+  "priority": 9,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "trae-account-9be...",
+  "provider": "trae",
+  "priority": 10,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "trae-account-66e...",
+  "provider": "trae",
+  "priority": 11,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "codearts-account...",
+  "provider": "codearts",
+  "priority": 12,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "codearts-account...",
+  "provider": "codearts",
+  "priority": 13,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "loomy-account-59...",
+  "provider": "loomy",
+  "priority": 14,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "loomy-account-83...",
+  "provider": "loomy",
+  "priority": 15,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "workbuddy-accoun...",
+  "provider": "workbuddy",
+  "priority": 16,
+  "enabled": true,
+  "name": ""
+ },
+ {
+  "id": "workbuddy-accoun...",
+  "provider": "workbuddy",
+  "priority": 17,
+  "enabled": false,
+  "name": ""
+ },
+ {
+  "id": "workbuddy-intl-a...",
+  "provider": "workbuddy-intl",
+  "priority": 18,
+  "enabled": true,
+  "name": ""
+ }
+]

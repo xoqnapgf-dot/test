@@ -1,0 +1,240 @@
+[
+ {
+  "date": "2026-09-01",
+  "in": 1659113,
+  "out": 36532,
+  "cache_read": 0,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-09-02",
+  "in": 25608313,
+  "out": 459630,
+  "cache_read": 7863680,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-09-03",
+  "in": 32869921,
+  "out": 244228,
+  "cache_read": 0,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-09-04",
+  "in": 3705856,
+  "out": 41023,
+  "cache_read": 8955904,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-09-05",
+  "in": 8727940,
+  "out": 105493,
+  "cache_read": 14791633,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-09-06",
+  "in": 8705695,
+  "out": 83560,
+  "cache_read": 13742098,
+  "cache_write": 447501
+ },
+ {
+  "date": "2026-09-07",
+  "in": 319325,
+  "out": 104411,
+  "cache_read": 3179776,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-09-08",
+  "in": 2913486,
+  "out": 76004,
+  "cache_read": 3575296,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-09-09",
+  "in": 1722778,
+  "out": 101596,
+  "cache_read": 10289152,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-09-13",
+  "in": 1046468,
+  "out": 12498,
+  "cache_read": 692224,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-09-14",
+  "in": 38862,
+  "out": 17306,
+  "cache_read": 2553856,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-09-16",
+  "in": 792096,
+  "out": 15862,
+  "cache_read": 1514880,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-09-20",
+  "in": 6105170,
+  "out": 30498,
+  "cache_read": 0,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-09-25",
+  "in": 11394424,
+  "out": 104802,
+  "cache_read": 47163112,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-09-26",
+  "in": 2452617,
+  "out": 20524,
+  "cache_read": 8146928,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-09-30",
+  "in": 612254,
+  "out": 8140,
+  "cache_read": 605184,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-10-31",
+  "in": 1915902,
+  "out": 13024,
+  "cache_read": 0,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-01",
+  "in": 8768274,
+  "out": 157290,
+  "cache_read": 22393600,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-02",
+  "in": 118839712,
+  "out": 337276,
+  "cache_read": 72558592,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-03",
+  "in": 71309928,
+  "out": 60978,
+  "cache_read": 50226688,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-05",
+  "in": 9109316,
+  "out": 188074,
+  "cache_read": 196174336,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-06",
+  "in": 8441954,
+  "out": 828334,
+  "cache_read": 1005210368,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-07",
+  "in": 11938454,
+  "out": 1058004,
+  "cache_read": 1276941656,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-08",
+  "in": 32224488,
+  "out": 993464,
+  "cache_read": 777254784,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-09",
+  "in": 12266918,
+  "out": 633310,
+  "cache_read": 561688448,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-10",
+  "in": 17297022,
+  "out": 787339,
+  "cache_read": 556745728,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-11",
+  "in": 25259972,
+  "out": 520075,
+  "cache_read": 674608248,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-12",
+  "in": 30636433,
+  "out": 304478,
+  "cache_read": 430040192,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-13",
+  "in": 37228665,
+  "out": 314694,
+  "cache_read": 474476608,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-14",
+  "in": 135316562,
+  "out": 1146433,
+  "cache_read": 1478287296,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-15",
+  "in": 454250681,
+  "out": 874739,
+  "cache_read": 729927616,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-16",
+  "in": 369554812,
+  "out": 1368201,
+  "cache_read": 1498672000,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-17",
+  "in": 726416526,
+  "out": 1433637,
+  "cache_read": 768719584,
+  "cache_write": 0
+ },
+ {
+  "date": "2026-11-18",
+  "in": 450596348,
+  "out": 519045,
+  "cache_read": 396467584,
+  "cache_write": 0
+ }
+]

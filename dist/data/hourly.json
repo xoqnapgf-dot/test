@@ -1,0 +1,122 @@
+[
+ {
+  "hour": 0,
+  "requests": 2969,
+  "tokens": 360093002
+ },
+ {
+  "hour": 1,
+  "requests": 2535,
+  "tokens": 426483287
+ },
+ {
+  "hour": 2,
+  "requests": 2027,
+  "tokens": 669310584
+ },
+ {
+  "hour": 3,
+  "requests": 1967,
+  "tokens": 537558121
+ },
+ {
+  "hour": 4,
+  "requests": 1411,
+  "tokens": 455549326
+ },
+ {
+  "hour": 5,
+  "requests": 1588,
+  "tokens": 706636335
+ },
+ {
+  "hour": 6,
+  "requests": 1167,
+  "tokens": 518962429
+ },
+ {
+  "hour": 7,
+  "requests": 763,
+  "tokens": 322004999
+ },
+ {
+  "hour": 8,
+  "requests": 588,
+  "tokens": 249314571
+ },
+ {
+  "hour": 9,
+  "requests": 672,
+  "tokens": 396244824
+ },
+ {
+  "hour": 10,
+  "requests": 480,
+  "tokens": 290201407
+ },
+ {
+  "hour": 11,
+  "requests": 321,
+  "tokens": 19268085
+ },
+ {
+  "hour": 12,
+  "requests": 312,
+  "tokens": 1656750
+ },
+ {
+  "hour": 13,
+  "requests": 200,
+  "tokens": 1351770
+ },
+ {
+  "hour": 14,
+  "requests": 197,
+  "tokens": 21113336
+ },
+ {
+  "hour": 15,
+  "requests": 217,
+  "tokens": 61633775
+ },
+ {
+  "hour": 16,
+  "requests": 154,
+  "tokens": 41882089
+ },
+ {
+  "hour": 17,
+  "requests": 97,
+  "tokens": 64496734
+ },
+ {
+  "hour": 18,
+  "requests": 154,
+  "tokens": 80758508
+ },
+ {
+  "hour": 19,
+  "requests": 1014,
+  "tokens": 127894961
+ },
+ {
+  "hour": 20,
+  "requests": 2135,
+  "tokens": 362949333
+ },
+ {
+  "hour": 21,
+  "requests": 3195,
+  "tokens": 590588429
+ },
+ {
+  "hour": 22,
+  "requests": 5024,
+  "tokens": 908141511
+ },
+ {
+  "hour": 23,
+  "requests": 4886,
+  "tokens": 783335710
+ }
+]

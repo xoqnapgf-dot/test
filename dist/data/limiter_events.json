@@ -1,0 +1,1003 @@
+[
+ {
+  "acct": "accio-account-97...",
+  "model": "claude-opus-4-6",
+  "channel": "",
+  "tokens": 43,
+  "requests": 2
+ },
+ {
+  "acct": "accio-account-97...",
+  "model": "claude-sonnet-4-6",
+  "channel": "",
+  "tokens": 84224,
+  "requests": 15
+ },
+ {
+  "acct": "accio-account-97...",
+  "model": "gemini-3-flash-preview",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "accio-account-c2...",
+  "model": "claude-opus-4-6",
+  "channel": "",
+  "tokens": 1512560,
+  "requests": 24
+ },
+ {
+  "acct": "accio-account-c2...",
+  "model": "claude-sonnet-4-6",
+  "channel": "",
+  "tokens": 453,
+  "requests": 10
+ },
+ {
+  "acct": "accio-cn-account...",
+  "model": "claude-sonnet-4-6",
+  "channel": "",
+  "tokens": 0,
+  "requests": 3
+ },
+ {
+  "acct": "antigravity-acco...",
+  "model": "gemini-3.8-flash",
+  "channel": "",
+  "tokens": 0,
+  "requests": 2
+ },
+ {
+  "acct": "antigravity-acco...",
+  "model": "claude-opus-4-6-thinking",
+  "channel": "",
+  "tokens": 93,
+  "requests": 9
+ },
+ {
+  "acct": "antigravity-acco...",
+  "model": "claude-sonnet-4-6",
+  "channel": "",
+  "tokens": 99,
+  "requests": 1
+ },
+ {
+  "acct": "antigravity-acco...",
+  "model": "claude-sonnet-4-6-thinking",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "antigravity-acco...",
+  "model": "gemini-3.8-flash-high",
+  "channel": "",
+  "tokens": 12337893,
+  "requests": 35
+ },
+ {
+  "acct": "antigravity-acco...",
+  "model": "gemini-3.8-flash-medium",
+  "channel": "",
+  "tokens": 350,
+  "requests": 1
+ },
+ {
+  "acct": "atomcode-account...",
+  "model": "glm5.3-flash",
+  "channel": "",
+  "tokens": 10040764,
+  "requests": 94
+ },
+ {
+  "acct": "atomcode-account...",
+  "model": "qwen3.8-27b",
+  "channel": "",
+  "tokens": 0,
+  "requests": 21
+ },
+ {
+  "acct": "autoclaw-account...",
+  "model": "auto-fast",
+  "channel": "",
+  "tokens": 132,
+  "requests": 1
+ },
+ {
+  "acct": "autoclaw-account...",
+  "model": "glm-5.3",
+  "channel": "",
+  "tokens": 4338405,
+  "requests": 13
+ },
+ {
+  "acct": "autoclaw-account...",
+  "model": "glm-5.3-flash",
+  "channel": "",
+  "tokens": 338133660,
+  "requests": 1611
+ },
+ {
+  "acct": "autoclaw-account...",
+  "model": "glm-5.3-flashx-legal",
+  "channel": "",
+  "tokens": 100,
+  "requests": 1
+ },
+ {
+  "acct": "autoclaw-account...",
+  "model": "glm-5.3",
+  "channel": "",
+  "tokens": 4416471,
+  "requests": 18
+ },
+ {
+  "acct": "autoclaw-account...",
+  "model": "glm-5.3-flash",
+  "channel": "",
+  "tokens": 273572377,
+  "requests": 1878
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "model": "auto",
+  "channel": "",
+  "tokens": 982,
+  "requests": 5
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "model": "glm-5.3",
+  "channel": "",
+  "tokens": 4205229,
+  "requests": 89
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "model": "glm-5.3-flash",
+  "channel": "",
+  "tokens": 417468680,
+  "requests": 2572
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "model": "glm-5.3-flashx-legal",
+  "channel": "",
+  "tokens": 2500,
+  "requests": 5
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "model": "glm-5.3",
+  "channel": "",
+  "tokens": 4421788,
+  "requests": 24
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "model": "glm-5.3-flash",
+  "channel": "",
+  "tokens": 349891243,
+  "requests": 704
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "model": "glm-5.3-flashx-legal",
+  "channel": "",
+  "tokens": 1607,
+  "requests": 3
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "model": "glm-5.3",
+  "channel": "",
+  "tokens": 4583498,
+  "requests": 22
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "model": "glm-5.3-flash",
+  "channel": "",
+  "tokens": 312513996,
+  "requests": 836
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "model": "glm-5.3-flashx-legal",
+  "channel": "",
+  "tokens": 1650,
+  "requests": 3
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "model": "glm-5.3",
+  "channel": "",
+  "tokens": 4840460,
+  "requests": 22
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "model": "glm-5.3-flash",
+  "channel": "",
+  "tokens": 294080067,
+  "requests": 626
+ },
+ {
+  "acct": "autoclaw-intl-ac...",
+  "model": "glm-5.3-flashx-legal",
+  "channel": "",
+  "tokens": 1422,
+  "requests": 3
+ },
+ {
+  "acct": "catpaw-account-b...",
+  "model": "LongCat-2.0",
+  "channel": "",
+  "tokens": 0,
+  "requests": 2
+ },
+ {
+  "acct": "catpaw-account-b...",
+  "model": "LongCat-2.5",
+  "channel": "",
+  "tokens": 0,
+  "requests": 31
+ },
+ {
+  "acct": "catpaw-account-b...",
+  "model": "MiniMax-M3",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "catpaw-account-b...",
+  "model": "glm-5.3-flash",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "codearts-account...",
+  "model": "deepseek-v4.1-flash",
+  "channel": "",
+  "tokens": 1497845,
+  "requests": 220
+ },
+ {
+  "acct": "codearts-account...",
+  "model": "deepseek-v4.1-flash-1017",
+  "channel": "",
+  "tokens": 389331387,
+  "requests": 1325
+ },
+ {
+  "acct": "codearts-account...",
+  "model": "glm-5.3",
+  "channel": "",
+  "tokens": 6580110,
+  "requests": 14
+ },
+ {
+  "acct": "codearts-account...",
+  "model": "glm-5.3-flash",
+  "channel": "",
+  "tokens": 6215176,
+  "requests": 162
+ },
+ {
+  "acct": "codearts-account...",
+  "model": "kimi-k3.1-pro",
+  "channel": "",
+  "tokens": 44176675,
+  "requests": 98
+ },
+ {
+  "acct": "codearts-account...",
+  "model": "deepseek-v4.1-flash-1017",
+  "channel": "",
+  "tokens": 86736934,
+  "requests": 268
+ },
+ {
+  "acct": "codearts-account...",
+  "model": "kimi-k3.1-pro",
+  "channel": "",
+  "tokens": 3027298,
+  "requests": 9
+ },
+ {
+  "acct": "kuku-account-e51...",
+  "model": "gateway-deepseek-v4.1-flash-tencent",
+  "channel": "",
+  "tokens": 0,
+  "requests": 4
+ },
+ {
+  "acct": "loomy-account-59...",
+  "model": "DeepSeek-V4.1-Flash",
+  "channel": "",
+  "tokens": 1824927,
+  "requests": 407
+ },
+ {
+  "acct": "loomy-account-59...",
+  "model": "GLM-5.3-Flash",
+  "channel": "",
+  "tokens": 47073051,
+  "requests": 425
+ },
+ {
+  "acct": "loomy-account-59...",
+  "model": "deepseek-v4-flash-1017",
+  "channel": "",
+  "tokens": 106336105,
+  "requests": 759
+ },
+ {
+  "acct": "loomy-account-59...",
+  "model": "qwen3.8-flash",
+  "channel": "",
+  "tokens": 219762519,
+  "requests": 518
+ },
+ {
+  "acct": "loomy-account-83...",
+  "model": "DeepSeek-V4.1-Flash",
+  "channel": "",
+  "tokens": 148793902,
+  "requests": 238
+ },
+ {
+  "acct": "loomy-account-83...",
+  "model": "GLM-5.3-Flash",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "loomy-account-83...",
+  "model": "deepseek-v4-flash-1017",
+  "channel": "",
+  "tokens": 2777300,
+  "requests": 811
+ },
+ {
+  "acct": "loomy-account-83...",
+  "model": "qwen3.8-flash",
+  "channel": "",
+  "tokens": 203450572,
+  "requests": 336
+ },
+ {
+  "acct": "modelscope-intl-...",
+  "model": "Qwen-Ambassador/Qwen3.8-Max",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "modelscope-intl-...",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "modelscope-intl-...",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "channel": "",
+  "tokens": 0,
+  "requests": 7
+ },
+ {
+  "acct": "qoder-cn-b6c80f8...",
+  "model": "DeepSeek-Flash",
+  "channel": "",
+  "tokens": 170,
+  "requests": 7
+ },
+ {
+  "acct": "qoder-cn-b6c80f8...",
+  "model": "GLM-5.3",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "qoder-cn-b6c80f8...",
+  "model": "Kimi-K3.1-Pro",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "qoder-cn-b6c80f8...",
+  "model": "MiniMax-M3.1-Flash",
+  "channel": "",
+  "tokens": 213,
+  "requests": 3
+ },
+ {
+  "acct": "qoder-cn-b6c80f8...",
+  "model": "Qwen3.8-Flash",
+  "channel": "",
+  "tokens": 213,
+  "requests": 8
+ },
+ {
+  "acct": "qoder-cn-b6c80f8...",
+  "model": "Qwen3.8-Max",
+  "channel": "",
+  "tokens": 103,
+  "requests": 5
+ },
+ {
+  "acct": "qoder-cn-b6c80f8...",
+  "model": "Step-5-Preview",
+  "channel": "",
+  "tokens": 0,
+  "requests": 2
+ },
+ {
+  "acct": "qoder-global-223...",
+  "model": "Cantus",
+  "channel": "",
+  "tokens": 0,
+  "requests": 4
+ },
+ {
+  "acct": "qoder-global-223...",
+  "model": "DeepSeek-Flash",
+  "channel": "",
+  "tokens": 0,
+  "requests": 3
+ },
+ {
+  "acct": "qoder-global-223...",
+  "model": "DeepSeek-V4-Pro",
+  "channel": "",
+  "tokens": 0,
+  "requests": 3
+ },
+ {
+  "acct": "qoder-global-223...",
+  "model": "Qwen3.8-Flash",
+  "channel": "",
+  "tokens": 0,
+  "requests": 4
+ },
+ {
+  "acct": "qoder-global-223...",
+  "model": "Sonus",
+  "channel": "",
+  "tokens": 0,
+  "requests": 4
+ },
+ {
+  "acct": "qwenwork-account...",
+  "model": "Qwen3.8-Max",
+  "channel": "",
+  "tokens": 4733858,
+  "requests": 50
+ },
+ {
+  "acct": "qwenwork-account...",
+  "model": "高级",
+  "channel": "",
+  "tokens": 127909,
+  "requests": 6
+ },
+ {
+  "acct": "qwenwork-account...",
+  "model": "Qwen3.8-Max",
+  "channel": "",
+  "tokens": 2790423,
+  "requests": 25
+ },
+ {
+  "acct": "raccoon-account-...",
+  "model": "sn-deepseek-v4-1-flash-1017",
+  "channel": "",
+  "tokens": 355083903,
+  "requests": 1609
+ },
+ {
+  "acct": "raccoon-account-...",
+  "model": "sn-glm-5-3-flash",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "raccoon-account-...",
+  "model": "sn-kimi-k3",
+  "channel": "",
+  "tokens": 17914194,
+  "requests": 68
+ },
+ {
+  "acct": "raccoon-account-...",
+  "model": "sn-sensenova-6-8-flash",
+  "channel": "",
+  "tokens": 0,
+  "requests": 3
+ },
+ {
+  "acct": "raccoon-account-...",
+  "model": "sn-deepseek-v4-1-flash-1017",
+  "channel": "",
+  "tokens": 531524007,
+  "requests": 2198
+ },
+ {
+  "acct": "raccoon-account-...",
+  "model": "sn-glm-5-3",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "raccoon-account-...",
+  "model": "sn-glm-5-3-flash",
+  "channel": "",
+  "tokens": 275,
+  "requests": 19
+ },
+ {
+  "acct": "raccoon-account-...",
+  "model": "sn-kimi-k3",
+  "channel": "",
+  "tokens": 20574878,
+  "requests": 78
+ },
+ {
+  "acct": "raccoon-account-...",
+  "model": "sn-sensenova-6-8-flash",
+  "channel": "",
+  "tokens": 0,
+  "requests": 3
+ },
+ {
+  "acct": "raccoon-account-...",
+  "model": "sn-sensenova-6-8-flash-lite",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "tabbit-account-6...",
+  "model": "deepseek-v4-1-flash",
+  "channel": "",
+  "tokens": 0,
+  "requests": 11
+ },
+ {
+  "acct": "tabbit-account-6...",
+  "model": "default",
+  "channel": "",
+  "tokens": 0,
+  "requests": 2
+ },
+ {
+  "acct": "tabbit-account-8...",
+  "model": "deepseek-v4-1-flash",
+  "channel": "",
+  "tokens": 0,
+  "requests": 59
+ },
+ {
+  "acct": "tabbit-account-8...",
+  "model": "default",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "tabbit-account-8...",
+  "model": "glm-5-3-flash",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "tabbit-account-8...",
+  "model": "hy4",
+  "channel": "",
+  "tokens": 0,
+  "requests": 2
+ },
+ {
+  "acct": "tabbit-account-8...",
+  "model": "kimi-k3-1-pro",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "tabbit-account-8...",
+  "model": "tabbit-default",
+  "channel": "",
+  "tokens": 0,
+  "requests": 3
+ },
+ {
+  "acct": "trae-account-66e...",
+  "model": "deepseek-v4.1-flash",
+  "channel": "",
+  "tokens": 263,
+  "requests": 1
+ },
+ {
+  "acct": "trae-account-66e...",
+  "model": "deepseek-v4.1-flash-max",
+  "channel": "",
+  "tokens": 1148150592,
+  "requests": 4311
+ },
+ {
+  "acct": "trae-account-66e...",
+  "model": "glm-5.3-flash",
+  "channel": "",
+  "tokens": 419,
+  "requests": 1
+ },
+ {
+  "acct": "trae-account-66e...",
+  "model": "kimi-k3-max",
+  "channel": "",
+  "tokens": 209,
+  "requests": 1
+ },
+ {
+  "acct": "trae-account-66e...",
+  "model": "kimi-k3.1-pro",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "trae-account-66e...",
+  "model": "qwen3.8-flash-max",
+  "channel": "",
+  "tokens": 0,
+  "requests": 5
+ },
+ {
+  "acct": "trae-account-9be...",
+  "model": "deepseek-v4.1-flash",
+  "channel": "",
+  "tokens": 380,
+  "requests": 2
+ },
+ {
+  "acct": "trae-account-9be...",
+  "model": "deepseek-v4.1-flash-max",
+  "channel": "",
+  "tokens": 665266767,
+  "requests": 2941
+ },
+ {
+  "acct": "trae-account-9be...",
+  "model": "glm-5.3",
+  "channel": "",
+  "tokens": 6057655,
+  "requests": 27
+ },
+ {
+  "acct": "trae-account-9be...",
+  "model": "glm-5.3-flash",
+  "channel": "",
+  "tokens": 10410543,
+  "requests": 45
+ },
+ {
+  "acct": "trae-account-9be...",
+  "model": "kimi-k3-max",
+  "channel": "",
+  "tokens": 194,
+  "requests": 1
+ },
+ {
+  "acct": "trae-account-9be...",
+  "model": "mimo-v2.6-pro",
+  "channel": "",
+  "tokens": 38904944,
+  "requests": 66
+ },
+ {
+  "acct": "trae-account-9be...",
+  "model": "qwen3.8-flash",
+  "channel": "",
+  "tokens": 0,
+  "requests": 2
+ },
+ {
+  "acct": "trae-account-9be...",
+  "model": "qwen3.8-flash-max",
+  "channel": "",
+  "tokens": 99,
+  "requests": 1
+ },
+ {
+  "acct": "trae-account-9be...",
+  "model": "qwen3.8-max-max",
+  "channel": "",
+  "tokens": 174039,
+  "requests": 2
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "hy3",
+  "channel": "",
+  "tokens": 40298609,
+  "requests": 113
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "hy3-b",
+  "channel": "",
+  "tokens": 2686,
+  "requests": 1
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "hy3-c",
+  "channel": "",
+  "tokens": 6313,
+  "requests": 3
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "auto",
+  "channel": "",
+  "tokens": 65,
+  "requests": 2
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "deepseek-v4-pro",
+  "channel": "",
+  "tokens": 277,
+  "requests": 2
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "deepseek-v4.1-flash",
+  "channel": "",
+  "tokens": 198844370,
+  "requests": 418
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "glm-5.3",
+  "channel": "",
+  "tokens": 3870192,
+  "requests": 9
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "glm-5.3-flash",
+  "channel": "",
+  "tokens": 216481721,
+  "requests": 914
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "hy3",
+  "channel": "",
+  "tokens": 41428093,
+  "requests": 329
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "hy3-b",
+  "channel": "",
+  "tokens": 472589339,
+  "requests": 1886
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "hy3-c",
+  "channel": "",
+  "tokens": 8043225,
+  "requests": 444
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "hy3-x",
+  "channel": "",
+  "tokens": 393569,
+  "requests": 3
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "hy4flash",
+  "channel": "",
+  "tokens": 251,
+  "requests": 2
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "hy4flash-free",
+  "channel": "",
+  "tokens": 199832070,
+  "requests": 683
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "hy4free",
+  "channel": "",
+  "tokens": 397669583,
+  "requests": 1303
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "hy4std",
+  "channel": "",
+  "tokens": 198,
+  "requests": 2
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "kimi-k2.8-preview",
+  "channel": "",
+  "tokens": 158,
+  "requests": 1
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "kimi-k3-1",
+  "channel": "",
+  "tokens": 5486217,
+  "requests": 24
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "kimi-k3.1-pro",
+  "channel": "",
+  "tokens": 5502797,
+  "requests": 29
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "mimo-v2.6-pro",
+  "channel": "",
+  "tokens": 12955735,
+  "requests": 111
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "minimax-m3.1-flash",
+  "channel": "",
+  "tokens": 64982126,
+  "requests": 179
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "space-bunny",
+  "channel": "",
+  "tokens": 4548576,
+  "requests": 137
+ },
+ {
+  "acct": "workbuddy-accoun...",
+  "model": "step-5-preview",
+  "channel": "",
+  "tokens": 387,
+  "requests": 6
+ },
+ {
+  "acct": "workbuddy-intl-a...",
+  "model": "gemini-4-carbon",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "workbuddy-intl-a...",
+  "model": "gpt-5.6-luna",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "workbuddy-intl-a...",
+  "model": "gpt-6-astra",
+  "channel": "",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "workbuddy-intl-a...",
+  "model": "gpt-6-luna",
+  "channel": "",
+  "tokens": 0,
+  "requests": 3
+ },
+ {
+  "acct": "workbuddy-intl-a...",
+  "model": "hy3",
+  "channel": "",
+  "tokens": 1077,
+  "requests": 4
+ },
+ {
+  "acct": "workbuddy-intl-a...",
+  "model": "hy4flash-free",
+  "channel": "",
+  "tokens": 150259493,
+  "requests": 420
+ },
+ {
+  "acct": "workbuddy-intl-a...",
+  "model": "hy4free",
+  "channel": "",
+  "tokens": 49934101,
+  "requests": 120
+ },
+ {
+  "acct": "workbuddy-intl-a...",
+  "model": "minimax-m3.1-flash",
+  "channel": "",
+  "tokens": 234,
+  "requests": 1
+ },
+ {
+  "acct": "zcode-account-89...",
+  "model": "glm-5.3",
+  "channel": "coding-plan",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "zcode-account-89...",
+  "model": "glm-5.3-flash",
+  "channel": "coding-plan",
+  "tokens": 0,
+  "requests": 3
+ },
+ {
+  "acct": "zcode-account-89...",
+  "model": "glm-5v-turbo",
+  "channel": "coding-plan",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "zcode-account-96...",
+  "model": "glm-5.3",
+  "channel": "coding-plan",
+  "tokens": 1488514,
+  "requests": 4
+ },
+ {
+  "acct": "zcode-account-96...",
+  "model": "glm-5.3-flash",
+  "channel": "coding-plan",
+  "tokens": 17067602,
+  "requests": 33
+ },
+ {
+  "acct": "zcode-intl-accou...",
+  "model": "glm-5.3",
+  "channel": "coding-plan",
+  "tokens": 0,
+  "requests": 1
+ },
+ {
+  "acct": "zcode-intl-accou...",
+  "model": "glm-5.3-flash",
+  "channel": "coding-plan",
+  "tokens": 0,
+  "requests": 4
+ },
+ {
+  "acct": "zcode-intl-accou...",
+  "model": "glm-5v-turbo",
+  "channel": "coding-plan",
+  "tokens": 0,
+  "requests": 1
+ }
+]

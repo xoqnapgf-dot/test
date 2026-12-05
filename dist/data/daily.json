@@ -1,0 +1,82 @@
+[
+ {
+  "date": "2026-11-09",
+  "requests": 534,
+  "successful": 507,
+  "tokens": 181827848,
+  "cache_hit_tokens": 178276994,
+  "cache_input_tokens": 181462404
+ },
+ {
+  "date": "2026-11-10",
+  "requests": 1766,
+  "successful": 1550,
+  "tokens": 258082341,
+  "cache_hit_tokens": 244282645,
+  "cache_input_tokens": 257231801
+ },
+ {
+  "date": "2026-11-11",
+  "requests": 2428,
+  "successful": 2223,
+  "tokens": 470945748,
+  "cache_hit_tokens": 454550605,
+  "cache_input_tokens": 469330918
+ },
+ {
+  "date": "2026-11-12",
+  "requests": 1165,
+  "successful": 991,
+  "tokens": 283373170,
+  "cache_hit_tokens": 262866112,
+  "cache_input_tokens": 282461358
+ },
+ {
+  "date": "2026-11-13",
+  "requests": 2160,
+  "successful": 1928,
+  "tokens": 423496513,
+  "cache_hit_tokens": 383640768,
+  "cache_input_tokens": 422070648
+ },
+ {
+  "date": "2026-11-14",
+  "requests": 6153,
+  "successful": 5761,
+  "tokens": 1448439047,
+  "cache_hit_tokens": 1309269384,
+  "cache_input_tokens": 1445457633
+ },
+ {
+  "date": "2026-11-15",
+  "requests": 3875,
+  "successful": 3643,
+  "tokens": 970442835,
+  "cache_hit_tokens": 519989126,
+  "cache_input_tokens": 968616316
+ },
+ {
+  "date": "2026-11-16",
+  "requests": 6935,
+  "successful": 6505,
+  "tokens": 1755811987,
+  "cache_hit_tokens": 1378725632,
+  "cache_input_tokens": 1750852225
+ },
+ {
+  "date": "2026-11-17",
+  "requests": 5351,
+  "successful": 5158,
+  "tokens": 1418942066,
+  "cache_hit_tokens": 674987785,
+  "cache_input_tokens": 1415235967
+ },
+ {
+  "date": "2026-11-18",
+  "requests": 3210,
+  "successful": 3113,
+  "tokens": 770539138,
+  "cache_hit_tokens": 310786176,
+  "cache_input_tokens": 768682979
+ }
+]
