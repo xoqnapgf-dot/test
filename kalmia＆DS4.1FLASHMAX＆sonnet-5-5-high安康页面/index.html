@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="《安康 · 最终答案》——从个体主权、互不侵犯与契约互助三大公理出发，推演通往自愿联合体的完整社会哲学蓝图。全文阅读，昼夜双景。" />
+    <meta name="color-scheme" content="dark light" />
+    <title>安康 · 最终答案 — 一部关于自由的社会工程蓝图</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('ankang-theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+          var sizes = [15, 16, 17, 18.5, 20, 22];
+          var i = parseInt(localStorage.getItem('ankang-fs') || '2', 10);
+          if (isNaN(i) || i < 0 || i > 5) i = 2;
+          document.documentElement.style.setProperty('--reader-size', sizes[i] + 'px');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>
