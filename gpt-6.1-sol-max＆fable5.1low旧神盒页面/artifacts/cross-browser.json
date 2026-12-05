@@ -1,0 +1,44 @@
+[
+  {
+    "engine": "chromium",
+    "checks": [
+      "Complete original text",
+      "Independent dark and light themes",
+      "Search Escape and trigger focus restoration",
+      "320px, 390px and landscape: no horizontal overflow at 28px text",
+      "Single copied HTML opens offline through file protocol",
+      "Live cover movement and rendered Canvas dust"
+    ],
+    "errors": [],
+    "loadMilliseconds": 595,
+    "passed": true
+  },
+  {
+    "engine": "firefox",
+    "checks": [
+      "Complete original text",
+      "Independent dark and light themes",
+      "Search Escape and trigger focus restoration",
+      "320px, 390px and landscape: no horizontal overflow at 28px text",
+      "Single copied HTML opens offline through file protocol",
+      "Live cover movement and rendered Canvas dust"
+    ],
+    "errors": [],
+    "loadMilliseconds": 721,
+    "passed": true
+  },
+  {
+    "engine": "webkit",
+    "checks": [
+      "Complete original text",
+      "Independent dark and light themes",
+      "Search Escape and trigger focus restoration",
+      "320px, 390px and landscape: no horizontal overflow at 28px text",
+      "Single copied HTML opens offline through file protocol",
+      "Live cover movement and rendered Canvas dust"
+    ],
+    "errors": [],
+    "loadMilliseconds": 1039,
+    "passed": true
+  }
+]

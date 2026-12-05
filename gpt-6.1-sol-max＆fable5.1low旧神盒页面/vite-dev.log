@@ -1,0 +1,18 @@
+
+> react-vite-tailwind@0.0.0 dev
+> vite --host 0.0.0.0
+
+
+  VITE v7.3.7  ready in 401 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: http://169.254.0.21:5173/
+10:29:51 AM [vite] (client) hmr update /src/index.css
+10:29:51 AM [vite] (client) hmr update /src/App.tsx, /src/index.css
+10:29:52 AM [vite] (client) hmr update /src/index.css
+10:29:53 AM [vite] (client) hmr update /src/App.tsx, /src/index.css
+10:30:44 AM [vite] (client) hmr update /src/index.css
+10:31:04 AM [vite] (client) page reload artifacts/standalone-test/index.html
+10:31:08 AM [vite] (client) hmr update /src/index.css
+10:31:22 AM [vite] (client) hmr update /src/index.css
+10:31:32 AM [vite] (client) hmr update /src/index.css

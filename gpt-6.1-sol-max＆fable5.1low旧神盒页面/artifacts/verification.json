@@ -1,0 +1,284 @@
+{
+  "checks": [
+    {
+      "name": "All original characters preserved in 29 complete sections",
+      "passed": true
+    },
+    {
+      "name": "Embedded Chinese and Latin variable fonts load successfully",
+      "passed": true
+    },
+    {
+      "name": "Every chapter illustration actually decodes",
+      "passed": true
+    },
+    {
+      "name": "Reading progress reaches 100 percent at the end",
+      "passed": true
+    },
+    {
+      "name": "Atlas supports all groups, selection and keyboard navigation",
+      "passed": true
+    },
+    {
+      "name": "Search shortcut, focus trapping, literal queries and exact highlighted text",
+      "passed": true
+    },
+    {
+      "name": "Settings, font extremes and typeface persist across reload",
+      "passed": true
+    },
+    {
+      "name": "Paragraph bookmark saves, restores and deletes without changing source",
+      "passed": true
+    },
+    {
+      "name": "Focus reading enters and exits at the current paragraph",
+      "passed": true
+    },
+    {
+      "name": "Original export is byte-for-byte identical UTF-8",
+      "passed": true
+    },
+    {
+      "name": "All mobile sizes reflow maximum font without horizontal scrolling",
+      "passed": true
+    },
+    {
+      "name": "Native Escape closes dialog and restores trigger focus",
+      "passed": true
+    },
+    {
+      "name": "Reading notice retains the supplied original wording",
+      "passed": true
+    },
+    {
+      "name": "Reduced motion disables background animation and live dust",
+      "passed": true
+    },
+    {
+      "name": "Accessibility scan: light theme",
+      "passed": true
+    },
+    {
+      "name": "Accessibility scan: dark theme",
+      "passed": true
+    },
+    {
+      "name": "Corrupt storage safely falls back to valid settings",
+      "passed": true
+    },
+    {
+      "name": "Blocked browser storage does not break reading or theme changes",
+      "passed": true
+    },
+    {
+      "name": "Built HTML works alone through file protocol with network disabled",
+      "passed": true
+    },
+    {
+      "name": "Built page works at a nested hosting path without resource requests",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "accessibility": [
+    {
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "violations": []
+    }
+  ],
+  "responsive": [
+    {
+      "width": 320,
+      "section": "home",
+      "document": 320,
+      "paragraphs": []
+    },
+    {
+      "width": 320,
+      "section": "atlas",
+      "document": 320,
+      "paragraphs": []
+    },
+    {
+      "width": 320,
+      "section": "stage-04",
+      "document": 320,
+      "paragraphs": []
+    },
+    {
+      "width": 320,
+      "section": "unknown",
+      "document": 320,
+      "paragraphs": []
+    },
+    {
+      "width": 320,
+      "section": "difference",
+      "document": 320,
+      "paragraphs": []
+    },
+    {
+      "width": 320,
+      "section": "farewell",
+      "document": 320,
+      "paragraphs": []
+    },
+    {
+      "width": 360,
+      "section": "home",
+      "document": 360,
+      "paragraphs": []
+    },
+    {
+      "width": 360,
+      "section": "atlas",
+      "document": 360,
+      "paragraphs": []
+    },
+    {
+      "width": 360,
+      "section": "stage-04",
+      "document": 360,
+      "paragraphs": []
+    },
+    {
+      "width": 360,
+      "section": "unknown",
+      "document": 360,
+      "paragraphs": []
+    },
+    {
+      "width": 360,
+      "section": "difference",
+      "document": 360,
+      "paragraphs": []
+    },
+    {
+      "width": 360,
+      "section": "farewell",
+      "document": 360,
+      "paragraphs": []
+    },
+    {
+      "width": 390,
+      "section": "home",
+      "document": 390,
+      "paragraphs": []
+    },
+    {
+      "width": 390,
+      "section": "atlas",
+      "document": 390,
+      "paragraphs": []
+    },
+    {
+      "width": 390,
+      "section": "stage-04",
+      "document": 390,
+      "paragraphs": []
+    },
+    {
+      "width": 390,
+      "section": "unknown",
+      "document": 390,
+      "paragraphs": []
+    },
+    {
+      "width": 390,
+      "section": "difference",
+      "document": 390,
+      "paragraphs": []
+    },
+    {
+      "width": 390,
+      "section": "farewell",
+      "document": 390,
+      "paragraphs": []
+    },
+    {
+      "width": 430,
+      "section": "home",
+      "document": 430,
+      "paragraphs": []
+    },
+    {
+      "width": 430,
+      "section": "atlas",
+      "document": 430,
+      "paragraphs": []
+    },
+    {
+      "width": 430,
+      "section": "stage-04",
+      "document": 430,
+      "paragraphs": []
+    },
+    {
+      "width": 430,
+      "section": "unknown",
+      "document": 430,
+      "paragraphs": []
+    },
+    {
+      "width": 430,
+      "section": "difference",
+      "document": 430,
+      "paragraphs": []
+    },
+    {
+      "width": 430,
+      "section": "farewell",
+      "document": 430,
+      "paragraphs": []
+    },
+    {
+      "width": 768,
+      "section": "home",
+      "document": 768,
+      "paragraphs": []
+    },
+    {
+      "width": 768,
+      "section": "atlas",
+      "document": 768,
+      "paragraphs": []
+    },
+    {
+      "width": 768,
+      "section": "stage-04",
+      "document": 768,
+      "paragraphs": []
+    },
+    {
+      "width": 768,
+      "section": "unknown",
+      "document": 768,
+      "paragraphs": []
+    },
+    {
+      "width": 768,
+      "section": "difference",
+      "document": 768,
+      "paragraphs": []
+    },
+    {
+      "width": 768,
+      "section": "farewell",
+      "document": 768,
+      "paragraphs": []
+    }
+  ],
+  "network": [],
+  "timings": {},
+  "nestedRequests": [
+    "/library/divinity/index.html"
+  ],
+  "passed": 20,
+  "failed": 0
+}
