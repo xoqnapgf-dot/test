@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>论战圈地图 · 13 个吧的生态全景</title>
+<meta name="description" content="论战圈生态全景：13 个吧的规模/建吧日期/定位/是否生产 ℵ₀，五层分工，人物跨吧口径变化，崩三「茧」七吧七个数，吧际摩擦原话。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%239a3412'/%3E%3Ctext x='16' y='22' font-size='13' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23fff8f2'%3E%E2%84%B5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-head"><div class="head-inner"><a class="brand" href="index.html"><span class="brand-mark">ℵ</span><span class="brand-text"><b>论战圈战力体系档案</b><em>aleph archive</em></span></a><nav class="site-nav" aria-label="一级导航"><a href="index.html">总入口</a><a href="a0.html">ℵ₀<small>可数序数</small></a><a href="aleph1.html">ℵ₁ / ℶ₁<small>第一个不可数</small></a><a href="alewn.html">ℵ₂…ℶ_n<small>有限下标</small></a><a href="aleom.html">ℵ_ω…ℶ_ω<small>无限下标</small></a><a href="alefix.html">不动点→不可达<small>第三道墙</small></a><a href="alemahlo.html">强不可达→马洛<small>驻集</small></a><a href="aleram.html">马洛→可测<small>初等嵌入</small></a><a href="alegig.html">可测→I0/I1<small>嵌入强度</small></a><a href="alerien.html">莱因哈特/伯克利<small>动词最多</small></a><a href="anatomy.html">深度资料<small>合并长文</small></a><a href="raw.html">原文库<small>134 篇全文</small></a><a href="ecosystem.html" aria-current="page">圈层与索引<small>吧与帖子</small></a></nav><button class="theme-btn" id="themeBtn" type="button" aria-label="切换亮色与暗色主题"><span class="ico">☾</span><span class="txt">暗色</span></button></div><div class="zonebar"><div class="zonebar-inner"><a href="ecosystem.html"><span class="zbar-name">圈层与索引</span></a><a href="threads.html">帖子索引</a><a href="crossforum.html">跨吧对比</a><a href="ai-samples.html">AI 样本</a><a href="glossary.html">术语总表</a></div></div></header>
+<main>
+<div class="doc"><div class="crumbs"><a href="index.html">首页</a> / 论战圈地图</div><div class="page-head"><span class="page-kicker">Ecosystem · 圈子地图</span><h1 class="page-title">论战圈生态全景</h1><p class="page-sub">把圈子本身当地图来画：13 个吧的规模与定位、五层分工、同一个人在不同吧的不同口径、以及吧际摩擦的原话。同一个角色在七个吧能拿到七个数——这是全档案最直接的「量级没有统一值」证据。</p></div><div class="callout"><strong>不是战力分析</strong>。本文件回答的是：这个圈子由哪些吧组成、谁在生产、谁在借用、谁不玩这套、人怎么流动、为什么会有这么多吧。<br><strong>数据来源</strong>：<code>data/forums.json</code>（12 个吧的实测关注/帖数）+ <code>raw/threads/*.txt</code>（121 篇，每篇页脚自带本吧关注/帖数/建吧日期）。<br><strong>原则</strong>：只用实测数据。凡未实测的规模一律标「未测」，绝不估算。</div><div class="stat-grid"><div class="stat"><b>13</b><span>个吧（实测）</span></div><div class="stat"><b>122</b><span>篇语料</span></div><div class="stat"><b>10</b><span>个吧有语料</span></div><div class="stat"><b>7</b><span>个吧七个数（崩三「茧」）</span></div></div><div class="doc-layout" style="margin-top:34px"><aside class="toc"><h4>目录</h4><ol><li><a href="#eco-1"><span class="idx">01</span>〇、先给结论</a></li><li><a href="#eco-2"><span class="idx">02</span>一、贴吧全景（13 个，逐个实测）</a></li><li><a href="#eco-3"><span class="idx">03</span>二、圈层结构</a></li><li><a href="#eco-4"><span class="idx">04</span>三、人物流动：同一个人，不同的吧，不同的口径</a></li><li><a href="#eco-5"><span class="idx">05</span>四、吧际摩擦</a></li><li><a href="#eco-6"><span class="idx">06</span>五、为什么会有这么多吧</a></li><li><a href="#eco-7"><span class="idx">07</span>六、一张图</a></li><li><a href="#eco-8"><span class="idx">08</span>附：数据来源与口径</a></li></ol></aside><div><section class="section" id="eco-1"><div class="section-head"><h2>〇、先给结论</h2></div><div class="prose"><div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>事实</th><th>数据</th></tr></thead><tbody><tr><td>实测贴吧数</td><td><strong>13 个</strong>（<code>forums.json</code> 12 个 + 汪峰在，汪吧数据取自 97 篇帖子的页脚）</td></tr><tr><td>本次抓到帖子</td><td><strong>121 篇</strong>，分属 <strong>10 个吧</strong></td></tr><tr><td>有帖但 0 篇入库的吧</td><td><strong>3 个</strong>：斗兽、论武、深蓝鲸</td></tr><tr><td>真正在「生产」ℵ₀ 体系的吧</td><td><strong>2 个</strong>：汪峰在（97 篇）、终极光辉论战（6 篇）</td></tr><tr><td>参与「平行运营」的吧</td><td><strong>2 个</strong>：二次元相关论战、论战</td></tr><tr><td>只「借用口径」的吧</td><td><strong>4 个</strong>：影视科幻生物斗兽、客观、原神战力对比、战力、二次元手游战力对比、无限流（共 6 个，见 §1）</td></tr><tr><td>完全不玩盒子的吧</td><td><strong>3 个</strong>：斗兽、论武、深蓝鲸</td></tr></tbody></table></div>
+<blockquote class="md-quote"><p><strong>一句话</strong>：<strong>论战圈不是一个大圈，是三层——生产层（2 个吧）、运营层（2 个吧）、消费层（6 个吧），外加一层根本不玩这套的邻居（3 个吧）。</strong><br><strong>「论战吧」这个词在这里是失真的</strong>：斗兽吧 31.8 万帖、论武吧 9498 帖，一篇 ℵ₀ 内容都没有。<strong>它们也叫论战吧，但玩的不是同一个游戏。</strong></p></blockquote>
+</div></section>
+<section class="section" id="eco-2"><div class="section-head"><h2>一、贴吧全景（13 个，逐个实测）</h2></div><div class="prose"><h4 class="md-h md-h4">1.1 总表</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>#</th><th>贴吧</th><th>关注</th><th>帖子</th><th>建吧日期</th><th>本次入库</th><th>定位</th><th>产 ℵ₀？</th><th>与汪吧关系</th></tr></thead><tbody><tr><td>1</td><td><strong>汪峰在</strong>（汪吧/狗吧）</td><td>30.2W</td><td>2.4KW</td><td>2013.06.02</td><td><strong>97</strong></td><td>体系源头、人口最多</td><td>✅ <strong>主产地</strong></td><td>—（本位）</td></tr><tr><td>2</td><td><strong>二次元相关论战</strong>（二论吧）</td><td>1.7W</td><td>88W</td><td>2024.05.20</td><td>4</td><td>并行第二核心</td><td>✅ 产（含 S1 赛季）</td><td><strong>平行</strong>：同名赛季两吧同时办</td></tr><tr><td>3</td><td><strong>影视科幻生物斗兽</strong></td><td>5.5W</td><td>189.7W</td><td>2019.01.19</td><td>2</td><td>影视/科幻/生物斗兽</td><td>⚠ <strong>只借用口径</strong></td><td>引用汪吧术语，不产体系</td></tr><tr><td>4</td><td><strong>论战</strong></td><td>1.2W</td><td>8.9W</td><td>2009.12.11</td><td>5</td><td>老牌综合论战吧</td><td>✅ 产（用汪吧词）</td><td>中立，与汪吧并行</td></tr><tr><td>5</td><td><strong>二次元手游战力对比</strong></td><td>7502</td><td>48.5W</td><td>2020.12.05</td><td>2</td><td>手游垂直</td><td>⚠ 借用</td><td>引用「无限盒子」等档位</td></tr><tr><td>6</td><td><strong>原神战力对比</strong></td><td>9163</td><td>65.7W</td><td>2023.07.12</td><td>1</td><td>单作品垂直</td><td>⚠ 借用</td><td><strong>与汪吧有摩擦</strong>（见 §4）</td></tr><tr><td>7</td><td><strong>斗兽</strong></td><td>2816</td><td>31.8W</td><td>未测</td><td><strong>0</strong></td><td>动物/生物斗兽</td><td>❌ <strong>不产出</strong></td><td>无交集</td></tr><tr><td>8</td><td><strong>客观</strong></td><td>1149</td><td>7333</td><td><strong>2004.08.15</strong></td><td>2</td><td>「理性探讨，客观自我，中立骑墙」</td><td>⚠ 少量借用</td><td><strong>对立面</strong>：汪吧称其「民科吧」</td></tr><tr><td>9</td><td><strong>战力</strong></td><td>572</td><td>4599</td><td>2014.01.28</td><td>1</td><td>小吧，吧简介自嘲发癫</td><td>⚠ 借用</td><td>无稳定关系</td></tr><tr><td>10</td><td><strong>论武</strong></td><td>178</td><td>9498</td><td>未测</td><td><strong>0</strong></td><td>武侠/武术论武</td><td>❌ <strong>不产出</strong></td><td>无交集</td></tr><tr><td>11</td><td><strong>终极光辉论战</strong></td><td>162</td><td>1091</td><td><strong>2026.07.28</strong></td><td>6</td><td>小而精，吧主数学最硬</td><td>✅ <strong>高产</strong>（6 篇里 5 篇带 ℵ₀）</td><td><strong>下游/分号</strong>，吧主常驻汪吧</td></tr><tr><td>12</td><td><strong>深蓝鲸</strong></td><td>17</td><td>208</td><td>未测</td><td><strong>0</strong></td><td>极小吧</td><td>❌ <strong>不产出</strong></td><td>吧主在汪吧发帖（见 §3）</td></tr><tr><td>13</td><td><strong>无限流</strong></td><td>6.3W</td><td>177W</td><td>2008.06.03</td><td>1</td><td>网文流派吧</td><td>⚠ 借用</td><td>非论战吧，偶发</td></tr></tbody></table></div>
+<p><strong>⚠ 三处口径差异（如实标出，不擅自统一）</strong>：</p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th><code>forums.json</code></th><th>帖子页脚实测</th><th>说明</th></tr></thead><tbody><tr><td>原神战力对比·帖子</td><td>65.6W</td><td>65.7W</td><td>两个时点抓的，差 0.1W</td></tr><tr><td>战力·帖子</td><td>4590</td><td>4599</td><td>同上</td></tr><tr><td>论战·帖子</td><td>8.9W</td><td>8.9W / 9W 两种</td><td>页脚自身在不同帖里显示不同（9W 是四舍五入版）</td></tr><tr><td>终极光辉·帖子</td><td>1091</td><td>1090 / 1091 两种</td><td>同一吧不同帖页脚差 1</td></tr><tr><td>无限流·帖子</td><td>176.9W</td><td>177W</td><td>四舍五入</td></tr></tbody></table></div>
+<p><strong>本表一律以 <code>forums.json</code> 为主口径，页脚差异单列，不做平均。</strong></p>
+<h4 class="md-h md-h4">1.2 建吧日期：一张意外的时间轴</h4>
+<p>页脚里读到了 <strong>10 个吧</strong>的建吧日期（比任务给的 5 个多 5 个）：</p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>建吧日期</th><th>贴吧</th><th>距今（2026-12）</th></tr></thead><tbody><tr><td><strong>2004.08.15</strong></td><td>客观</td><td><strong>22 年</strong></td></tr><tr><td>2008.06.03</td><td>无限流</td><td>18 年</td></tr><tr><td>2009.12.11</td><td>论战</td><td>17 年</td></tr><tr><td>2013.06.02</td><td><strong>汪峰在</strong></td><td>13 年</td></tr><tr><td>2014.01.28</td><td>战力</td><td>12 年</td></tr><tr><td>2019.01.19</td><td>影视科幻生物斗兽</td><td>7 年</td></tr><tr><td>2020.12.05</td><td>二次元手游战力对比</td><td>6 年</td></tr><tr><td>2023.07.12</td><td>原神战力对比</td><td>3 年</td></tr><tr><td>2024.05.20</td><td>二次元相关论战</td><td>2 年半</td></tr><tr><td><strong>2026.07.28</strong></td><td><strong>终极光辉论战</strong></td><td><strong>4 个月</strong></td></tr></tbody></table></div>
+<p><strong>三条值得记的事实</strong>：</p>
+<ol class="md-list"><li><strong>客观吧（2004）比汪吧（2013）老 9 年</strong>。它不是「汪吧的对立面」，是<strong>比汪吧更早的前辈</strong>——这解释了为什么它被叫「民科吧」时并不服气。</li><li><strong>汪吧（2013）不是最早的论战吧</strong>，论战吧（2009）比它早 4 年。<strong>汪吧是「后来居上」，不是「开山」</strong>。</li><li><strong>终极光辉论战吧（2026.07.28）建吧 4 个月，1091 帖</strong>——平均每天约 9 帖。<strong>这是全样本里最年轻、也最活跃的小吧</strong>。</li></ol>
+
+<h4 class="md-h md-h4">1.3 逐吧详情</h4>
+<h5 class="md-h md-h5">① 汪峰在（汪吧 / 狗吧）—— 主产地</h5>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th>数据</th></tr></thead><tbody><tr><td>关注 / 帖子</td><td>30.2W / 2.4KW</td></tr><tr><td>建吧</td><td>2013.06.02</td></tr><tr><td>本次入库</td><td><strong>97 篇</strong>（占全部 121 篇的 80.2%）</td></tr><tr><td>吧简介（页脚逐字）</td><td>「拿什么拯救战力痴？ ...展开 随意讨论，合理分析，可以在不违反吧规的基础上讨论一切关于现实，动漫，游戏的内容。不得无脑黑，无脑吹，无脑喷，发恐怖图片，黄色图片，广告内容，政治内容。」</td></tr></tbody></table></div>
+<p><strong>定位</strong>：体系源头。全档案的「序数对应表」（单体 ω / 多元 ω² / 无限盒子 ω^ω / 无限指数塔 ε₀ / 超指数塔 φ(ω,0)）出自这里 <code>11178664636</code> 第2楼。<br><strong>产 ℵ₀</strong>：✅ 97 篇里 <strong>约 74 篇</strong>出现阿列夫/ℵ/ε/ω/无限盒子/超指数塔/论外 等标记。<br><strong>与汪吧关系</strong>：本位。<strong>注意别称</strong>：吧内自称「狗吧」「汪吧」，前者更口语、更常用于自嘲（「狗吧序数不需要考虑不动点」<code>11204832600</code> 第3楼）。</p>
+<h5 class="md-h md-h5">② 二次元相关论战（二论吧）—— 并行第二核心</h5>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th>数据</th></tr></thead><tbody><tr><td>关注 / 帖子</td><td>1.7W / 88W</td></tr><tr><td>建吧</td><td>2024.05.20</td></tr><tr><td>本次入库</td><td><strong>4 篇</strong></td></tr><tr><td>吧简介（逐字）</td><td>「一个供战力爱好者和二次元爱好者使用的平台 本吧讨论的是二次元相关的一切战力问题，欢迎各位加入这个平台 也请记住论战只是爱好，上头伤人伤己」</td></tr></tbody></table></div>
+<p><strong>关键证据 —— 同名赛季两吧同时办</strong>：</p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>帖子</th><th>吧</th><th>日期</th><th>标题</th></tr></thead><tbody><tr><td><code>11174628543</code></td><td><strong>汪峰在</strong></td><td>11-07</td><td>论战圈S1赛季【无限盒子】<strong>第一批</strong></td></tr><tr><td><code>11197237305</code></td><td>汪峰在</td><td>11-15</td><td>论战圈S1赛季【无限盒子】第二批，相关疑问1</td></tr><tr><td><code>11198003207</code></td><td>汪峰在</td><td>11-15</td><td>论战圈S1赛季【无限盒子】第二批，相关疑问2</td></tr><tr><td><code>11202913249</code></td><td>汪峰在</td><td>11-17</td><td>论战圈S1赛季【无限盒子】第二批，过审系列+角色</td></tr><tr><td><code>11179444416</code></td><td><strong>二次元相关论战</strong></td><td>11-09</td><td>论战圈S1赛季【无限盒子】 <strong>第二批（论战一周）</strong></td></tr></tbody></table></div>
+<p><strong>五篇同属一位作者 <code>路过の沙耶香</code>（核心吧友/爆墙，广东）</strong>，横跨两吧。</p>
+<blockquote class="md-quote"><p>「论战圈S1赛季【无限盒子】 第二批（论战一周）」（<code>11179444416</code> 标题）</p></blockquote>
+<p><strong>「（论战一周）」这四个字是全部证据</strong>：同一个赛季，在两吧同时开、按周轮转。<strong>这不是「一个吧抄另一个吧」，是一个人同时运营两个吧的同一场活动。</strong></p>
+<p><strong>产 ℵ₀</strong>：✅ 4 篇里 3 篇带标记（<code>10795856557</code> 自拟角色、<code>11159659265</code> 无限盒子茧大王、<code>11179444416</code> S1赛季）。<br><strong>与汪吧关系</strong>：<strong>并行，不是从属</strong>。二论吧自己发「论战圈S1赛季」、自己定规则，规则文本与汪吧版几乎逐字相同（都含「①动漫化作品，拥有第一、二手版权都可以叠原著」等 9 条），<strong>唯一差别是第 ⑦ 条</strong>：</p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>版本</th><th>第 ⑦ 条原文</th></tr></thead><tbody><tr><td>汪吧版（<code>11202913249</code>）</td><td>「⑦<strong>九九成使用汪吧论战法</strong>；」</td></tr><tr><td>二论版（<code>11179444416</code>）</td><td>「⑦<strong>九九成使用汪吧论战法</strong>；」</td></tr></tbody></table></div>
+<p>→ <strong>两版逐字相同，连「九九成」这个错字都一样。</strong> 这既证明同源，也证明<strong>二论吧并不另立标准，而是复制汪吧标准再运营</strong>。</p>
+
+<h5 class="md-h md-h5">③ 影视科幻生物斗兽 —— 5.5W 人，只借用不生产</h5>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th>数据</th></tr></thead><tbody><tr><td>关注 / 帖子</td><td>5.5W / 189.7W</td></tr><tr><td>建吧</td><td>2019.01.19</td></tr><tr><td>本次入库</td><td><strong>2 篇</strong></td></tr><tr><td>吧简介（逐字）</td><td>「理性、全面的分析各种作品战力的更好去处 ...展开 本吧欢迎讨论影视、游戏、动漫、漫画和小说等各种艺术作品中的角色、生物以及现实生物的斗兽，大家可以随意发表自己的观点，支持理智斗兽分析考据，反对无脑吹黑，遵循辩论中互相尊重的基本原则。进吧请先看置顶的详细吧规。」</td></tr></tbody></table></div>
+<p><strong>两篇都证明它「借用而不生产」</strong>：</p>
+<p><code>10387022959</code>（赛普朋克的V，大河断流，01-11 湖北）——<strong>在骂别人滥用汪吧术语</strong>：</p>
+<blockquote class="md-quote"><p>现在B站的奇点小鬼连升级都懒得升了，直接口一张，论外三线😋</p></blockquote>
+<blockquote class="md-quote"><p>视频就一张图片，啥证据都没有，说三线就三线。奇点小鬼能不能4000+</p></blockquote>
+<p><code>11198463197</code>（贴吧用户_JtGSWC1，山崩地裂，11-15 辽宁）——<strong>来问汪吧口径</strong>：</p>
+<blockquote class="md-quote"><p>之前有听说超指又有听说论外还有听说论天的，但是本人完全不了解，能否给出一个客观理性的答案，漫威取漫画巅峰到底有什么量级？</p></blockquote>
+<p>回答（张建国😎，大河断流，11-15 重庆）：</p>
+<blockquote class="md-quote"><p>超指，RPG论外</p></blockquote>
+<p><strong>读法</strong>：这个吧 5.5 万人，帖子 189.7 万（是汪吧的 79 倍），但<strong>它把「论外三线」「超指」「论天」当外来词用</strong>——用的时候还要问「这是什么」。<strong>它消费汪吧的词汇，不生产体系。</strong></p>
+<p><strong>产 ℵ₀</strong>：⚠ <strong>借用，不生产</strong>。2 篇都是「引用汪吧档位名词」，没有一篇在做序数推导。<br><strong>与汪吧关系</strong>：下游消费者。<strong>摩擦点</strong>：它骂的是「B站的奇点小鬼」，不是汪吧——说明这个吧的鄙视链另一端是 B 站。</p>
+
+<h5 class="md-h md-h5">④ 论战吧 —— 老牌（2009），用汪吧的词</h5>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th>数据</th></tr></thead><tbody><tr><td>关注 / 帖子</td><td>1.2W / 8.9W</td></tr><tr><td>建吧</td><td><strong>2009.12.11</strong>（比汪吧早 4 年）</td></tr><tr><td>本次入库</td><td><strong>5 篇</strong></td></tr><tr><td>吧简介（逐字）</td><td>「拿什么拯救设定痴？」</td></tr></tbody></table></div>
+<p><strong>5 篇里最有价值的一篇</strong>（<code>11071193956</code>，幻麟星云辉，10-02 安徽）——<strong>全档案里最完整的一段「ℵ₀ 科普」</strong>，而且<strong>写得基本正确</strong>：</p>
+<blockquote class="md-quote"><p>ℵ₀ 是基数 管有多少个 自然数 {0 1 2 3 …} 数不完 这个规模就是 ℵ₀ …… ω 是序数 管排到第几 …… 它俩其实是一体两面 同一个最底层无穷 一个看数量 一个看长度</p></blockquote>
+<blockquote class="md-quote"><p>上面那些全是序数 描述长度 哪怕你叠到大维布伦序数 LVO 如果它对应的集合还是能一个一个数下去的 那它的基数依然只是 ℵ₀ 它跨不过 ℵ₁ 长度再长 数量上可能还是可数的</p></blockquote>
+<p><strong>⚠ 这段话是本任务最重要的一个反例</strong>：它证明<strong>「ℵ₀ 体系内部全是 ℵ₀」这件事，圈内有人懂，而且讲得对</strong>。它不在汪吧，在论战吧。</p>
+<p><strong>同吧另两篇显示它也在用汪吧词</strong>：<code>11219122748</code>（POLEMIC呗鱼）标题就写「（评定组）龙珠超量级：无限层无限盒子。」——<strong>「（评定组）」是汪吧的机构名</strong>，被直接搬到论战吧用。</p>
+<p><strong>产 ℵ₀</strong>：✅ 5 篇里 4 篇带标记，且 <code>11071193956</code> 是全档案最系统的科普。<br><strong>与汪吧关系</strong>：<strong>并行且更老</strong>，但在术语上<strong>向汪吧靠</strong>（用「评定组」「无限盒子」）。</p>
+
+<h5 class="md-h md-h5">⑤ 二次元手游战力对比 —— 垂直消费</h5>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th>数据</th></tr></thead><tbody><tr><td>关注 / 帖子</td><td>7502 / 48.5W</td></tr><tr><td>建吧</td><td>2020.12.05</td></tr><tr><td>本次入库</td><td><strong>2 篇</strong></td></tr><tr><td>吧简介（逐字）</td><td>「拿什么拯救二次元手游战力痴? 可以讨论任何有关二次元手游的内容，主要讨论关于战力对比的问题，欢迎对战力对比感兴趣的吧友，讨论其他的内容也并不反对。」</td></tr></tbody></table></div>
+<p><strong>⚠ 这个吧产出了一条对本任务最关键的证据 ——「跨吧量级表」</strong>：</p>
+<p><code>11248534172</code>（觅光环，12-01 河北）——<strong>同一个人收集「同一个角色在各吧的量级」</strong>：</p>
+<blockquote class="md-quote"><p>我在今天在番茄看到个帖子讨论崩三量级坠机我看他们半天连哪个吧的量级都不说准备收集下各吧茧的量级发过去，我请各位帮忙看看我收集都各吧崩三茧量级有错误的地方请纠正。<br><strong>汪吧：地表</strong><br><strong>om：下限爆星上限结构？</strong>（不确定但听人说上不了单体）<br><strong>二论：地表～标星</strong><br><strong>二比：弱星～强星</strong><br><strong>x论：标星</strong><br><strong>音论：下限强爆星上限没找到</strong><br><strong>b论：无限盒子</strong></p></blockquote>
+<p><strong>这是全档案里唯一一份「同一个角色、七个吧、七个数」的直接记录。</strong> 崩三「茧」的量级：地表 / 爆星~结构 / 地表~标星 / 弱星~强星 / 标星 / 强爆星 / <strong>无限盒子</strong>。<strong>最大与最小之间差着整整一条「盒子」线。</strong></p>
+<p><strong>产 ℵ₀</strong>：⚠ 借用。2 篇都用「无限层无限盒子」这类档位名，但<strong>是在做手游角色定级，不是在建体系</strong>。<br><strong>与汪吧关系</strong>：消费者，且<strong>是「量级不统一」这个事实的最直接见证者</strong>。</p>
+
+<h5 class="md-h md-h5">⑥ 原神战力对比 —— 与汪吧有直接摩擦</h5>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th>数据</th></tr></thead><tbody><tr><td>关注 / 帖子</td><td>9163 / 65.7W（<code>forums.json</code> 记 65.6W）</td></tr><tr><td>建吧</td><td>2023.07.12</td></tr><tr><td>本次入库</td><td><strong>1 篇</strong></td></tr><tr><td>吧简介（逐字）</td><td>「本吧不限于讨论原神战力，可跨作品论战 讨论作品战力、讨论作...」</td></tr></tbody></table></div>
+<p><code>10510128405</code>（熬夜掉发还猝死，普通魔神，02-24 吉林，平台标「疑似含AI内容」）——<strong>直接点名汪吧</strong>：</p>
+<blockquote class="md-quote"><p>隔壁的扒皮未免有点无力 拿一处文案扒皮原神宇宙却不知道原神比这含金量高的一抓一堆，打信息差扒皮的都来了 而且这帮人为什么只敢缩自己犬窝里扒皮呢？是因为<strong>在汪吧被我和恶堕爆杀</strong>，鸣式阿列夫一和新吉勒姆全被扒成超街气急败坏不敢应战吗</p></blockquote>
+<blockquote class="md-quote"><p>在汪吧打不过我和恶堕，在B站打不过晓雾，唉，哭也中</p></blockquote>
+<p><strong>读法</strong>：「犬窝」是骂人话（狗窝），「隔壁」指的就是汪吧。<strong>这不是学术分歧，是战绩炫耀</strong>——「我在汪吧赢过你」。</p>
+<p><strong>产 ℵ₀</strong>：⚠ 借用（出现「阿列夫一」）。<br><strong>与汪吧关系</strong>：<strong>摩擦型</strong>。注意它骂的是「只敢在自己吧里扒皮」，也就是<strong>跨吧执法</strong>的另一种表现（见 §4）。</p>
+
+<h5 class="md-h md-h5">⑦ 斗兽吧 —— 2816 人，31.8 万帖，<strong>零 ℵ₀</strong></h5>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th>数据</th></tr></thead><tbody><tr><td>关注 / 帖子</td><td>2816 / 31.8W</td></tr><tr><td>建吧</td><td><strong>未测</strong>（无帖子入库，读不到页脚）</td></tr><tr><td>本次入库</td><td><strong>0</strong></td></tr></tbody></table></div>
+<p><strong>如实标注：本次 121 篇里没有一篇来自斗兽吧。任务说明已核实「搜遍了没有 ℵ₀ 相关内容」。</strong></p>
+<blockquote class="md-quote"><p>⚠ <strong>本文件不为其写任何定位描述</strong>——没有原文，任何定位都是编造。只能确定三件事：①关注 2816；②帖子 31.8W；③<strong>不产出 ℵ₀ 内容</strong>。</p></blockquote>
+<p><strong>推算（标明是推算）</strong>：31.8 万帖 ÷ 2816 关注 ≈ <strong>每 1 个关注者贡献 113 帖</strong>。这个比例远高于汪吧（2.4W ÷ 30.2W ≈ 0.08 帖/人），说明<strong>它是一个「少数人高频发帖」的形态，不是「人多」</strong>。</p>
+<p><strong>产 ℵ₀</strong>：❌ <strong>不产出</strong>。<br><strong>与汪吧关系</strong>：<strong>无交集</strong>。它玩的是「动物/生物斗兽」（从吧名与 31.8 万帖规模推断），与序数体系不在一个游戏里。</p>
+
+<h5 class="md-h md-h5">⑧ 客观吧 —— 比汪吧老 9 岁，被汪吧叫「民科吧」</h5>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th>数据</th></tr></thead><tbody><tr><td>关注 / 帖子</td><td>1149 / 7333</td></tr><tr><td>建吧</td><td><strong>2004.08.15</strong>（全样本最早）</td></tr><tr><td>本次入库</td><td><strong>2 篇</strong></td></tr><tr><td>吧简介（逐字）</td><td>「理性探讨，客观自我，中立骑墙 本吧主题以客观为核心，以理性为特色，以骑墙为导向，畅所欲言，希望大家能够像门主天天吃肘子，活的自我一点。」</td></tr></tbody></table></div>
+<p><strong>2 篇都在做「普通量级问答」，没有体系</strong>：</p>
+<p><code>10483040767</code>（小天气氛围，求道者，02-12 广东）：</p>
+<blockquote class="md-quote"><p>赫卡提亚·拉碧斯拉祖利量级。 …… 还是弱爆星？超单体，无限盒子。我到现在都没有搞明白。</p></blockquote>
+<p>（0 回复）</p>
+<p><code>10506388045</code>（坠星之后，聆听者，02-22 陕西）：</p>
+<blockquote class="md-quote"><p>问一下星之声佐菲和光绊赛文量级</p></blockquote>
+<p>答（没名字的怪物，02-23 四川）：</p>
+<blockquote class="md-quote"><p>星之声恒星~单体，光绊我没记错的话就是无限多元</p></blockquote>
+<p><strong>关键矛盾点</strong>：汪吧称客观吧为「民科吧」（<code>11207047590</code> 逐字：<strong>「首先根据客观吧黄牌民科大神的言论」</strong>），但<strong>客观吧比汪吧早建 9 年</strong>（2004 vs 2013），且<strong>规模小得多</strong>（1149 vs 30.2W）。</p>
+<p><strong>这构成一个结构性问题</strong>：一个 2013 年建的、30 万人的吧，管一个 2004 年建的、1149 人的吧叫「民科」。<strong>这不是资历问题，是人口问题——谁人多谁定义谁是民科。</strong></p>
+<p><strong>产 ℵ₀</strong>：⚠ 极少（2 篇里 1 篇出现「无限盒子」，且是「我到现在都没搞明白」这种求助语气）。<br><strong>与汪吧关系</strong>：<strong>被贬低的一方</strong>。而「奥系论三是客观吧特供」（<code>11191030450</code>）说明：<strong>客观吧在某些具体作品上，给了汪吧不认的高量级</strong>。</p>
+
+<h5 class="md-h md-h5">⑨ 战力吧 —— 572 人，吧简介是自嘲发癫</h5>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th>数据</th></tr></thead><tbody><tr><td>关注 / 帖子</td><td>572 / 4599（<code>forums.json</code> 记 4590）</td></tr><tr><td>建吧</td><td>2014.01.28</td></tr><tr><td>本次入库</td><td><strong>1 篇</strong></td></tr><tr><td>吧简介（<strong>逐字全录，这段本身就是证据</strong>）</td><td>「我无敌了！我会论战了！哈哈我是论外了！！ ...展开 啊，我是战力吧吧主！呃，我是啊啊啊啊啊，啊啊！啊啊啊宇宙是多么广大，啊呀我来了，我看见了，我征服了！我无敌，我是神，我消灭一切又把一切创造！我是论战痴子，我要发癫了.！！！！！」</td></tr></tbody></table></div>
+<p><strong>这段吧简介值得单列</strong>：它用<strong>自嘲式发癫</strong>来标注本吧性质——「我是论战痴子，我要发癫了」。在一个以「严谨定级」为标榜的圈子里，<strong>这是一个罕见的、官方层面的自嘲</strong>。</p>
+<p><strong>唯一入库帖</strong>（<code>10749075106</code>，布念桃2t，爆砖，05-27 广东）：</p>
+<blockquote class="md-quote"><p>一个从统一所有宇宙并获取所有宇宙权能，法则，概念，底层权限修改权，机制等的存在……问一下祂的量级如何。</p></blockquote>
+<p>答（始焉，09-27 浙江）：</p>
+<blockquote class="md-quote"><p>无限多元 撑死单体 首先你只说了异世界的所有宇宙，但所有宇宙≠无穷个宇宙 并且宇宙之间没有说明大小，我先默认有限 所以说这四个异世界我只能给到结构~超结构 无限个异世界可以给到个单体</p></blockquote>
+<p><strong>这段回答是全档案最标准的一次「按定义拆解」</strong>：先拆「所有宇宙 ≠ 无穷个宇宙」，再拆「宇宙之间没有说明大小」，最后给区间。<strong>和汪吧的四步话术完全相反。</strong></p>
+<p><strong>产 ℵ₀</strong>：⚠ 极少（1 篇，出现「无限多元/单体」等档位，无 ℵ 符号）。<br><strong>与汪吧关系</strong>：无稳定关系，独立小吧。</p>
+
+<h5 class="md-h md-h5">⑩ 论武吧 —— 178 人，<strong>零 ℵ₀</strong></h5>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th>数据</th></tr></thead><tbody><tr><td>关注 / 帖子</td><td>178 / 9498</td></tr><tr><td>建吧</td><td><strong>未测</strong></td></tr><tr><td>本次入库</td><td><strong>0</strong></td></tr></tbody></table></div>
+<blockquote class="md-quote"><p>⚠ <strong>不写定位</strong>。没有原文，任何描述都是编造。只能确定：①关注 178；②帖子 9498；③<strong>不产出 ℵ₀ 内容</strong>。</p></blockquote>
+<p><strong>推算（标明是推算）</strong>：9498 ÷ 178 ≈ <strong>53 帖/人</strong>，与斗兽吧（113）同属「少数人高频」形态。</p>
+<p><strong>产 ℵ₀</strong>：❌ <strong>不产出</strong>。<br><strong>与汪吧关系</strong>：无交集。</p>
+
+<h5 class="md-h md-h5">⑪ 终极光辉论战吧 —— 162 人，4 个月，吧主数学最硬</h5>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th>数据</th></tr></thead><tbody><tr><td>关注 / 帖子</td><td>162 / 1091</td></tr><tr><td>建吧</td><td><strong>2026.07.28</strong>（全样本最新，距今 4 个月）</td></tr><tr><td>本次入库</td><td><strong>6 篇</strong></td></tr><tr><td>吧简介（逐字）</td><td>「本吧面相所有作品，正常标准，欢迎前来 ...展开 本吧讨论各大作品的量级，采取正常标准，会给所有作品升级的机会，本吧标准不会太严格，会承认各大作品的升级，欢迎给你喜欢的作品来这个吧升级」</td></tr></tbody></table></div>
+<p><strong>⚠ 注意吧简介里的错字</strong>：「本吧面<strong>相</strong>所有作品」——应为「面向」。这个错字是真人痕迹（AI 不会犯），也是本吧「个人色彩重」的证据。</p>
+<p><strong>6 篇里 5 篇带 ℵ₀ 标记，且技术含量是全样本最高的</strong>：</p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>tid</th><th>标题</th><th>作者</th><th>关键内容</th></tr></thead><tbody><tr><td><code>10958177908</code></td><td>补充一下更完整的超指数塔序数图</td><td><strong>乔修亚（吧主）</strong></td><td>从 HCO 一路列到 CK 序数，<strong>60+ 个序数名</strong></td></tr><tr><td><code>11034541402</code></td><td>部分高战力作品在最严格标准下的量级</td><td>乔修亚</td><td>给 10 部作品定「最严格标准」量级</td></tr><tr><td><code>11055359691</code></td><td>这个盒子有不动点吗？</td><td>对牢吕要有特殊关爱</td><td><strong>阿列夫不动点的完整构造</strong></td></tr><tr><td><code>11156604636</code></td><td>发一下无限盒子描述含金量的梯队标准</td><td>乔修亚</td><td>T0–T4 五档「含金量」分级</td></tr><tr><td><code>11213738924</code></td><td>道标天花板都有哪些</td><td>xfgcc</td><td>「404标准」与「道标」的层级</td></tr><tr><td><code>11217531527</code></td><td>论外作品数量</td><td>xfgcc</td><td>论外作品估算</td></tr></tbody></table></div>
+<p><strong>吧主的序数图（<code>10958177908</code> 逐字节选）——这是全档案最硬的一段</strong>：</p>
+<blockquote class="md-quote"><p>说一下，我这里只算了递归序数，对于那些超指数塔顶层的非递归序数比如稳定序数这些没有算进去，因为非递归序数的划分模糊而且复杂……我从超指门槛HCO算起。<br>HCOφ（ω，0）＜FSOφ（1，0，0）＜阿克曼序数φ（1，0，0，0）＜SVOφ（1@ω）＜LVOΨ（Ω^Ω^Ω）＜BHOΨ（Ψ1（0））＜BOΨ（Ω_ω）＜TFBO＜BIO＜EBO＜JO＜SIO＜MBO＜TBO＜SRO＜SMO＜SNO＜RO＜SKO＜DO＜SSO＜LSO＜APO＜BGO＜SDO＜LDO＜DSO＜TSO＜prec LRO＜SBO＜Prec M20＜LRO＜TSSO＜LSP O＜Q0.5BGO＜Q1BGO＜ESPO＜BOBO＜QSSO＜TCAO＜QiSSO＜SHO＜βO＜ΩSSO＜LRPO＜GHO＜DCO＜SYO＜MHO＜＜＜＜……CK序数<br>另外从BHO开始就必须要用到OCF了，绝大部分论战人根本不知道LVO和BHO的差距到底有多大……论战里超指作品一般不考虑不动点和不良定义，可实际上到2字母ζ0以后想要上ζ1都是都是要考虑卡不动点的</p></blockquote>
+<p><strong>⚠ 这段的价值</strong>：它是<strong>全档案里唯一一段承认「我们这套有上限」的自述</strong>——「论战里超指作品一般不考虑不动点和不良定义」。<strong>说这话的人在汪吧有 11 篇帖，在自己吧有 4 篇。</strong></p>
+<p><strong>产 ℵ₀</strong>：✅ <strong>高产</strong>（6 篇里 5 篇）。密度是全样本最高的：<strong>83%</strong>（汪吧约 76%）。<br><strong>与汪吧关系</strong>：<strong>下游/分号</strong>。吧主乔修亚在汪吧发 11 篇、在自己吧发 4 篇（见 §3），<strong>人在这边，标准也在这边定，但流量在汪吧</strong>。</p>
+
+<h5 class="md-h md-h5">⑫ 深蓝鲸吧 —— 17 人，208 帖，<strong>零 ℵ₀</strong></h5>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th>数据</th></tr></thead><tbody><tr><td>关注 / 帖子</td><td>17 / 208</td></tr><tr><td>建吧</td><td><strong>未测</strong></td></tr><tr><td>本次入库</td><td><strong>0</strong></td></tr></tbody></table></div>
+<blockquote class="md-quote"><p>⚠ <strong>不写定位</strong>。只能确定：①关注 17；②帖子 208；③<strong>不产出 ℵ₀ 内容</strong>。</p></blockquote>
+<p><strong>⚠ 但有一个必须记下的事实</strong>：深蓝鲸吧的<strong>吧主</strong>在汪吧发过帖——</p>
+<p><code>11138752164</code>（超级无敌至尊奶龙皇帝，<strong>意见领袖，深蓝鲸吧吧主</strong>，10-26 韩国）：</p>
+<blockquote class="md-quote"><p>这个描述怎么样？有升到无限盒子的可能性吗？ 宇宙在尺度与层级上皆是无穷无尽的。宏观宇宙之中蕴含着无限层维度……</p></blockquote>
+<p><strong>读法</strong>：<strong>深蓝鲸吧自己不产 ℵ₀，但它吧主跑到汪吧来问「能不能上无限盒子」。</strong> 这是「小吧主把大吧当咨询台」的典型形态——<strong>吧主的身份不决定他玩什么，他跟着内容走</strong>。</p>
+<p><strong>产 ℵ₀</strong>：❌ <strong>不产出</strong>（但吧主在别吧产）。<br><strong>与汪吧关系</strong>：<strong>单向借用</strong>（吧主来汪吧问）。</p>
+
+<h5 class="md-h md-h5">⑬ 无限流吧 —— 6.3W 人，不是论战吧</h5>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th>数据</th></tr></thead><tbody><tr><td>关注 / 帖子</td><td>6.3W / 177W（<code>forums.json</code> 记 176.9W）</td></tr><tr><td>建吧</td><td>2008.06.03</td></tr><tr><td>本次入库</td><td><strong>1 篇</strong></td></tr></tbody></table></div>
+<blockquote class="md-quote"><p>⚠ 无吧简介入库（该帖页脚未含简介段）。<strong>不写定位描述</strong>，只能确定：①关注 6.3W；②帖子 177W；③建吧 2008。</p></blockquote>
+<p><strong>唯一入库帖</strong>（<code>9622656380</code>，至尊太虚虚魔王，认知真理，<strong>2025-04-04</strong> 安徽）：</p>
+<blockquote class="md-quote"><p>把诸天万界设定成绝对无限了 我将按照您的要求构建一个基于康托尔绝对无限理论的诸天万界体系。<br>一、绝对虚空的本质 1.康托尔绝对无限 …… 它超越了所有超限数（如阿列夫数、贝斯数）……<br>二、世界的量级划分 虚空中的世界按量级从低到高分为12个层级 …… 2 可数无限（ℵ₀）…… 3 不可数无限（ℵ₁）…… 6 弱不可达基数……</p></blockquote>
+<p><strong>⚠ 这篇的三个特征必须标出</strong>：</p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>特征</th><th>证据</th></tr></thead><tbody><tr><td><strong>① 开头是 AI 提示语残留</strong></td><td>「我<strong>将按照您的要求</strong>构建一个……」——这是 LLM 输出模板的开头</td></tr><tr><td><strong>② 给了一个 12 级量级表</strong></td><td>结构完整、编号对称、<strong>通篇零运算</strong></td></tr><tr><td><strong>③ 日期是全样本最早的</strong></td><td><strong>2025-04-04</strong>，比其余 120 篇早一年多</td></tr></tbody></table></div>
+<p><strong>读法</strong>：无限流吧不是论战吧（是网文流派吧，6.3 万人），但<strong>有人在这里用 AI 生成了一份「康托尔绝对无限」的世界观设定</strong>。这说明：<strong>ℵ₀ 词汇已经溢出论战圈，进入了普通网文创作圈，而且是以 AI 生成的形式溢出的。</strong></p>
+<p><strong>产 ℵ₀</strong>：⚠ 借用（1 篇，且疑似 AI 生成）。<br><strong>与汪吧关系</strong>：无直接关系，属于<strong>词汇外溢的终点</strong>。</p>
+</div></section>
+<section class="section" id="eco-3"><div class="section-head"><h2>二、圈层结构</h2></div><div class="prose"><h4 class="md-h md-h4">2.1 五层分工</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>层</th><th>吧</th><th>人数</th><th>在干什么</th><th>产 ℵ₀</th></tr></thead><tbody><tr><td><strong>L1 生产层</strong></td><td>汪峰在、终极光辉论战</td><td>30.2W / 162</td><td>造体系、定标准、写序数图</td><td>✅</td></tr><tr><td><strong>L2 运营层</strong></td><td>二次元相关论战、论战</td><td>1.7W / 1.2W</td><td>复制标准、办赛季、发公告</td><td>✅</td></tr><tr><td><strong>L3 消费层</strong></td><td>影视科幻生物斗兽、二次元手游战力对比、原神战力对比、战力、客观、无限流</td><td>5.5W / 7502 / 9163 / 572 / 1149 / 6.3W</td><td>用现成档位给作品定级</td><td>⚠</td></tr><tr><td><strong>L4 邻接层</strong></td><td>斗兽、论武、深蓝鲸</td><td>2816 / 178 / 17</td><td>玩别的（生物/武术/小圈子）</td><td>❌</td></tr></tbody></table></div>
+<h4 class="md-h md-h4">2.2 生产层的两个核心不是「主从」，是「分工」</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>维度</th><th>汪峰在</th><th>终极光辉论战</th></tr></thead><tbody><tr><td>人口</td><td>30.2W</td><td>162（<strong>1/1864</strong>）</td></tr><tr><td>帖子</td><td>2.4W</td><td>1091（<strong>1/22</strong>）</td></tr><tr><td>建吧</td><td>2013.06.02</td><td>2026.07.28</td></tr><tr><td>定位</td><td><strong>体系源头 + 人口中心</strong></td><td><strong>技术纵深 + 标准实验室</strong></td></tr><tr><td>最强技术产出</td><td><code>11178664636</code> 第2楼那张「序数对应表」</td><td><code>10958177908</code> 那张 60+ 序数的完整图</td></tr><tr><td>最强自我批评</td><td>「汪吧的无限是自创的」<code>11170560144</code> 第2楼</td><td>「论战里超指作品一般不考虑不动点和不良定义」<code>10958177908</code></td></tr></tbody></table></div>
+<p><strong>关键</strong>：<strong>这两个吧的最强技术产出都出自同一个人</strong>（乔修亚），而<strong>他把粗活发在汪吧、细活发在自己吧</strong>：</p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>发在哪</th><th>内容</th><th>性质</th></tr></thead><tbody><tr><td>汪峰在 <code>11172314558</code></td><td>来讲一下论战里的康威链式写法</td><td><strong>科普 + 批评</strong>（面向大众）</td></tr><tr><td>汪峰在 <code>11207747447</code></td><td>来说一下我认为的论战里的四种无条件大于的量级划分</td><td><strong>框架</strong>（面向大众）</td></tr><tr><td>汪峰在 <code>11191320216</code></td><td>超无限盒子和多层无限盒子哪个强</td><td><strong>一句话定序</strong>（回答提问）</td></tr><tr><td>终极光辉 <code>10958177908</code></td><td>补充一下更完整的超指数塔序数图</td><td><strong>硬核序数图</strong>（面向同行）</td></tr><tr><td>终极光辉 <code>11156604636</code></td><td>发一下无限盒子描述含金量的梯队标准</td><td><strong>自定标准</strong>（在自己吧立法）</td></tr></tbody></table></div>
+<blockquote class="md-quote"><p><strong>一句话</strong>：<strong>汪吧是广场，终极光辉是书房。同一个人在广场讲常识，在书房写论文。</strong></p></blockquote>
+<h4 class="md-h md-h4">2.3 运营层：一场赛季，两个吧，一个人</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>帖子</th><th>吧</th><th>日期</th></tr></thead><tbody><tr><td><code>11174628543</code> S1赛季【无限盒子】<strong>第一批</strong></td><td>汪峰在</td><td>11-07</td></tr><tr><td><code>11179444416</code> S1赛季【无限盒子】 第二批（<strong>论战一周</strong>）</td><td>二次元相关论战</td><td>11-09</td></tr><tr><td><code>11197237305</code> S1赛季第二批，相关疑问1</td><td>汪峰在</td><td>11-15</td></tr><tr><td><code>11198003207</code> S1赛季第二批，相关疑问2</td><td>汪峰在</td><td>11-15</td></tr><tr><td><code>11202913249</code> S1赛季第二批，过审系列+角色</td><td>汪峰在</td><td>11-17</td></tr></tbody></table></div>
+<p><strong>全部出自 <code>路过の沙耶香</code> 一人</strong>（汪吧 4 篇 + 二论吧 1 篇）。</p>
+<p><strong>赛季的实质</strong>：<code>11174628543</code> 逐字——</p>
+<blockquote class="md-quote"><p>本次论战好处:被赛季定义的无限盒子，一律视为不动点，谁扒谁以后就是串，默认对方是地球online4000甲选手。</p></blockquote>
+<p><strong>翻译</strong>：<strong>「被我定过的角色，以后不许再扒」</strong>。这是一条<strong>冻结争议</strong>的规则，不是一条<strong>求真</strong>的规则。</p>
+<p>更狠的是 <code>11202913249</code> 的第 ⑩ 条：</p>
+<blockquote class="md-quote"><p>⑩没被赛季过审的无限盒子~有信息差的无限盒子及以上量级（无限次方无限盒子~超指数塔）全部视为【高阶多元】；有什么超高量级，等审批过后再说。<br>⑪不受⑩规则的有:无补丁就上论外、蓝白社。其余都给我去高阶多元呆着；</p></blockquote>
+<p><strong>这是全档案里唯一一次「行政性降级」</strong>：<strong>没被本季审过的，一律降到「高阶多元」。</strong> 一个帖子能把整个圈子的角色往下压一档，<strong>这就是「标准=定价权」的最直接证据</strong>（见 §5）。</p>
+<h4 class="md-h md-h4">2.4 消费层：6 个吧，规模最大与最小差 110 倍，行为一致</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>吧</th><th>人数</th><th>行为</th><th>证据</th></tr></thead><tbody><tr><td>无限流</td><td>6.3W</td><td>用 AI 生成「康托尔绝对无限」世界观</td><td><code>9622656380</code></td></tr><tr><td>影视科幻生物斗兽</td><td>5.5W</td><td>问「超指/论外/论天是什么」</td><td><code>11198463197</code></td></tr><tr><td>原神战力对比</td><td>9163</td><td>炫耀「在汪吧赢过」</td><td><code>10510128405</code></td></tr><tr><td>二次元手游战力对比</td><td>7502</td><td>收集「各吧茧的量级」</td><td><code>11248534172</code></td></tr><tr><td>客观</td><td>1149</td><td>「我到现在都没搞明白」</td><td><code>10483040767</code></td></tr><tr><td>战力</td><td>572</td><td>「问一下祂的量级如何」</td><td><code>10749075106</code></td></tr></tbody></table></div>
+<p><strong>共同点</strong>：<strong>都在用汪吧的档位名，没有一家自己造档位。</strong> 出现过的外来档位词全部来自汪吧：无限盒子、超指数塔、论外三线、论天、评定组。</p>
+<h4 class="md-h md-h4">2.5 邻接层：三个不玩盒子的吧</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>吧</th><th>人数</th><th>帖子</th><th>ℵ₀ 内容</th><th>说明</th></tr></thead><tbody><tr><td>斗兽</td><td>2816</td><td>31.8W</td><td><strong>0</strong></td><td>帖/人 = 113，少数人高频</td></tr><tr><td>论武</td><td>178</td><td>9498</td><td><strong>0</strong></td><td>帖/人 = 53，同上</td></tr><tr><td>深蓝鲸</td><td>17</td><td>208</td><td><strong>0</strong></td><td>帖/人 = 12；<strong>但吧主在汪吧发帖</strong></td></tr></tbody></table></div>
+<blockquote class="md-quote"><p><strong>这一层是本任务最重要的发现</strong>：<strong>「论战吧」这个标签是失真的。</strong><br>斗兽吧 31.8 万帖、论武吧 9498 帖，<strong>一篇 ℵ₀ 内容都没有</strong>。<br>它们也叫「论战」，但按吧名推断玩的是<strong>生物斗兽 / 武术论武</strong>（⚠ 推断，无原文），与序数体系无交集——<strong>这一点由「0 篇 ℵ₀ 内容」实测支持</strong>。<br><strong>「论战圈」不是一个圈，是至少两个不相交的圈，共用了一个名字。</strong></p></blockquote>
+</div></section>
+<section class="section" id="eco-4"><div class="section-head"><h2>三、人物流动：同一个人，不同的吧，不同的口径</h2></div><div class="prose"><h4 class="md-h md-h4">3.1 跨吧名单（实测，按跨吧数排序）</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>人物</th><th>汪峰在</th><th>终极光辉论战</th><th>二次元相关论战</th><th>身份</th></tr></thead><tbody><tr><td><strong>伟大存在-乔修亚</strong></td><td><strong>11 篇</strong></td><td><strong>4 篇</strong></td><td>—</td><td>终极光辉论战吧吧主、知名人士、天津</td></tr><tr><td><strong>路过の沙耶香</strong></td><td><strong>4 篇</strong></td><td>—</td><td><strong>1 篇</strong></td><td>核心吧友（二论吧显示「爆墙」）、广东</td></tr><tr><td><strong>圆城塔ᅟᅠ</strong></td><td><strong>2 篇</strong></td><td><strong>1 篇</strong>（回复）</td><td>—</td><td>知名人士、广西</td></tr><tr><td>超级无敌至尊奶龙皇帝</td><td>1 篇</td><td>—</td><td>—</td><td><strong>深蓝鲸吧吧主</strong>、意见领袖、韩国</td></tr><tr><td>xfgcc</td><td>—</td><td>2 篇</td><td>—</td><td>活跃吧友、浙江</td></tr><tr><td>随心无欲 / 蓝牧_LANMU / 馆长兼主管 / 一个想念困猫的人 等</td><td>全部集中在汪吧</td><td>—</td><td>—</td><td>未检出跨吧</td></tr></tbody></table></div>
+<p><strong>统计：实测检出跨吧活跃者 5 人，其中 3 人是吧主级。</strong></p>
+<h4 class="md-h md-h4">3.2 乔修亚：一个人，两个身份，两套写法</h4>
+<p><strong>在汪峰在（11 篇，全部为楼主）</strong>：</p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>tid</th><th>标题</th><th>日期</th></tr></thead><tbody><tr><td><code>10958177908</code></td><td>补充一下更完整的超指数塔序数图</td><td>08-20</td></tr><tr><td><code>11159432357</code></td><td>阿列夫零量级怎么论的？</td><td>11-02</td></tr><tr><td><code>11172314558</code></td><td>来讲一下论战里的康威链式写法</td><td>11-06</td></tr><tr><td><code>11182270156</code></td><td>纯解答帖，求问漫威「单体宇宙」是怎么叠上无限盒往上的？</td><td>11-10</td></tr><tr><td><code>11187839865</code></td><td>#天下第一武道会#荒天帝VS圆神</td><td>—</td></tr><tr><td><code>11191320216</code></td><td>超无限盒子和多层无限盒子哪个强</td><td>11-13</td></tr><tr><td><code>11207747447</code></td><td>来说一下我认为的论战里的四种无条件大于的量级划分</td><td>11-18</td></tr><tr><td><code>11227733729</code></td><td>部分作品在全作品战力评鉴所的量级</td><td>11-25</td></tr><tr><td><code>11229122959</code></td><td>来发一下全作品战力评鉴所对部分国漫角色的评定</td><td>11-25</td></tr><tr><td><code>11254126382</code></td><td>含金量对比，荒天帝高阶无限指数塔VS奥系论外三线</td><td>12-03</td></tr><tr><td><code>11256361400</code></td><td>dc现在到底是无限次方盒子还是高阶无限层盒子</td><td>—</td></tr></tbody></table></div>
+<p><strong>在终极光辉论战（4 篇，全部为楼主）</strong>：</p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>tid</th><th>标题</th><th>日期</th></tr></thead><tbody><tr><td><code>10977893100</code></td><td>最新国漫战力前八名</td><td>08-28</td></tr><tr><td><code>11034541402</code></td><td>部分高战力作品在最严格标准下的量级</td><td>09-19</td></tr><tr><td><code>11156604636</code></td><td>发一下无限盒子描述含金量的梯队标准</td><td>11-01</td></tr><tr><td><code>11217531527</code></td><td>论外作品数量</td><td>11-22（回复）</td></tr></tbody></table></div>
+<h4 class="md-h md-h4">3.3 ⭐ 口径变化的直接证据：同一个人，同一件事，两种说法</h4>
+<p><strong>证据 A · 「最严格标准」只在书房里说</strong></p>
+<p>在<strong>终极光辉论战</strong>（<code>11034541402</code>，09-19）：</p>
+<blockquote class="md-quote"><p>注意，我这里说的是<strong>最严格的标准</strong>，不计入任何手操，不计入时间循环，时间流速差，也不计入访谈等等<br>蓝白社系列：蓝白凡人＞BHO超指数塔 / 漫威漫画：无限层无限盒子 / 遮天三部曲：超无限盒子</p></blockquote>
+<p>在<strong>汪峰在</strong>（<code>11227733729</code>，11-25）：</p>
+<blockquote class="md-quote"><p>这个网站的规模其实已经比较大了，这个网站的标准的话<strong>比汪吧宽松一些</strong>，但是比B站要严格……注意这个我只是发一下而已，<strong>并不代表我自己的个人认法</strong>。</p></blockquote>
+<p><strong>同一个人的两套标准</strong>：在自己吧用「最严格标准」，在汪吧转述时<strong>先声明「不代表我个人认法」</strong>。</p>
+<p><strong>证据 B · 同一部作品，两个量级</strong></p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>作品</th><th>在终极光辉（<code>11034541402</code>，最严格标准）</th><th>在汪峰在（<code>11227733729</code>，评鉴所口径）</th></tr></thead><tbody><tr><td>漫威漫画</td><td><strong>无限层无限盒子</strong></td><td><strong>超指数塔 FSO</strong></td></tr><tr><td>遮天三部曲</td><td><strong>超无限盒子</strong></td><td><strong>超指数塔</strong></td></tr><tr><td>蓝白社</td><td><strong>蓝白凡人＞BHO 超指数塔</strong></td><td><strong>论外三线（Ord＞阿列夫不动点）</strong></td></tr></tbody></table></div>
+<p><strong>「无限层无限盒子」→「超指数塔」是往上跳了一整条线；「超指数塔」→「论外三线」是跳过了 ℵ₀ 到 ℵ₁ 的门槛。</strong></p>
+<p><strong>证据 C · 同一件事，两种立场</strong></p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>场合</th><th>原话</th><th>立场</th></tr></thead><tbody><tr><td>汪吧 <code>11172314558</code></td><td>「这个写法本质上和名词论外一样，跟你直接写阿列夫1没有区别，甚至我认为这种写法的含金量还不如很多名词论外」</td><td><strong>批评浮夸</strong></td></tr><tr><td>汪吧 <code>11207747447</code></td><td>「自创标准是不需要构造的，允许强行包含超越数学概念上二线巅峰」</td><td><strong>承认浮夸有效</strong>（在自创标准下）</td></tr><tr><td>自己吧 <code>11156604636</code></td><td>「T4梯队：就是需要靠脑补的无限盒子……这种其实含金量是不达标的，正常标准下认不了的，<strong>不过放在B站这种算很正常的</strong>」</td><td><strong>给浮夸分级</strong></td></tr></tbody></table></div>
+<p><strong>这三句不矛盾，它们分属三套标准</strong>：汪吧标准（严）、自创标准（宽）、B 站标准（最宽）。<strong>同一个人随身携带三把尺子，看场合换。</strong></p>
+<h4 class="md-h md-h4">3.4 路过の沙耶香：一个人运营两个吧的同一场活动</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>tid</th><th>吧</th><th>标题</th><th>日期</th></tr></thead><tbody><tr><td><code>11174628543</code></td><td>汪峰在</td><td>论战圈S1赛季【无限盒子】<strong>第一批</strong></td><td>11-07</td></tr><tr><td><code>11179444416</code></td><td><strong>二次元相关论战</strong></td><td>论战圈S1赛季【无限盒子】 第二批（论战一周）</td><td>11-09</td></tr><tr><td><code>11197237305</code></td><td>汪峰在</td><td>论战圈S1赛季【无限盒子】第二批，相关疑问1</td><td>11-15</td></tr><tr><td><code>11198003207</code></td><td>汪峰在</td><td>论战圈S1赛季【无限盒子】第二批，相关疑问2</td><td>11-15</td></tr><tr><td><code>11202913249</code></td><td>汪峰在</td><td>论战圈S1赛季【无限盒子】第二批，过审系列+角色</td><td>11-17</td></tr></tbody></table></div>
+<p><strong>⚠ 注意日期</strong>：11-07 在汪吧发第一批 → <strong>11-09 在二论吧发第二批</strong> → 11-15 回汪吧发疑问 1、2 → 11-17 在汪吧发过审名单。</p>
+<p><strong>这是「一人两吧轮转」的完整轨迹</strong>：先在 A 吧开赛，两天后去 B 吧开下一批，再回 A 吧收尾。</p>
+<p><strong>同一个人在两吧的等级不一样</strong>：</p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>吧</th><th>显示头衔</th></tr></thead><tbody><tr><td>汪峰在</td><td><strong>核心吧友</strong></td></tr><tr><td>二次元相关论战</td><td><strong>爆墙</strong>（该吧自有的等级名）</td></tr></tbody></table></div>
+<p><strong>「核心吧友」是百度通用等级，「爆墙」是二论吧自定的等级名</strong>——说明二论吧有自己的等级体系，<strong>是一个独立运营的吧，不是汪吧的分部</strong>。</p>
+<h4 class="md-h md-h4">3.5 圆城塔：在书房里回帖，在广场上嘲讽</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>tid</th><th>吧</th><th>内容</th><th>性质</th></tr></thead><tbody><tr><td><code>10977893100</code></td><td>终极光辉论战</td><td>「岩森升级论外二线了」</td><td><strong>回帖补充</strong>（技术）</td></tr><tr><td><code>11178682134</code></td><td>汪峰在</td><td>「如何评价奥系的手操上阿列夫不动点的叠法🤣」</td><td><strong>开帖嘲讽</strong></td></tr><tr><td><code>11207631533</code></td><td>汪峰在</td><td>「来按照奥系的论外二线叠法给p(ω)升级一下」</td><td><strong>开帖力迫论证</strong></td></tr></tbody></table></div>
+<p><strong>同一个人，在同一周内（11-08 与 11-18），既写了一篇标准的力迫法论证，又写了一篇带🤣的嘲讽帖。</strong></p>
+<h4 class="md-h md-h4">3.6 结论：量级没有跨吧统一值</h4>
+<p><strong>三条独立证据</strong>：</p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>#</th><th>证据</th><th>说明</th></tr></thead><tbody><tr><td>1</td><td><code>11248534172</code> 崩三「茧」七吧七个数：地表 / 爆星~结构 / 地表~标星 / 弱星~强星 / 标星 / 强爆星 / <strong>无限盒子</strong></td><td><strong>同一个角色，最大最小差一整条盒子线</strong></td></tr><tr><td>2</td><td>乔修亚同一部作品两吧两个量级（漫威：无限层无限盒子 vs 超指数塔；蓝白社：超无限塔 vs 论外三线）</td><td><strong>同一个人，换个吧就换个答案</strong></td></tr><tr><td>3</td><td><code>11227733729</code> 自述「这个网站的标准比汪吧宽松一些」+ <code>11156604636</code> 自述「放在B站这种算很正常的」</td><td><strong>标准至少三档：汪吧 / 评鉴所 / B站</strong></td></tr></tbody></table></div>
+<blockquote class="md-quote"><p><strong>结论：所谓「量级」，不是角色的属性，是「哪个吧、按谁的标准、在哪一年」的函数。</strong><br>同一个人跨吧发言时，<strong>口径会跟着吧变</strong>——这不是不诚实，这是<strong>没有统一标准时的必然行为</strong>。</p></blockquote>
+</div></section>
+<section class="section" id="eco-5"><div class="section-head"><h2>四、吧际摩擦</h2></div><div class="prose"><h4 class="md-h md-h4">4.1 原话总表</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>#</th><th>原话（逐字）</th><th>出处</th><th>说话人</th><th>指向</th></tr></thead><tbody><tr><td>1</td><td>「你去客观吧或者b站问，奥这边两年前就和狗吧切割了，奥系论三是客观吧特供，<strong>跨吧执法</strong>真的有些闹麻了我觉得」</td><td><code>11191030450</code> 第2楼（11-12 江西）</td><td>五仁剑（知名人士）</td><td>客观吧 / B站</td></tr><tr><td>2</td><td>「<strong>切割之后还要跳脸狗吧</strong>也是绝了」</td><td><code>11191030450</code> 楼中楼（11-12 广东）</td><td>😋🤓🖕🤪（核心吧友，深圳展华国际部吧吧主）</td><td>奥系</td></tr><tr><td>3</td><td>「别笑，<strong>狗吧跳脸隔壁的情况也不少</strong>，这两边人结下的梁子算时间都有两年了」</td><td><code>11191030450</code> 楼中楼（11-12 江西）</td><td>五仁剑</td><td>双向</td></tr><tr><td>4</td><td>「<strong>狗吧自己日常不也经常跳脸隔壁吗</strong>，前段时间评定组委托人搞评定，把奥王都黑到爆星了」</td><td><code>11191030450</code> 楼中楼（11-13 江苏）</td><td>氪皑聂‮‮♡～喵‭‭（人气楷模）</td><td>汪吧自身</td></tr><tr><td>5</td><td>「首先根据<strong>客观吧黄牌民科大神</strong>的言论，我们奥特宇宙作为虚拟作品其中的ZFC是可以证明不可达基数的」</td><td><code>11207047590</code> 楼主（11-18 山东）</td><td>环清韩馀0hJ3b9（铁杆吧友）</td><td>客观吧</td></tr><tr><td>6</td><td>「<strong>隔壁的扒皮</strong>未免有点无力 …… 这帮人为什么只敢<strong>缩自己犬窝里扒皮</strong>呢？是因为<strong>在汪吧被我和恶堕爆杀</strong>……气急败坏不敢应战吗」</td><td><code>10510128405</code> 楼主（02-24 吉林，原神战力对比吧）</td><td>熬夜掉发还猝死（普通魔神）</td><td>汪吧</td></tr><tr><td>7</td><td>「在汪吧打不过我和恶堕，在B站打不过晓雾，唉，哭也中」</td><td><code>10510128405</code> 第2楼</td><td>同上</td><td>汪吧 + B站</td></tr><tr><td>8</td><td>「现在<strong>B站的奇点小鬼</strong>连升级都懒得升了，直接口一张，论外三线😋」</td><td><code>10387022959</code> 楼主（01-11 湖北，影视科幻生物斗兽吧）</td><td>赛普朋克的V（大河断流）</td><td>B站</td></tr><tr><td>9</td><td>「视频就一张图片，啥证据都没有，说三线就三线。<strong>奇点小鬼能不能4000+</strong>」</td><td><code>10387022959</code> 第2楼</td><td>同上</td><td>B站</td></tr><tr><td>10</td><td>「<strong>奥系论三是客观吧特供</strong>」</td><td><code>11191030450</code> 第2楼</td><td>五仁剑</td><td>定性：客观吧给奥系开了特例</td></tr></tbody></table></div>
+<h4 class="md-h md-h4">4.2 三条战线</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>战线</th><th>甲方</th><th>乙方</th><th>核心指控</th><th>原话</th></tr></thead><tbody><tr><td><strong>战线一</strong></td><td>汪吧</td><td><strong>客观吧</strong></td><td>「民科」「跨吧执法」</td><td>「客观吧黄牌民科大神」（#5）；「奥系论三是客观吧特供，跨吧执法真的有些闹麻了」（#1）</td></tr><tr><td><strong>战线二</strong></td><td>汪吧</td><td><strong>奥系（奥蜜）</strong></td><td>「切割了还来跳脸」</td><td>「奥这边两年前就和狗吧切割了」（#1）；「切割之后还要跳脸狗吧也是绝了」（#2）</td></tr><tr><td><strong>战线三</strong></td><td>汪吧 / 客观吧</td><td><strong>B站</strong></td><td>「小鬼」「没证据」</td><td>「B站的奇点小鬼……说三线就三线」（#8/#9）；「在B站打不过晓雾」（#7）</td></tr></tbody></table></div>
+<h4 class="md-h md-h4">4.3 三个必须指出的不对称</h4>
+<p><strong>① 「切割」是双向的，但双方都说是对方先跳脸</strong></p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>说法</th><th>原话</th></tr></thead><tbody><tr><td>奥系视角</td><td>「奥这边<strong>两年前</strong>就和狗吧<strong>切割</strong>了」</td></tr><tr><td>汪吧视角</td><td>「<strong>切割之后还要跳脸</strong>狗吧也是绝了」</td></tr><tr><td>中立视角</td><td>「狗吧<strong>跳脸隔壁</strong>的情况也不少，这两边人结下的梁子算时间都有<strong>两年</strong>了」</td></tr></tbody></table></div>
+<p><strong>「两年」这个时间点在两边说法里一致</strong>——说明<strong>确实存在一场两年前的冲突</strong>，但<strong>谁先动手，双方记录相反</strong>。</p>
+<p><strong>② 「跨吧执法」是单方面指控，被指控方没有记录</strong></p>
+<p>「跨吧执法」只出现在汪吧一侧的抱怨里（#1），而<strong>客观吧那 2 篇帖里一个字都没提汪吧</strong>。</p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>吧</th><th>提到对方的次数</th></tr></thead><tbody><tr><td>汪峰在（97 篇）</td><td>提到「客观吧」<strong>3 次</strong>（<code>11191030450</code>×1、<code>11207047590</code>×1、<code>11191030450</code> 楼中楼×1）</td></tr><tr><td>客观（2 篇）</td><td>提到「汪吧」<strong>0 次</strong></td></tr><tr><td>原神战力对比（1 篇）</td><td>提到「汪吧」<strong>2 次</strong></td></tr></tbody></table></div>
+<p><strong>读法</strong>：<strong>汪吧在讨论客观吧，客观吧不讨论汪吧。</strong> 这不是对等摩擦，是<strong>单向凝视</strong>——一个人口 30 万吧在持续议论一个人口 1149 的吧。</p>
+<p><strong>③ 最狠的一句其实是对内的</strong></p>
+<p>#4 那句「<strong>狗吧自己日常不也经常跳脸隔壁吗</strong>，前段时间评定组委托人搞评定，把奥王都黑到爆星了」——</p>
+<p><strong>说话人是汪吧自己人（人气楷模），指责的也是汪吧自己</strong>。这句话把「跳脸」从「我们对他们」变成了「我们都这样」。</p>
+<h4 class="md-h md-h4">4.4 「跳脸」「切割」「跨吧执法」三个词的实际含义</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>词</th><th>字面</th><th>圈内实际含义</th><th>证据</th></tr></thead><tbody><tr><td><strong>跳脸</strong></td><td>跑到别人地盘挑衅</td><td><strong>去对方吧发帖贬低对方作品</strong>，或在第三方场合（B站、其他吧）单方面宣布对方量级</td><td>「切割之后还要跳脸狗吧」「狗吧跳脸隔壁」</td></tr><tr><td><strong>切割</strong></td><td>断绝关系</td><td><strong>宣布「我们不再认你们的评定」</strong>，但不禁止人员流动</td><td>「奥这边两年前就和狗吧切割了」——但奥系仍在汪吧发帖</td></tr><tr><td><strong>跨吧执法</strong></td><td>越界管辖</td><td><strong>用 A 吧的标准去否定 B 吧的结论</strong></td><td>「奥系论三是客观吧特供，跨吧执法真的有些闹麻了」</td></tr></tbody></table></div>
+<p><strong>⚠ 三个词都指向同一件事：标准不统一，但没人承认自己不统一。</strong></p>
+<blockquote class="md-quote"><p>「切割」= 我不认你的标准；「跳脸」= 你跑到我这儿用你的标准；「跨吧执法」= 你拿你的标准判我的人。<br><strong>三句话说的是同一个结构性问题：没有仲裁机构，所以每一次跨吧比较都是一次主权争议。</strong></p></blockquote>
+</div></section>
+<section class="section" id="eco-6"><div class="section-head"><h2>五、为什么会有这么多吧</h2></div><div class="prose"><h4 class="md-h md-h4">5.1 三个成因（按证据强度排序）</h4>
+<h5 class="md-h md-h5">成因一 · 建吧门槛极低（<strong>证据最硬</strong>）</h5>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>事实</th><th>数据</th></tr></thead><tbody><tr><td>终极光辉论战吧建吧</td><td><strong>2026.07.28</strong></td></tr><tr><td>距今</td><td><strong>4 个月</strong></td></tr><tr><td>帖子数</td><td><strong>1091</strong></td></tr><tr><td>平均</td><td><strong>约 9 帖/天</strong></td></tr><tr><td>关注</td><td>162</td></tr></tbody></table></div>
+<p><strong>4 个月、162 人、1091 帖，就形成了一个有吧主、有吧规、有自定标准（T0–T4 含金量梯队）、有技术产出（60+ 序数图）的完整社区。</strong></p>
+<p><strong>对比</strong>：汪吧用了 <strong>13 年</strong>才到 2.4 万帖（2.4W ÷ 4748 天 ≈ <strong>5.1 帖/天</strong>）。终极光辉 <strong>130 天</strong>（2026.07.28 → 2026.12.05）就到 1091 帖（1091 ÷ 130 ≈ <strong>8.4 帖/天</strong>）——<strong>发帖速度约为汪吧的 1.7 倍</strong>。</p>
+<blockquote class="md-quote"><p><strong>结论：在这个圈子里，开一个吧的成本约等于零，而开一个吧的收益（定价权）极高。</strong></p></blockquote>
+<h5 class="md-h md-h5">成因二 · 标准 = 定价权（<strong>证据最直接</strong>）</h5>
+<p><strong><code>11202913249</code> 第 ⑩ ⑪ 条是最直接的证据</strong>：</p>
+<blockquote class="md-quote"><p>⑩没被赛季过审的无限盒子~有信息差的无限盒子及以上量级（无限次方无限盒子~超指数塔）<strong>全部视为【高阶多元】</strong>；有什么超高量级，等审批过后再说。真有那么高的量级，不差暂时呆在高阶多元；如若赛季贴断更，没被审批过的角色<strong>自行恢复规则前量级</strong>；<br>⑪<strong>不受⑩规则的有:无补丁就上论外、蓝白社</strong>。其余都给我去高阶多元呆着；</p></blockquote>
+<p><strong>这一条做了三件事</strong>：</p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>#</th><th>做了什么</th><th>意味着什么</th></tr></thead><tbody><tr><td>1</td><td>没被本季审过的角色，<strong>一律降到高阶多元</strong></td><td><strong>一个帖子能把整个圈子的角色往下压一档</strong></td></tr><tr><td>2</td><td>给了两个豁免名单（「无补丁就上论外」「蓝白社」）</td><td><strong>标准可以开特例，且特例由发帖人定</strong></td></tr><tr><td>3</td><td>「如若赛季贴断更，没被审批过的角色自行恢复规则前量级」</td><td><strong>连「标准失效」都是发帖人说了算</strong></td></tr></tbody></table></div>
+<p><strong>配套的还有「免审」机制</strong>（<code>11174628543</code>）：</p>
+<blockquote class="md-quote"><p>以下老牌角色<strong>免审</strong>，直接定为无限盒子（区间:无限盒子、超无限盒子、可数层无限盒子）。<br>本次论战好处:被赛季定义的无限盒子，<strong>一律视为不动点，谁扒谁以后就是串</strong></p></blockquote>
+<p><strong>「谁扒谁以后就是串」</strong>——把「反驳」本身定为违规。<strong>这已经不是标准，是立法。</strong></p>
+<h5 class="md-h md-h5">成因三 · 分流需求（<strong>证据中等</strong>）</h5>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>现象</th><th>证据</th><th>推断</th></tr></thead><tbody><tr><td>一个吧装不下所有人</td><td>汪吧 30.2W 关注，但<strong>只有 2.4W 帖</strong>（帖/人 = 0.079）</td><td><strong>绝大多数人只看不发</strong></td></tr><tr><td>小吧反而帖/人高</td><td>斗兽 112.9、论武 53.4、原神 71.7、二次元手游 64.6</td><td><strong>小吧是「高频少数人」的聚集地</strong>（终极光辉 6.7 是例外，人少帖少）</td></tr><tr><td>有人同时运营两吧</td><td>路过の沙耶香（汪吧+二论吧）</td><td><strong>不是分流，是扩张</strong></td></tr></tbody></table></div>
+<p><strong>⚠ 这里要诚实</strong>：「分流需求」这个说法<strong>证据不够硬</strong>。真正能证明的是：</p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>能证明的</th><th>不能证明的</th></tr></thead><tbody><tr><td>小吧的帖/人比汪吧高 2–3 个数量级（53–113 vs 0.079）</td><td>「人们是因为不满意大吧才去小吧」——<strong>没有任何一篇帖子这么说</strong></td></tr><tr><td>有人在多个吧同时发帖</td><td>「这是分流」——<strong>也可能只是同一批人到处发</strong></td></tr></tbody></table></div>
+<blockquote class="md-quote"><p><strong>所以本文件只承认前两个成因。第三个「分流需求」标记为「有现象、无自述证据」。</strong></p></blockquote>
+<h4 class="md-h md-h4">5.2 一个反例：为什么有些吧开不起来</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>吧</th><th>建吧</th><th>关注</th><th>帖子</th><th>状况</th></tr></thead><tbody><tr><td>深蓝鲸</td><td>未测</td><td><strong>17</strong></td><td>208</td><td>极小，<strong>吧主跑去汪吧发帖</strong></td></tr><tr><td>论武</td><td>未测</td><td><strong>178</strong></td><td>9498</td><td>小而稳，<strong>不玩盒子</strong></td></tr><tr><td>战力</td><td>2014.01.28</td><td>572</td><td>4599</td><td>建了 12 年，<strong>仍是 572 人</strong></td></tr></tbody></table></div>
+<p><strong>战力吧建吧 12 年只有 572 人、4599 帖（约 1 帖/天）</strong>——它证明：<strong>开吧门槛低，但「开起来」不等于「能长起来」。</strong></p>
+<p><strong>决定能否长大的不是「开得早」，是「有没有独占的内容」</strong>：</p>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>吧</th><th>独占内容</th><th>结果</th></tr></thead><tbody><tr><td>终极光辉论战</td><td>吧主的序数图与「含金量梯队」</td><td>4 个月 1091 帖</td></tr><tr><td>汪峰在</td><td>体系源头 + 评定组 + 赛季</td><td>13 年 2.4W 帖</td></tr><tr><td>战力</td><td><strong>无</strong>（吧简介是自嘲发癫）</td><td>12 年 4599 帖</td></tr><tr><td>深蓝鲸</td><td><strong>无</strong></td><td>17 人</td></tr></tbody></table></div>
+<blockquote class="md-quote"><p><strong>结论：低门槛解释「为什么这么多吧」，独占内容解释「为什么只有少数几个活着」。</strong></p></blockquote>
+</div></section>
+<section class="section" id="eco-7"><div class="section-head"><h2>六、一张图</h2></div><div class="prose"><h4 class="md-h md-h4">6.1 结构图（文字版）</h4>
+<div class="fig"><pre class="fig-pre"><code>                          论战圈（名字共用，游戏不同）
+                                    │
+        ┌───────────────────────────┴───────────────────────────┐
+        │                                                       │
+   【玩盒子的一圈】                                        【不玩盒子的一圈】
+        │                                                       │
+   ┌────┴────┐                                            ┌─────┼─────┐
+   │         │                                            │     │     │
+ L1生产    L2运营                                      斗兽   论武  深蓝鲸
+   │         │                                         2816人  178人  17人
+   │         │                                         31.8W帖 9498帖 208帖
+ 汪峰在  二次元相关论战                                        │
+30.2W人   1.7W人                                          深蓝鲸吧主
+2.4W帖    88W帖                                            ↓ 跑去汪吧发帖
+   │         │
+   │         └──→ 路过の沙耶香（同一人）──┐
+   │                                      │
+   └──→ 同名「S1赛季」两吧同时办 ←───────┘
+   │
+   ├──→ 终极光辉论战（162人/1091帖/4个月）
+   │         └─ 吧主乔修亚：在自己吧发细活，在汪吧发粗活
+   │
+   └──→ 【对立/摩擦】客观吧（1149人/7333帖/2004建）
+              ↑ 汪吧称其「民科吧」
+              但客观吧比汪吧早建 9 年，且从不提汪吧
+
+   L3消费层（6个吧，都用汪吧词，都不造词）：
+     无限流6.3W · 影视科幻生物斗兽5.5W · 原神战力对比9163
+     二次元手游战力对比7502 · 客观1149 · 战力572
+                    │
+                    └──→ 共同行为：问「这是什么量级」
+                          （问完就走，不参与建体系）</code></pre></div>
+<h4 class="md-h md-h4">6.2 流量与产出的倒挂（表格版）</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>吧</th><th>关注</th><th>帖子</th><th>帖/人</th><th>产 ℵ₀</th><th>每万帖的 ℵ₀ 篇数</th></tr></thead><tbody><tr><td>汪峰在</td><td>30.2W</td><td>2.4W</td><td><strong>0.079</strong></td><td>✅ 高</td><td>— （本样本 97 篇全来自此吧，非全量）</td></tr><tr><td>二次元相关论战</td><td>1.7W</td><td>88W</td><td>51.8</td><td>✅</td><td>—</td></tr><tr><td>影视科幻生物斗兽</td><td>5.5W</td><td>189.7W</td><td>34.5</td><td>⚠ 借用</td><td>—</td></tr><tr><td>无限流</td><td>6.3W</td><td>177W</td><td>28.1</td><td>⚠ 借用</td><td>—</td></tr><tr><td>二次元手游战力对比</td><td>7502</td><td>48.5W</td><td>64.6</td><td>⚠ 借用</td><td>—</td></tr><tr><td>原神战力对比</td><td>9163</td><td>65.7W</td><td>71.7</td><td>⚠ 借用</td><td>—</td></tr><tr><td>斗兽</td><td>2816</td><td>31.8W</td><td><strong>113.0</strong></td><td>❌</td><td>0</td></tr><tr><td>论战</td><td>1.2W</td><td>8.9W</td><td>7.4</td><td>✅</td><td>—</td></tr><tr><td>论武</td><td>178</td><td>9498</td><td><strong>53.4</strong></td><td>❌</td><td>0</td></tr><tr><td>战力</td><td>572</td><td>4599</td><td>8.0</td><td>⚠</td><td>—</td></tr><tr><td>客观</td><td>1149</td><td>7333</td><td>6.4</td><td>⚠ 极少</td><td>—</td></tr><tr><td>终极光辉论战</td><td>162</td><td>1091</td><td>6.7</td><td>✅ <strong>高</strong></td><td>—</td></tr><tr><td>深蓝鲸</td><td>17</td><td>208</td><td>12.2</td><td>❌</td><td>0</td></tr></tbody></table></div>
+<blockquote class="md-quote"><p>⚠ <strong>「每万帖的 ℵ₀ 篇数」一栏留空</strong>：本次只抓了 121 篇（且 97 篇来自汪吧），<strong>不是各吧的全量抽样</strong>，无法计算比例。留空比编造好。</p></blockquote>
+<h4 class="md-h md-h4">6.3 一句话地图</h4>
+<blockquote class="md-quote"><p><strong>一个 30 万人的吧在生产，一个 162 人的吧在做技术纵深，一个 1.7 万人的吧在复制标准办赛季；</strong><br><strong>6 个吧在消费他们的词汇，3 个吧根本不玩这个游戏，1 个比他们更老的吧被他们叫作「民科」。</strong><br><strong>所有人共用一个词表，没有一个人共用一个标准。</strong></p></blockquote>
+</div></section>
+<section class="section" id="eco-8"><div class="section-head"><h2>附：数据来源与口径</h2></div><div class="prose"><h4 class="md-h md-h4">A. 本次 121 篇的分布</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>吧</th><th>篇数</th><th>占比</th></tr></thead><tbody><tr><td>汪峰在</td><td><strong>97</strong></td><td>80.2%</td></tr><tr><td>终极光辉论战</td><td>6</td><td>5.0%</td></tr><tr><td>论战</td><td>5</td><td>4.1%</td></tr><tr><td>二次元相关论战</td><td>4</td><td>3.3%</td></tr><tr><td>影视科幻生物斗兽</td><td>2</td><td>1.7%</td></tr><tr><td>客观</td><td>2</td><td>1.7%</td></tr><tr><td>二次元手游战力对比</td><td>2</td><td>1.7%</td></tr><tr><td>原神战力对比</td><td>1</td><td>0.8%</td></tr><tr><td>战力</td><td>1</td><td>0.8%</td></tr><tr><td>无限流</td><td>1</td><td>0.8%</td></tr><tr><td><strong>合计</strong></td><td><strong>121</strong></td><td>100%</td></tr></tbody></table></div>
+<p><strong>⚠ 这是一个严重偏斜的样本</strong>：80% 来自汪吧。<strong>任何「各吧对比」的结论都必须带上这个偏差说明</strong>——本文件在 §2、§5 涉及比例时均已标注。</p>
+<h4 class="md-h md-h4">B. 未测项清单（不估算）</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th>状态</th></tr></thead><tbody><tr><td>斗兽吧建吧日期</td><td><strong>未测</strong>（0 篇入库，读不到页脚）</td></tr><tr><td>论武吧建吧日期</td><td><strong>未测</strong></td></tr><tr><td>深蓝鲸吧建吧日期</td><td><strong>未测</strong></td></tr><tr><td>各吧全量 ℵ₀ 内容占比</td><td><strong>无法计算</strong>（非全量抽样）</td></tr><tr><td>斗兽/论武/深蓝鲸的实际讨论主题</td><td><strong>未测</strong>（无原文，只知「不含 ℵ₀」）</td></tr><tr><td>各吧真实活跃人数</td><td><strong>未测</strong>（关注数 ≠ 活跃数）</td></tr></tbody></table></div>
+<h4 class="md-h md-h4">C. 与任务给定数据的三处出入</h4>
+<div class="tbl-wrap"><table class="md-table eco-table"><thead><tr><th>项</th><th>任务给定</th><th>实测</th><th>处理</th></tr></thead><tbody><tr><td>贴吧数量</td><td>12 个</td><td><code>forums.json</code> 12 个 <strong>+ 汪峰在 = 13 个</strong></td><td>本文件按 <strong>13</strong> 写，汪吧数据取自 97 篇页脚</td></tr><tr><td>原神战力对比帖子</td><td>65.6W</td><td>页脚 65.7W</td><td>主口径用 <code>forums.json</code>，页脚差异单列</td></tr><tr><td>战力吧帖子</td><td>4590</td><td>页脚 4599</td><td>同上</td></tr></tbody></table></div>
+<p><strong>另补到 5 个建吧日期</strong>（任务只给了 5 个，实测读到 10 个）：客观 2004.08.15、无限流 2008.06.03、战力 2014.01.28、二次元手游战力对比 2020.12.05、原神战力对比 2023.07.12。</p>
+
+<p>*本文件只画圈子，不做战力分析。所有规模数据来自 <code>data/forums.json</code> 与帖子页脚实测；未测项一律标「未测」，不估算、不编造。*</p></div></section></div></div></div>
+</main>
+<footer class="site-foot"><div class="foot-inner foot-zones"><div class="foot-col"><b>ℵ₀ · 可数序数</b><a href="a0.html">ℵ₀</a><a href="tiers.html">量级表</a><a href="ordinals.html">序数谱系</a><a href="ordinals-full.html">完整序数表</a><a href="stacking.html">叠法全书</a><a href="settings.html">自创设定</a><a href="audit.html">逐条审计</a><a href="estandard.html">E标</a></div><div class="foot-col"><b>ℵ₁ / ℶ₁ · 第一个不可数</b><a href="aleph1.html">ℵ₁ / ℶ₁</a><a href="aleph1-verdicts.html">判决</a></div><div class="foot-col"><b>ℵ₂…ℶ_n · 有限下标</b><a href="alewn.html">ℵ₂…ℶ_n</a><a href="alewn-verdicts.html">判决</a><a href="alewn-gap.html">空白考古</a></div><div class="foot-col"><b>ℵ_ω…ℶ_ω · 无限下标</b><a href="aleom.html">ℵ_ω…ℶ_ω</a><a href="aleom-verdicts.html">判决</a><a href="aleom-glossary.html">叫法分析</a></div><div class="foot-col"><b>不动点→不可达 · 第三道墙</b><a href="alefix.html">不动点→不可达</a><a href="alefix-verdicts.html">判决</a><a href="alefix-glossary.html">叫法盘点</a></div><div class="foot-col"><b>强不可达→马洛 · 驻集</b><a href="alemahlo.html">强不可达→马洛</a><a href="alemahlo-verdicts.html">判决</a><a href="alemahlo-glossary.html">叫法词典</a></div><div class="foot-col"><b>马洛→可测 · 初等嵌入</b><a href="aleram.html">马洛→可测</a><a href="aleram-verdicts.html">判决</a><a href="aleram-glossary.html">叫法词典</a></div><div class="foot-col"><b>可测→I0/I1 · 嵌入强度</b><a href="alegig.html">可测→I0/I1</a><a href="alegig-verdicts.html">判决</a><a href="alegig-glossary.html">叫法词典</a></div><div class="foot-col"><b>莱因哈特/伯克利 · 动词最多</b><a href="alerien.html">莱因哈特/伯克利</a><a href="alerien-verdicts.html">判决</a><a href="alerien-glossary.html">叫法词典</a></div><div class="foot-col"><b>深度资料 · 合并长文</b><a href="anatomy.html">深度资料</a><a href="naming.html">记号·同义</a><a href="works.html">作品定级</a><a href="newbie.html">自创世界观</a><a href="standards.html">标准·口诀</a><a href="people.html">时间·人物</a><a href="quotes.html">原文大全</a></div><div class="foot-col"><b>原文库 · 134 篇全文</b><a href="raw.html">原文库</a><a href="raw-a0.html">ℵ₀</a><a href="raw-a1.html">ℵ₁·ℶ₁</a><a href="raw-an.html">ℵ₂…ℶ_n</a><a href="raw-om.html">ℵ_ω…ℶ_ω</a><a href="raw-fix.html">不动点→不可达</a><a href="raw-mah.html">→马洛</a><a href="raw-ram.html">→可测</a><a href="raw-gig.html">→I0/I1</a><a href="raw-rien.html">伯克利</a><a href="raw-misc.html">其它</a></div><div class="foot-col"><b>圈层与索引 · 吧与帖子</b><a href="ecosystem.html">圈层与索引</a><a href="threads.html">帖子索引</a><a href="crossforum.html">跨吧对比</a><a href="ai-samples.html">AI 样本</a><a href="glossary.html">术语总表</a></div><div class="foot-col foot-note"><b>说明</b><p>量级表与圈内原话逐字转录自贴吧，数学定义按标准集合论，均未改写或补完。</p><p>纯静态 · 零外部依赖 · 双击 index.html 即可浏览</p></div></div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
