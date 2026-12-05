@@ -1,0 +1,31 @@
+{
+  "results": [
+    "All internal chapter, hero, guide, and return-to-top anchor destinations exist",
+    "Native modal focus trapping, close button, and backdrop dismissal",
+    "All seven scientific and setting-rule disclosures expand and contain complete text",
+    "Mobile dialog scrolling, lab output reading, and Escape dismissing mobile navigation",
+    "System prefers-reduced-motion disables both CSS signal animation and initial motion",
+    "Production HTML has embedded JPEG, fonts, JavaScript, and stylesheet with no external runtime resource tags",
+    "Firefox opens a relocated standalone HTML completely offline; JPEG, Chinese font, preset, native dialog, and text export work",
+    "Root start.html launcher resolves the built site using its relative path in Firefox"
+  ],
+  "browserErrors": [],
+  "audits": [
+    {
+      "name": "source-dialog",
+      "violations": []
+    },
+    {
+      "name": "guide-dialog",
+      "violations": []
+    },
+    {
+      "name": "scenario-dialog",
+      "violations": []
+    },
+    {
+      "name": "mobile-guide",
+      "violations": []
+    }
+  ]
+}
