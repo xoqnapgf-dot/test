@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+@theme {
+  --color-paper: #f6f1e6;
+  --color-paper2: #efe7d6;
+  --color-card: #fffdf6;
+  --color-ink: #1c2434;
+  --color-ink2: #46536a;
+  --color-faint: #8a93a6;
+  --color-line: #ddd2bc;
+  --color-camphor: #22473a;
+  --color-camphor2: #2f6150;
+  --color-mist: #dce9e6;
+  --color-water: #2e6f9e;
+  --color-waterpale: #d9e9f2;
+  --color-glasses: #7fb3d5;
+  --color-seal: #a83226;
+  --color-sealpale: #f3ddd3;
+  --color-straw: #b98f4e;
+  --color-night: #141c2b;
+  --color-night2: #1d2a42;
+  --font-serifcn: "Noto Serif SC Sub", "Noto Serif SC", "Songti SC", "STSong", "SimSun", "宋体", serif;
+  --font-sanscn: "Noto Sans SC Sub", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sanscn);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: #22473a; color: #f6f1e6; }
+
+/* ---------- reading typography ---------- */
+@layer components {
+
+.prose-body {
+  font-family: var(--font-serifcn);
+  font-size: var(--read-size, 17.5px);
+  line-height: 1.95;
+  letter-spacing: 0.012em;
+  color: #232d42;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  word-break: break-all;
+}
+@media (max-width: 640px) {
+  .prose-body { text-align: left; word-break: normal; overflow-wrap: break-word; }
+}
+.prose-body strong, .strong-lead {
+  font-weight: 700;
+  color: #16213a;
+}
+.dossier-text {
+  font-family: var(--font-serifcn);
+  font-size: calc(var(--read-size, 17.5px) - 0.5px);
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+  color: #2a3448;
+}
+.dark-scope .dossier-text { color: #d7dfed; }
+.dark-scope .dossier-text strong, .dark-scope .strong-lead { color: #ffffff; }
+.dark-scope .prose-body { color: #e6ebf4; }
+.dark-scope .prose-body strong { color: #ffffff; }
+.dark-scope .table-text { color: #dde4f0; }
+.table-text {
+  font-family: var(--font-sanscn);
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #2a3448;
+}
+.num-tab { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+}
+
+/* ---------- paper grain ---------- */
+.grain {
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(47, 97, 80, 0.10), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.13 0 0 0 0 0.18 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.grain-dark {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(127, 179, 213, 0.08), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.92 0 0 0 0 1 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- reveal (always readable on jump/scroll, subtle settle only) ---------- */
+.reveal { opacity: 1; transform: none; }
+
+/* ---------- misc ---------- */
+.vertical-rl { writing-mode: vertical-rl; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #efe7d6; }
+::-webkit-scrollbar-thumb { background: #b9ab8d; border-radius: 6px; border: 2px solid #efe7d6; }
+::-webkit-scrollbar-thumb:hover { background: #22473a; }
+
+@keyframes drip {
+  0% { transform: translateY(-4px); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(10px); opacity: 0; }
+}
+.animate-drip { animation: drip 2.2s ease-in-out infinite; }
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fadeslide { animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
