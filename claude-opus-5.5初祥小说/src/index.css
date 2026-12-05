@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+:root {
+  --paper: #f3eee5;
+  --paper-2: #ebe4d8;
+  --card: #fbf8f2;
+  --ink: #2b2623;
+  --ink-2: #5b524b;
+  --ink-3: #8c8278;
+  --rule: rgba(60, 45, 30, 0.14);
+  --saki: #4f68a3;     /* 祥子 · 靛蓝 #7799CC 加深以保证对比 */
+  --saki-soft: #c9d5ee;
+  --uika: #9a7535;     /* 初音 · 棕金 #BB9955 加深以保证对比 */
+  --uika-soft: #eadcb8;
+  --sticky: #f4e6a4;
+  --fs: 18px;
+  color-scheme: light;
+}
+html[data-theme="night"] {
+  --paper: #15171d;
+  --paper-2: #1b1e26;
+  --card: #20232c;
+  --ink: #e6e0d6;
+  --ink-2: #b9b1a5;
+  --ink-3: #8a8379;
+  --rule: rgba(230, 220, 200, 0.12);
+  --saki: #9db3e3;
+  --saki-soft: #2c3550;
+  --uika: #d6b679;
+  --uika-soft: #3b3220;
+  --sticky: #4a4428;
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Body", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  font-size: var(--fs);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color .35s ease, color .35s ease;
+}
+::selection { background: var(--saki-soft); }
+
+.hand { font-family: "Hand", "LXGW WenKai", "Kaiti SC", serif; }
+.latin { font-family: "Latin", "Cormorant Garamond", Georgia, serif; font-style: italic; }
+
+/* 纸张纹理：极淡的噪点，避免死平 */
+.grain {
+  background-image: radial-gradient(rgba(0,0,0,.025) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+html[data-theme="night"] .grain { background-image: radial-gradient(rgba(255,255,255,.02) 1px, transparent 1px); }
+
+/* ---------- 正文 ---------- */
+.prose-cn { max-width: 34em; margin-left: auto; margin-right: auto; }
+.prose-cn p {
+  margin: 0 0 1.15em;
+  line-height: 2;
+  letter-spacing: .02em;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  hanging-punctuation: allow-end;
+}
+.prose-cn p.short { text-align: left; }
+
+.scene-break {
+  display: flex; justify-content: center; gap: .9em;
+  margin: 2.6em 0 2.4em;
+}
+.scene-break i { width: 5px; height: 5px; border-radius: 50%; display: block; }
+
+/* ---------- 纸条们 ---------- */
+.note { margin: 1.8em auto 2em; line-height: 1.9; }
+.note .ln { min-height: 1.9em; }
+.note-ledger .ln { line-height: 1.9em; border-bottom: 1px solid var(--rule); padding-top: .15em; }
+.note-ledger .ln:last-child { border-bottom: 0; }
+
+.note-letter {
+  max-width: 22em; padding: 1.4em 1.7em;
+  background: var(--card);
+  box-shadow: 0 1px 0 var(--rule), 0 10px 30px -18px rgba(40,30,20,.45);
+  font-size: 1.02em;
+  border-radius: 2px;
+}
+.note-pencil {
+  max-width: 22em; padding: 0 1.7em;
+  margin-top: -1.2em;
+  color: var(--ink-3);
+  transform: rotate(-1.2deg);
+  font-size: 1.04em;
+}
+.note-ledger {
+  max-width: 28em; padding: .45em 1.4em .45em;
+  background-color: var(--card);
+  border-left: 2px solid color-mix(in srgb, var(--saki) 45%, transparent);
+  font-size: 1.04em;
+}
+.note-memo {
+  max-width: 25em; padding: 1em 1.4em 1em 2.2em;
+  background-color: var(--card);
+  background-image: linear-gradient(to right, transparent 1.3em, color-mix(in srgb, #c45c5c 40%, transparent) 1.3em, color-mix(in srgb, #c45c5c 40%, transparent) calc(1.3em + 1px), transparent calc(1.3em + 1px));
+  font-size: 1.02em;
+  box-shadow: 0 8px 24px -18px rgba(40,30,20,.45);
+}
+.note-sticky, .note-sticky-indigo {
+  width: min(15em, 100%); padding: 1.2em 1.3em 1.4em;
+  font-size: 1.06em;
+  box-shadow: 0 14px 22px -16px rgba(40,30,20,.55), 0 1px 0 rgba(0,0,0,.04);
+}
+.note-sticky { background: var(--sticky); transform: rotate(1.4deg); color: #3a3320; }
+html[data-theme="night"] .note-sticky { color: #ece2bf; }
+.note-sticky-indigo {
+  background: var(--saki-soft); color: var(--saki);
+  transform: rotate(-1.6deg);
+  text-align: center; font-size: 1.7em; padding: 1.1em 1em;
+  width: min(7em, 100%);
+}
+
+/* ---------- 账目抬头 ---------- */
+.ledger-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .15em .6em;
+  color: var(--ink-2);
+}
+.ledger-head span + span::before {
+  content: ""; display: inline-block; width: 1px; height: .8em; background: var(--ink-3);
+  opacity: .5; margin-right: .6em; vertical-align: -.05em;
+}
+
+/* 目录：家计簿页面 */
+.ledger-page {
+  background-color: var(--card);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 3.4rem, var(--rule) 3.4rem, var(--rule) calc(3.4rem + 1px));
+  box-shadow: 0 20px 50px -34px rgba(40,30,20,.55);
+}
+.ledger-row { height: calc(3.4rem + 1px); }
+.dot-leader { flex: 1; border-bottom: 1px dotted var(--ink-3); opacity: .45; margin: 0 .6em .35em; min-width: 1em; }
+
+/* 时间轴 */
+.tl-line { position: absolute; left: 7px; top: 6px; bottom: 6px; width: 1px; background: var(--rule); }
+
+/* 进度条 */
+.progress { transform-origin: 0 50%; }
+
+@media (min-width: 1700px) { :root { --fs: 20px; } }
+@media (min-width: 2200px) { :root { --fs: 22px; } }
+@media (max-width: 640px) {
+  :root { --fs: 17px; }
+  .note-letter, .note-ledger, .note-memo { padding-left: 1.2em; padding-right: 1.2em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+.balance { text-wrap: balance; }
+.left-p p { text-align: left !important; }

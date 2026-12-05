@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@source not "./fonts.css";
+
+@theme {
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-hand: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", serif;
+  --font-mono: "IBM Plex Mono", "Noto Serif SC", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --color-paper: #f2eee5;
+  --color-paper2: #e8e3d6;
+  --color-ink: #1c1e1b;
+  --color-mute: #62615a;
+  --color-rule: #cbc4b3;
+  --color-red: #a2271e;
+  --color-tide: #2f4f5c;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.8;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.margin-note {
+  border-left: 2px solid var(--color-red);
+  padding-left: 0.85rem;
+}
+
+.rail-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule) transparent;
+}
+
+::selection {
+  background: rgba(162, 39, 30, 0.2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+.loop-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.2s ease-out 0.2s forwards;
+}
+.loop-draw-2 {
+  stroke-dasharray: 0.02 0.012;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  animation: fade 1.2s ease-out 1.6s forwards;
+}
+.loop-gap {
+  opacity: 0;
+  animation: fade 0.8s ease-out 2.4s forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .loop-draw,
+  .loop-draw-2,
+  .loop-gap {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .loop-draw {
+    stroke-dasharray: none;
+  }
+}
