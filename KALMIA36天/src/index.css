@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* 字体完全依赖系统字体栈 — 无外部字体文件依赖，构建零风险 */
+.font-brush { font-family: "STKaiti", "KaiTi", "Noto Serif SC", "Songti SC", serif; font-weight: 700; }
+.font-xw   { font-family: "STZhongsong", "Noto Serif SC", "Songti SC", serif; font-weight: 700; }
+.font-serifcn { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; }
+
+/* 竖排一律使用 VText 组件逐字堆叠（不依赖字体竖排度量，任何环境不叠字） */
+
+/* 抽屉宣纸底 */
+.paper-dark {
+  background-blend-mode: overlay;
+  background-size: 720px;
+}
+
+/* 卷轴滚轮 */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: #0d0a08; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #6b5322, #c8973f, #6b5322); border-radius: 4px; border: 2px solid #0d0a08; }
+::-webkit-scrollbar-thumb:hover { background: #e8cf8e; }
+
+/* 暗纸底 */
+html { scroll-behavior: smooth; background: #12090a; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: #12090a; overflow-x: hidden; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; color: #f5f0e6; }
+::selection { background: rgba(200, 151, 63, 0.45); color: #fff8e6; }
+button { cursor: pointer; }
+button:focus-visible { outline: 1.5px dashed #c8973f; outline-offset: 3px; }
+img { user-select: none; -webkit-user-drag: none; pointer-events: auto; }
