@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+:root,
+[data-paper="malan"] {
+  --bg-page: #f4efe4;
+  --bg-elevated: #faf6ee;
+  --bg-inset: #ebe3d2;
+  --bg-card: #f7f2e7;
+  --bg-nav: rgba(244, 239, 228, 0.92);
+  --ink-primary: #1c1814;
+  --ink-body: #25201a;
+  --ink-secondary: #594f42;
+  --ink-muted: #7c7060;
+  --rule-subtle: #dcd2be;
+  --rule-strong: #bfb299;
+  --vermilion: #9f271e;
+  --vermilion-soft: rgba(159, 39, 30, 0.09);
+  --vermilion-border: rgba(159, 39, 30, 0.34);
+  --prussian: #1f4868;
+  --prussian-soft: rgba(31, 72, 104, 0.09);
+  --prussian-border: rgba(31, 72, 104, 0.34);
+  --amber-ink: #7c5219;
+  --amber-soft: rgba(124, 82, 25, 0.09);
+  --shadow-soft: 0 10px 32px rgba(28, 24, 20, 0.07);
+  --shadow-drawer: -12px 0 44px rgba(20, 16, 12, 0.18);
+  --grain-opacity: 0.032;
+}
+
+[data-paper="bamboo"] {
+  --bg-page: #eadfc8;
+  --bg-elevated: #f1e8d5;
+  --bg-inset: #dfd1b5;
+  --bg-card: #efe5cf;
+  --bg-nav: rgba(234, 223, 200, 0.93);
+  --ink-primary: #211a12;
+  --ink-body: #2a2118;
+  --ink-secondary: #5a4c3b;
+  --ink-muted: #786955;
+  --rule-subtle: #cfc0a3;
+  --rule-strong: #b3a181;
+  --vermilion: #94231b;
+  --vermilion-soft: rgba(148, 35, 27, 0.1);
+  --vermilion-border: rgba(148, 35, 27, 0.36);
+  --prussian: #1e4461;
+  --prussian-soft: rgba(30, 68, 97, 0.1);
+  --prussian-border: rgba(30, 68, 97, 0.36);
+  --amber-ink: #704914;
+  --amber-soft: rgba(112, 73, 20, 0.1);
+  --shadow-soft: 0 10px 32px rgba(33, 26, 18, 0.09);
+  --shadow-drawer: -12px 0 44px rgba(24, 18, 12, 0.22);
+  --grain-opacity: 0.04;
+}
+
+[data-paper="lamp"] {
+  --bg-page: #15120f;
+  --bg-elevated: #1d1915;
+  --bg-inset: #241f19;
+  --bg-card: #1b1713;
+  --bg-nav: rgba(21, 18, 15, 0.93);
+  --ink-primary: #ede3d1;
+  --ink-body: #dfd3be;
+  --ink-secondary: #ada08b;
+  --ink-muted: #847764;
+  --rule-subtle: #2e2821;
+  --rule-strong: #453c31;
+  --vermilion: #da5b4d;
+  --vermilion-soft: rgba(218, 91, 77, 0.13);
+  --vermilion-border: rgba(218, 91, 77, 0.42);
+  --prussian: #6fa3cb;
+  --prussian-soft: rgba(111, 163, 203, 0.13);
+  --prussian-border: rgba(111, 163, 203, 0.4);
+  --amber-ink: #d4a157;
+  --amber-soft: rgba(212, 161, 87, 0.12);
+  --shadow-soft: 0 12px 36px rgba(0, 0, 0, 0.42);
+  --shadow-drawer: -12px 0 48px rgba(0, 0, 0, 0.65);
+  --grain-opacity: 0.03;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-page);
+    color: var(--ink-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-page);
+    color: var(--ink-body);
+    font-family: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC",
+      "SimSun", "PMingLiU", Georgia, serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--vermilion-soft);
+    color: var(--vermilion);
+  }
+}
+
+.font-serif-book {
+  font-family: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC",
+    "SimSun", "PMingLiU", Georgia, serif;
+}
+
+.font-brush-note {
+  font-family: "Kaiti SC", "STKaiti", "FZKai-Z03S", "AR PL UKai CN", "KaiTi",
+    "FangSong", "Songti SC", serif;
+}
+
+.font-ui-sans {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC",
+    "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+
+.font-archive-mono {
+  font-family: "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", monospace;
+}
+
+/* Subtle procedural fiber texture using inline SVG data URI — zero external requests */
+.paper-surface {
+  background-image: radial-gradient(
+      rgba(130, 108, 76, var(--grain-opacity)) 1px,
+      transparent 0
+    ),
+    radial-gradient(
+      rgba(90, 72, 48, calc(var(--grain-opacity) * 0.75)) 1px,
+      transparent 0
+    );
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+/* Chinese literary paragraph layout */
+.novel-paragraph {
+  text-indent: 2em;
+  text-align: justify;
+  letter-spacing: 0.02em;
+  word-break: break-word;
+  line-break: strict;
+}
+
+/* Double-rule traditional Republican book frame */
+.book-double-border {
+  border: 1px solid var(--rule-strong);
+  box-shadow: inset 0 0 0 3px var(--bg-card), inset 0 0 0 4px var(--rule-subtle);
+}
+
+/* Cinnabar seal stamp */
+.cinnabar-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--vermilion);
+  color: var(--vermilion);
+  letter-spacing: 0.12em;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(159, 39, 30, 0.15);
+}
+
+/* Inline citation chip for 语录集 entries */
+.yulu-cite-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12em;
+  text-indent: 0;
+  margin: 0 0.18em;
+  padding: 0.04em 0.42em;
+  font-size: 0.76em;
+  line-height: 1.45;
+  vertical-align: baseline;
+  border-radius: 2px;
+  color: var(--vermilion);
+  background: var(--vermilion-soft);
+  border: 1px solid var(--vermilion-border);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+  white-space: nowrap;
+}
+
+.yulu-cite-chip:hover {
+  background: var(--vermilion);
+  color: #faf6ee;
+  border-color: var(--vermilion);
+}
+
+/* Archival telegram grid paper subtle background */
+.telegram-grid {
+  background-image: linear-gradient(to right, var(--rule-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule-subtle) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+@keyframes gentleFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-gentle-in {
+  animation: gentleFadeIn 0.24s ease-out;
+}
+
+.dual-pen-rule {
+  position: relative;
+}
+.dual-pen-rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(
+    to bottom,
+    var(--vermilion) 0%,
+    var(--vermilion) 50%,
+    var(--prussian) 50%,
+    var(--prussian) 100%
+  );
+  border-radius: 2px 0 0 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-gentle-in {
+    animation: none;
+  }
+}
