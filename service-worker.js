@@ -1,11 +1,23 @@
 /* Cache the gallery shell and self-contained works; projects may cache their own assets. */
-const CACHE_NAME = 'ai-works-gallery-v7';
-const SHELL_FILES = [
+/* Strategy split:
+   - NETWORK_FIRST_FILES: the gallery shell and Suno works — always try the network first
+     (with a short timeout) so published updates reach every visitor, including iPhone
+     home-screen web apps; falls back to the cached copy when offline.
+   - Everything else in SHELL_FILES is immutable (standalone works, preview .jpg files) and
+     stays cache-first for maximum speed and offline support. */
+const CACHE_NAME = 'ai-works-gallery-v8';
+const NETWORK_FIRST_FILES = [
   "./",
   "./index.html",
   "./gallery.css",
   "./gallery.js",
   "./manifest.webmanifest",
+  "./suno-v6-remaster/index.html",
+  "./suno-v6-remaster/src/app.js",
+  "./suno-v6-remaster/src/style.css",
+  "./suno-v6-remaster/data/songs.js"
+];
+const CACHE_FIRST_FILES = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./apple-touch-icon.png",
@@ -20,10 +32,6 @@ const SHELL_FILES = [
   "./ruguo-mingtian-mv/preview.jpg",
   "./shader-seascape-render/preview.jpg",
   "./suno-v6-remaster/preview.jpg",
-  "./suno-v6-remaster/index.html",
-  "./suno-v6-remaster/src/app.js",
-  "./suno-v6-remaster/src/style.css",
-  "./suno-v6-remaster/data/songs.js",
   "./standalone/gpt-6-sol-max鹈鹕自行车我就是.html",
   "./standalone/match_p5brush.html",
   "./standalone/opus5.5high一纸为证.html",
@@ -47,19 +55,45 @@ const SHELL_FILES = [
   "./standalone/previews/zangtianshang-map.jpg",
   "./standalone/previews/daojia-36-heavens.jpg"
 ];
-const CACHE_PATHS = new Set(SHELL_FILES.map(path => new URL(path, self.registration.scope).pathname));
+const SHELL_FILES = [...NETWORK_FIRST_FILES, ...CACHE_FIRST_FILES];
+const toPath = path => new URL(path, self.registration.scope).pathname;
+const NETWORK_FIRST_PATHS = new Set(NETWORK_FIRST_FILES.map(toPath));
+const CACHE_FIRST_PATHS = new Set(CACHE_FIRST_FILES.map(toPath));
+const NETWORK_TIMEOUT_MS = 3500;
+
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => (key.startsWith('ai-works-gallery-') || key.startsWith('gallery-ciphertext-')) && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
+
+async function networkFirst(request) {
+  const cache = await caches.open(CACHE_NAME);
+  const networkPromise = fetch(request).then(response => {
+    if (response.ok) cache.put(request, response.clone());
+    return response;
+  });
+  const timeout = new Promise(resolve => setTimeout(() => resolve(null), NETWORK_TIMEOUT_MS));
+  const winner = await Promise.race([networkPromise.catch(() => null), timeout]);
+  if (winner) return winner;
+  const cached = await cache.match(request);
+  if (cached) return cached; // slow network — serve stale, network keeps updating the cache in the background
+  return networkPromise; // nothing cached yet — wait for the network
+}
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== self.location.origin || !CACHE_PATHS.has(url.pathname)) return;
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
-    if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
-    return response;
-  })));
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (NETWORK_FIRST_PATHS.has(url.pathname)) {
+    event.respondWith(networkFirst(request));
+    return;
+  }
+  if (CACHE_FIRST_PATHS.has(url.pathname)) {
+    event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
+      if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
+      return response;
+    })));
+  }
 });
