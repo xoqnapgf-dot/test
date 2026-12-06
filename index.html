@@ -71,5 +71,34 @@
 <footer class="site-footer"><span>AI WORKS GALLERY</span><span>静态展厅 · 适配 GitHub Pages &amp; 离线访问</span><span>BUILT TO BE EXPLORED</span></footer>
 
 <script src="./gallery.js" defer></script>
+<script>
+/* Keep the gallery fresh: register the service worker, check for updates on
+   load / visibility / every 30 minutes, and reload once a new worker takes over.
+   Combined with network-first shell caching, published updates (including
+   iPhone home-screen web apps) reach visitors without manual cache clearing. */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  var swRefreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (swRefreshing) return;
+    swRefreshing = true;
+    window.location.reload();
+  });
+  function checkForUpdate() {
+    navigator.serviceWorker.getRegistration('./').then(function (reg) {
+      if (reg && reg.update) reg.update().catch(function () {});
+    }).catch(function () {});
+  }
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./service-worker.js', { scope: './' }).catch(function () {});
+    checkForUpdate();
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') checkForUpdate();
+    });
+    window.setInterval(function () {
+      if (document.visibilityState === 'visible') checkForUpdate();
+    }, 30 * 60 * 1000);
+  });
+}
+</script>
 </body>
 </html>

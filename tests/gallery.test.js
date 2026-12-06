@@ -28,7 +28,9 @@ test('gallery opens without a gate and caches only existing files', () => {
   assert.doesNotMatch(read('index.html'), /id="gate"/);
   assert.doesNotMatch(read('gallery.js'), /crypto\.subtle|GALLERY_PRIVATE_DEPLOYMENT/);
   const sw = read('service-worker.js');
-  const entries = JSON.parse(sw.match(/const SHELL_FILES = (\[[\s\S]*?\]);/)[1]);
+  const networkFirst = JSON.parse(sw.match(/const NETWORK_FIRST_FILES = (\[[\s\S]*?\]);/)[1]);
+  const cacheFirst = JSON.parse(sw.match(/const CACHE_FIRST_FILES = (\[[\s\S]*?\]);/)[1]);
+  const entries = [...networkFirst, ...cacheFirst];
   for (const entry of entries) assert.ok(fs.existsSync(path.join(root, entry)), `missing cache resource: ${entry}`);
   assert.ok(fs.existsSync(path.join(root, '.nojekyll')));
   const manifest = JSON.parse(read('manifest.webmanifest'));

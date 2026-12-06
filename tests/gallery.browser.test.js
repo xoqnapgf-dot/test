@@ -79,7 +79,7 @@ test('single-file work opens without overlay and browser back returns', async ()
 test('gallery service worker installs with available offline resources', async () => {
   await page.evaluate(() => navigator.serviceWorker.ready);
   const result = await page.evaluate(async () => {
-    const cache = await caches.open('ai-works-gallery-v7');
+    const cache = await caches.open('ai-works-gallery-v8');
     return {shell:!!(await cache.match('./index.html')), songData:!!(await cache.match('./suno-v6-remaster/data/songs.js')), standalone:!!(await cache.match('./standalone/pelican-bike.html'))};
   });
   assert.deepEqual(result, {shell:true, songData:true, standalone:true});
