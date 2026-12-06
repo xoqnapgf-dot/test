@@ -11,7 +11,7 @@ test('all project and single-file entries exist without added overlay controls',
   const block = source.split('const categories =')[0];
   const ids = Array.from(block.matchAll(/\{ id: '([a-z0-9-]+)'/g), m => m[1]);
   const standalone = Array.from(block.matchAll(/\{ file: '([^']+\.html)'/g), m => m[1]);
-  assert.equal(new Set(ids).size, 135);
+  assert.equal(new Set(ids).size, 140);
   assert.equal(new Set(standalone).size, 11);
   for (const id of ids) {
     assert.ok(fs.existsSync(path.join(root, id, 'index.html')));

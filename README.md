@@ -9,7 +9,7 @@ Each project is a fresh test: it is built from scratch, without reading earlier 
 
 ## Gallery and iPhone home-screen app
 
-The root [`index.html`](index.html) is the gallery. It lists 135 project folders and 11 standalone HTML works in [`standalone/`](standalone/), with search, category filters and links to the full works. Works open in the same tab, so the browser back button or supported system gesture returns to the gallery without covering the artwork.
+The root [`index.html`](index.html) is the gallery. It lists 140 project folders and 11 standalone HTML works in [`standalone/`](standalone/), with search, category filters and links to the full works. Works open in the same tab, so the browser back button or supported system gesture returns to the gallery without covering the artwork.
 
 **This is a public, unencrypted website.** Anyone with the URL or repository access can browse the works and the Suno data. Do not publish private content or credentials here. Making the repository private later does not necessarily make GitHub Pages private, and old public versions may remain in copies or caches.
 
@@ -152,3 +152,8 @@ GitHub Pages publishes `main:/` at <https://xoqnapgf-dot.github.io/test/>; chang
 | [`antarctica-recast-outline-qwen4/`](antarctica-recast-outline-qwen4/) | **南极洲 · 重铸本（五十章大纲细纲）** — 50-chapter recast novel outline, causal chain, character dossiers, and revision comparison (`Qwen 4`). Open `antarctica-recast-outline-qwen4/index.html`. |
 | [`battle-tier-aleph-archive/`](battle-tier-aleph-archive/) | **论战圈战力体系档案 · ℵ₀ → ℵ₁ → ℵ₂…ℶ_n** — 56-page dependency-free static encyclopedia mapping battleboarding infinity tiers and 122 source texts. Open `battle-tier-aleph-archive/index.html`. |
 | [`liberty-shizhi-sonnet55/`](liberty-shizhi-sonnet55/) | **自由不绝对，即绝对不自由 · 适之选集（沉浸阅读版）** — full-text immersive reader with light/dark themes and font scaling (`Sonnet 5.5`). Open `liberty-shizhi-sonnet55/index.html`. |
+| [`dixia-wushimei-rap-fable52/`](dixia-wushimei-rap-fable52/) | **地下五十米 · 北平说唱外史** — two-volume, nine-chapter novel about rhyme, bomb shelters and Republican-era underground rap in Beiping, with illustrated reading edition (`Fable 5.1 / Fable 5.2`). Open `dixia-wushimei-rap-fable52/index.html`. |
+| [`sanqing-large-cardinal-gemini4/`](sanqing-large-cardinal-gemini4/) | **三清境 · 大基数鉴评录** — line-by-line examination of large cardinals behind 「自在天·禹余天·清微天」: prototypes, theorem equivalences, logical tension and cross-system size calibration (`Gemini 4 Neon`). Open `sanqing-large-cardinal-gemini4/index.html`. |
+| [`fengli-de-shui-rap-gemini4/`](fengli-de-shui-rap-gemini4/) | **锋利的水：北平地下说唱志 · 五章重制全本** — 1910–1919 cross-time underground-rap retold novella with the Wudaokou bomb-shelter archive, character files, trans-Pacific chronicle and offline vinyl accompaniment player (`Gemini 4 Neon`). Open `fengli-de-shui-rap-gemini4/index.html`. |
+| [`zhangsanfeng-divination-qwen4/`](zhangsanfeng-divination-qwen4/) | **爻问 · 张三丰真的成仙了吗｜姤之蹇卦读** — Tian Feng Gou with changing lines 2/4/Shang transforming into Shui Shan Jian, read with Zhu Xi's three-changing-lines method and verified against the *History of Ming* (`Qwen 4 Max`). Open `zhangsanfeng-divination-qwen4/index.html`. |
+| [`bangdream-archive-promo-gemini4-neon/`](bangdream-archive-promo-gemini4-neon/) | **MyGO!!!!! × Ave Mujica 资料库 · 宣传短片** — 1′26″ 1920×1080 real-time promo film driven by three live iframe instances of the actual archive site, zero hard cuts, 84 synthesized sound events (`Gemini 4 Neon`). Open `bangdream-archive-promo-gemini4-neon/index.html`. |

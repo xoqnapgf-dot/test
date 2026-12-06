@@ -1,5 +1,5 @@
 /* Cache the gallery shell and self-contained works; projects may cache their own assets. */
-const CACHE_NAME = 'ai-works-gallery-v6';
+const CACHE_NAME = 'ai-works-gallery-v7';
 const SHELL_FILES = [
   "./",
   "./index.html",

@@ -34,10 +34,10 @@ before(async () => {
 });
 after(async () => { await browser?.close(); if (server) await new Promise(resolve => server.close(resolve)); });
 
-test('gallery opens directly and all 146 works link to real pages', async () => {
+test('gallery opens directly and all 151 works link to real pages', async () => {
   await page.goto(origin, {waitUntil:'load'});
   assert.equal(await page.locator('#gate').count(), 0);
-  assert.equal(await page.locator('.exhibit-card').count(), 146);
+  assert.equal(await page.locator('.exhibit-card').count(), 151);
   const links = await page.locator('.exhibit-card .full-link').evaluateAll(nodes => nodes.map(n => n.href));
   for (const link of links) {
     const result = await page.request.get(link);
@@ -79,7 +79,7 @@ test('single-file work opens without overlay and browser back returns', async ()
 test('gallery service worker installs with available offline resources', async () => {
   await page.evaluate(() => navigator.serviceWorker.ready);
   const result = await page.evaluate(async () => {
-    const cache = await caches.open('ai-works-gallery-v6');
+    const cache = await caches.open('ai-works-gallery-v7');
     return {shell:!!(await cache.match('./index.html')), songData:!!(await cache.match('./suno-v6-remaster/data/songs.js')), standalone:!!(await cache.match('./standalone/pelican-bike.html'))};
   });
   assert.deepEqual(result, {shell:true, songData:true, standalone:true});
