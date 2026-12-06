@@ -175,6 +175,11 @@
   const resultCount = document.getElementById('result-count');
   const search = document.getElementById('search');
   const empty = document.getElementById('empty-state');
+  const searchClear = document.getElementById('search-clear');
+  const masthead = document.querySelector('.masthead');
+  const scrollProgress = document.getElementById('scroll-progress');
+  const floatTop = document.getElementById('float-top');
+  const liveCount = document.getElementById('live-count');
   const filter = { category: 'all', query: '' };
 
   function element(tag, className, text) {
@@ -191,6 +196,8 @@
   function makeCard(exhibit, index) {
     const card = element('article', 'exhibit-card');
     card.style.setProperty('--i', index);
+    card.dataset.title = exhibit.title;
+    card.dataset.order = String(index);
     const cover = element('a', 'cover');
     const url = exhibitUrl(exhibit);
     cover.href = url;
@@ -204,7 +211,19 @@
       img.loading = index < 6 ? 'eager' : 'lazy';
       img.decoding = 'async';
       if (exhibit.coverPos) img.style.objectPosition = exhibit.coverPos;
+      const showPlaceholder = () => {
+        const art = element('div', 'cover-placeholder');
+        art.dataset.art = exhibit.art || 'video';
+        art.append(element('span', 'shape-label', exhibit.categoryName.toUpperCase()));
+        img.replaceWith(art);
+      };
+      img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
+      img.addEventListener('error', showPlaceholder, { once: true });
       cover.append(img);
+      if (img.complete) {
+        if (img.naturalWidth > 0) img.classList.add('is-loaded');
+        else showPlaceholder();
+      }
     } else {
       const art = element('div', 'cover-placeholder');
       art.dataset.art = exhibit.art || 'video';
@@ -244,12 +263,34 @@
   const cards = exhibits.map(makeCard);
   cards.forEach(card => grid.append(card));
 
+  // Hall statistics — fill the hero counters and masthead badge from live data.
+  const stats = {
+    total: exhibits.length,
+    projects: projects.length,
+    standalone: standaloneExhibits.length,
+    categories: categories.filter(category => category.id !== 'all').length,
+  };
+  document.querySelectorAll('[data-stat]').forEach(node => {
+    const value = stats[node.dataset.stat];
+    if (value !== undefined) node.textContent = String(value);
+  });
+  if (liveCount) liveCount.textContent = `${exhibits.length} EXHIBITS`;
+
+  const categoryCounts = { all: exhibits.length };
+  exhibits.forEach(item => {
+    categoryCounts[item.category] = (categoryCounts[item.category] || 0) + 1;
+  });
+
   function renderFilters() {
     filtersEl.replaceChildren();
     categories.forEach(category => {
-      const button = element('button', 'filter-btn', category.label);
+      const button = element('button', 'filter-btn');
       button.type = 'button';
       button.setAttribute('aria-pressed', String(filter.category === category.id));
+      button.append(element('span', 'filter-label', category.label));
+      const count = element('span', 'filter-count', String(categoryCounts[category.id] || 0));
+      count.setAttribute('aria-hidden', 'true');
+      button.append(count);
       button.addEventListener('click', () => {
         filter.category = category.id;
         renderFilters();
@@ -268,20 +309,192 @@
       card.hidden = !(matchesCategory && matchesQuery);
       if (!card.hidden) visible++;
     });
-    if (resultCount) resultCount.textContent = `${visible} / ${cards.length}`;
+    if (resultCount) resultCount.textContent = `显示 ${visible} / ${cards.length}`;
+    if (searchClear) searchClear.hidden = !search.value;
     empty.hidden = visible !== 0;
+  }
+
+  // Sorting reorders the grid; accession numbers (NO. / EXHIBIT) stay fixed
+  // to each work, like museum catalogue numbers. The menu is fully custom —
+  // the native <select> popup cannot be styled to match the gallery.
+  const categoryRank = new Map(categories.map((category, index) => [category.id, index]));
+  const sortTrigger = document.getElementById('sort-trigger');
+  const sortPop = document.getElementById('sort-pop');
+  const sortValue = document.getElementById('sort-value');
+  const sortSelect = document.getElementById('sort');
+  const sortOptions = sortPop ? Array.from(sortPop.querySelectorAll('.sort-option')) : [];
+  let sortMode = 'default';
+
+  function applySort() {
+    const ordered = cards.slice();
+    if (sortMode === 'title') {
+      ordered.sort((a, b) => a.dataset.title.localeCompare(b.dataset.title, 'zh-Hans-CN', { numeric: true }));
+    } else if (sortMode === 'category') {
+      ordered.sort((a, b) => (categoryRank.get(a.dataset.category) || 99) - (categoryRank.get(b.dataset.category) || 99)
+        || Number(a.dataset.order) - Number(b.dataset.order));
+    } else {
+      ordered.sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order));
+    }
+    const fragment = document.createDocumentFragment();
+    ordered.forEach(card => fragment.append(card));
+    grid.append(fragment);
+  }
+
+  function closeSortMenu() {
+    if (!sortTrigger || !sortPop) return;
+    sortPop.hidden = true;
+    sortTrigger.setAttribute('aria-expanded', 'false');
+  }
+
+  function openSortMenu() {
+    if (!sortTrigger || !sortPop) return;
+    sortPop.hidden = false;
+    sortTrigger.setAttribute('aria-expanded', 'true');
+    const checked = sortOptions.find(option => option.getAttribute('aria-checked') === 'true');
+    (checked || sortOptions[0]).focus();
+  }
+
+  function chooseSort(option) {
+    sortMode = option.dataset.value;
+    if (sortValue) sortValue.textContent = option.textContent.trim();
+    sortOptions.forEach(item => item.setAttribute('aria-checked', String(item === option)));
+    if (sortSelect && sortSelect.value !== sortMode) {
+      sortSelect.value = sortMode;
+      sortSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    applySort();
+  }
+
+  if (sortTrigger && sortPop) {
+    sortTrigger.addEventListener('click', () => {
+      if (sortPop.hidden) openSortMenu();
+      else closeSortMenu();
+    });
+    sortTrigger.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (sortPop.hidden) openSortMenu();
+      }
+    });
+    sortOptions.forEach((option, index) => {
+      option.addEventListener('click', () => {
+        chooseSort(option);
+        closeSortMenu();
+        sortTrigger.focus();
+      });
+      option.addEventListener('keydown', event => {
+        if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          sortOptions[(index + 1) % sortOptions.length].focus();
+        } else if (event.key === 'ArrowUp') {
+          event.preventDefault();
+          sortOptions[(index - 1 + sortOptions.length) % sortOptions.length].focus();
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          sortOptions[0].focus();
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          sortOptions[sortOptions.length - 1].focus();
+        }
+      });
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !sortPop.hidden) {
+        closeSortMenu();
+        sortTrigger.focus();
+      }
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!sortPop.hidden && !event.target.closest('.sort-menu')) closeSortMenu();
+    });
+  }
+
+  // A stale cached index.html may still ship the native <select id="sort">
+  // markup. Wire it as a fallback so sorting keeps working (and the shell
+  // refreshes on the next network-first load) instead of going dead.
+  if (!sortTrigger && sortSelect) {
+    sortSelect.addEventListener('change', () => {
+      sortMode = sortSelect.value;
+      applySort();
+    });
+  }
+
+  // Staggered reveal as cards enter the viewport.
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      let batch = 0;
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const card = entry.target;
+        card.style.setProperty('--r', String(batch++));
+        card.classList.remove('pre-reveal');
+        card.classList.add('is-in');
+        observer.unobserve(card);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    cards.forEach(card => {
+      card.classList.add('pre-reveal');
+      observer.observe(card);
+    });
   }
 
   document.addEventListener('keydown', event => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       search.focus();
+      search.select();
     }
   });
   search.addEventListener('input', () => {
     filter.query = search.value;
     applyFilter();
   });
+  search.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      search.value = '';
+      filter.query = '';
+      applyFilter();
+    }
+  });
+  if (searchClear) {
+    searchClear.addEventListener('click', () => {
+      search.value = '';
+      filter.query = '';
+      applyFilter();
+      search.focus();
+    });
+  }
+
+  // Scroll chrome: masthead state, reading-progress line, floating back-to-top.
+  let scrollTicking = false;
+
+  function updateScrollChrome() {
+    scrollTicking = false;
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0;
+    if (scrollProgress) scrollProgress.style.width = `${(progress * 100).toFixed(2)}%`;
+    if (masthead) masthead.classList.toggle('is-scrolled', doc.scrollTop > 6);
+    if (floatTop) {
+      floatTop.classList.toggle('is-visible', doc.scrollTop > 520);
+      floatTop.style.setProperty('--p', (progress * 100).toFixed(1));
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(updateScrollChrome);
+  }, { passive: true });
+  updateScrollChrome();
+
+  if (floatTop) {
+    floatTop.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+
   renderFilters();
   applyFilter();
 })();
