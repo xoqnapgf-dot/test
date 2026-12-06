@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-06
+
+- Comprehensively refreshed the gallery lobby: animated hero artwork (drifting orbits, rotating halo, floating motes) with live exhibit statistics, masthead navigation with a scroll-progress line, and a floating back-to-top progress ring.
+- Added per-category counts to the filter chips, a sort control (default / title / category) that keeps museum accession numbers fixed, a search clear button and Escape-to-clear.
+- Polished the collection with staggered scroll reveals, cover image fade-in with placeholder fallback, light-sweep hover effects, gold hairline accents, clamped descriptions and equal-height card rhythm; refined typography, controls, colophon and footer throughout.
+- Replaced the search glyph with an inline SVG magnifier so the icon renders consistently on every platform.
+- Replaced the native sort `<select>` with a designed dropdown menu (dark glass panel, glowing selected dot, rotating chevron) with full keyboard and screen-reader support, since the system popup could not be styled.
+
 ## 2026-12-03
 
 - Removed two user-designated documents from the current working tree.

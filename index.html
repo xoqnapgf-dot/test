@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d0e12">
+<meta name="theme-color" content="#0b0c11">
 <meta name="description" content="AI作品试验展厅：浏览、预览并进入每个独立项目。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,26 +17,44 @@
 <body>
 <div class="grain" aria-hidden="true"></div>
 <header class="masthead">
-  <a class="wordmark" href="./" aria-label="展厅首页"><span class="seal">A</span><span>AI WORKS<span class="wordmark-small"> / 试验展厅</span></span></a>
+  <div class="masthead-left">
+    <a class="wordmark" href="./" aria-label="展厅首页"><span class="seal">A</span><span>AI WORKS<span class="wordmark-small"> / 试验展厅</span></span></a>
+    <nav class="masthead-nav" aria-label="主导航">
+      <a href="#collection">展品目录</a>
+      <a href="#about">关于展厅</a>
+    </nav>
+  </div>
   <div class="masthead-right">
-    <span class="live-pill"><span class="live-dot"></span><span>151 EXHIBITS</span></span>
+    <span class="live-pill"><span class="live-dot"></span><span id="live-count">151 EXHIBITS</span></span>
     <span class="edition">NO. 01 — 2026</span>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><i id="scroll-progress"></i></div>
 </header>
 <main>
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow"><span>独立创作 · 浏览器现场</span><span class="eyebrow-rule"></span><span>EXPERIMENTAL ARCHIVE</span></p>
       <h1>让每一次尝试<br><em>都有一间展室。</em></h1>
-      <p class="hero-desc">这是一个持续生长的 AI 作品试验场。实时 MV、3D 魔方、着色器短片、游戏原型与世界观档案被安放在各自展柜中，点开即可进入完整作品。</p>
+      <p class="hero-desc">这是一个持续生长的 AI 作品试验场。实时 MV、3D 魔方、着色器短片、游戏原型与世界观档案，各自陈列在独立展柜中，点开即可进入完整作品。</p>
       <div class="hero-actions">
         <a class="scroll-cue" href="#collection"><span class="scroll-line"></span>浏览展品目录 <span>↓</span></a>
-        <span class="hero-stats">140 个独立项目 · 11 件单文件作品</span>
       </div>
+      <ul class="hero-stats" aria-label="展厅统计">
+        <li><strong data-stat="total">151</strong><span>件展品</span></li>
+        <li><strong data-stat="projects">140</strong><span>独立项目</span></li>
+        <li><strong data-stat="standalone">11</strong><span>单文件作品</span></li>
+        <li><strong data-stat="categories">6</strong><span>展览类别</span></li>
+      </ul>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+      <span class="hero-halo"></span>
       <div class="hero-prism"><i></i><b></b><span></span></div>
+      <span class="mote" style="--x:15%;--y:27%;--d:.4s;--dur:7.5s;--s:5px"></span>
+      <span class="mote" style="--x:79%;--y:21%;--d:2.1s;--dur:9s;--s:4px"></span>
+      <span class="mote" style="--x:66%;--y:76%;--d:3.4s;--dur:8s;--s:6px"></span>
+      <span class="mote" style="--x:27%;--y:68%;--d:1.2s;--dur:10s;--s:3px"></span>
+      <span class="mote" style="--x:87%;--y:57%;--d:4.6s;--dur:8.6s;--s:4px"></span>
       <span class="hero-coordinate coordinate-a">FIELD 01</span><span class="hero-coordinate coordinate-b">EXHIBIT 151</span>
       <span class="hero-index">FIELD<br>STUDY<br><strong>001</strong></span>
       <span class="hero-caption">IDEAS IN MOTION<br>WEB / SOUND / PLAY</span>
@@ -56,19 +74,39 @@
         <div id="filters" class="filters" role="group" aria-label="按类别筛选"></div>
         <span id="result-count" class="result-count" aria-live="polite"></span>
       </div>
-      <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索作品名称、技术或关键词" autocomplete="off"><kbd>⌘ K</kbd></label>
+      <div class="controls-right">
+        <div class="sort-menu">
+          <button type="button" class="sort-trigger" id="sort-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="sort-pop">
+            <span class="sort-cap">排序</span>
+            <span class="sort-value" id="sort-value">默认顺序</span>
+            <svg class="sort-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sort-pop" id="sort-pop" role="menu" aria-label="排序方式" hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" data-value="default" class="sort-option">默认顺序</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-value="title" class="sort-option">按标题</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-value="category" class="sort-option">按分类</button>
+          </div>
+        </div>
+        <div class="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20.5 20.5 16.7 16.7"></path></svg>
+          <input id="search" type="search" placeholder="搜索作品名称、技术或关键词" autocomplete="off" aria-label="搜索展品">
+          <kbd class="search-kbd" aria-hidden="true">⌘ K</kbd>
+          <button type="button" id="search-clear" class="search-clear" hidden aria-label="清除搜索">✕</button>
+        </div>
+      </div>
     </div>
     <div id="collection-grid" class="collection-grid"></div>
     <p id="empty-state" class="empty-state" hidden>没有匹配的展品。试试别的关键词或切换分类。</p>
   </section>
 
-  <section class="colophon">
+  <section id="about" class="colophon" aria-labelledby="about-title">
     <div class="colophon-mark">A<span>W</span></div>
-    <div><p class="eyebrow">A NOTE FROM THE STUDIO</p><h2>作品仍在继续。</h2><p>新展品会陆续加入。可交互项目的数据由各自作品在本机保存；本展厅只负责带你抵达。</p></div>
+    <div><p class="eyebrow">A NOTE FROM THE STUDIO</p><h2 id="about-title">作品仍在继续。</h2><p>新展品会陆续加入。可交互项目的数据由各自作品在本机保存；本展厅只负责带你抵达。</p></div>
     <a href="#collection" class="back-top">回到展品目录 <span>↑</span></a>
   </section>
 </main>
 <footer class="site-footer"><span>AI WORKS GALLERY</span><span>静态展厅 · 适配 GitHub Pages &amp; 离线访问</span><span>BUILT TO BE EXPLORED</span></footer>
+<button id="float-top" class="float-top" type="button" aria-label="回到顶部"><span aria-hidden="true">↑</span></button>
 
 <script src="./gallery.js" defer></script>
 <script>
