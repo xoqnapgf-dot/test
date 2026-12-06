@@ -865,6 +865,22 @@ a {
   box-shadow: 0 0 8px rgba(227, 194, 135, 0.9);
 }
 
+/* Hidden mirror of the sort state: keeps older cached gallery.js builds that
+   listen on #sort working while the shell refreshes. */
+.sort-legacy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 .search-wrap {
   height: 38px;
   min-width: 300px;

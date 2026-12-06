@@ -7,6 +7,7 @@
 - Polished the collection with staggered scroll reveals, cover image fade-in with placeholder fallback, light-sweep hover effects, gold hairline accents, clamped descriptions and equal-height card rhythm; refined typography, controls, colophon and footer throughout.
 - Replaced the search glyph with an inline SVG magnifier so the icon renders consistently on every platform.
 - Replaced the native sort `<select>` with a designed dropdown menu (dark glass panel, glowing selected dot, rotating chevron) with full keyboard and screen-reader support, since the system popup could not be styled.
+- Hardened the shell against mixed-version loads (a stale cached `gallery.js` next to a fresh `index.html` left the sort control dead): assets are now version-stamped with `?v=`, the menu keeps a hidden `#sort` mirror in sync so older cached scripts that listen on it still sort, and new scripts fall back to wiring a legacy native select when the cached markup is older.
 
 ## 2026-12-03
 

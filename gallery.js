@@ -321,6 +321,7 @@
   const sortTrigger = document.getElementById('sort-trigger');
   const sortPop = document.getElementById('sort-pop');
   const sortValue = document.getElementById('sort-value');
+  const sortSelect = document.getElementById('sort');
   const sortOptions = sortPop ? Array.from(sortPop.querySelectorAll('.sort-option')) : [];
   let sortMode = 'default';
 
@@ -357,6 +358,10 @@
     sortMode = option.dataset.value;
     if (sortValue) sortValue.textContent = option.textContent.trim();
     sortOptions.forEach(item => item.setAttribute('aria-checked', String(item === option)));
+    if (sortSelect && sortSelect.value !== sortMode) {
+      sortSelect.value = sortMode;
+      sortSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    }
     applySort();
   }
 
@@ -401,6 +406,16 @@
     });
     document.addEventListener('pointerdown', event => {
       if (!sortPop.hidden && !event.target.closest('.sort-menu')) closeSortMenu();
+    });
+  }
+
+  // A stale cached index.html may still ship the native <select id="sort">
+  // markup. Wire it as a fallback so sorting keeps working (and the shell
+  // refreshes on the next network-first load) instead of going dead.
+  if (!sortTrigger && sortSelect) {
+    sortSelect.addEventListener('change', () => {
+      sortMode = sortSelect.value;
+      applySort();
     });
   }
 

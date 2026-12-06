@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" href="./icons/icon-192.png" sizes="192x192">
-<link rel="stylesheet" href="./gallery.css">
+<link rel="stylesheet" href="./gallery.css?v=20261206-1">
 <title>试验展厅 · AI Works Gallery</title>
 </head>
 <body>
@@ -86,6 +86,13 @@
             <button type="button" role="menuitemradio" aria-checked="false" data-value="title" class="sort-option">按标题</button>
             <button type="button" role="menuitemradio" aria-checked="false" data-value="category" class="sort-option">按分类</button>
           </div>
+          <!-- Kept in sync by the menu so a stale cached gallery.js that still
+               listens on #sort keeps sorting during a mixed-version load. -->
+          <select id="sort" class="sort-legacy" aria-hidden="true" tabindex="-1">
+            <option value="default">默认顺序</option>
+            <option value="title">按标题</option>
+            <option value="category">按分类</option>
+          </select>
         </div>
         <div class="search-wrap">
           <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20.5 20.5 16.7 16.7"></path></svg>
@@ -108,7 +115,7 @@
 <footer class="site-footer"><span>AI WORKS GALLERY</span><span>静态展厅 · 适配 GitHub Pages &amp; 离线访问</span><span>BUILT TO BE EXPLORED</span></footer>
 <button id="float-top" class="float-top" type="button" aria-label="回到顶部"><span aria-hidden="true">↑</span></button>
 
-<script src="./gallery.js" defer></script>
+<script src="./gallery.js?v=20261206-1" defer></script>
 <script>
 /* Keep the gallery fresh: register the service worker, check for updates on
    load / visibility / every 30 minutes, and reload once a new worker takes over.
