@@ -34,10 +34,10 @@ before(async () => {
 });
 after(async () => { await browser?.close(); if (server) await new Promise(resolve => server.close(resolve)); });
 
-test('gallery opens directly and all 151 works link to real pages', async () => {
+test('gallery opens directly and all 156 works link to real pages', async () => {
   await page.goto(origin, {waitUntil:'load'});
   assert.equal(await page.locator('#gate').count(), 0);
-  assert.equal(await page.locator('.exhibit-card').count(), 151);
+  assert.equal(await page.locator('.exhibit-card').count(), 156);
   const links = await page.locator('.exhibit-card .full-link').evaluateAll(nodes => nodes.map(n => n.href));
   for (const link of links) {
     const result = await page.request.get(link);

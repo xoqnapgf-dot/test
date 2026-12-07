@@ -1,3 +1,5 @@
 # Encrypted deployment output is generated locally, not part of the source checkout.
 /private-deployment/
 /private-deployment.tmp-*/
+# Installed dependencies are rebuilt locally, never committed.
+node_modules/

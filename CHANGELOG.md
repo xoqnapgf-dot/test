@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07
+
+- Added five new exhibits to the gallery catalog: 三清道场设定 · 公理集合论大基数疏证, 好玩之外 · 写给你的游戏品味肖像, 光速アンコール // LIGHT-SPEED ENCORE 实时剧场版 MV, 铸魂者 · THE SOULFORGER 实时交互歌曲 MV, and 铸魂者 · SOULFORGER PJSK 单曲专属音游 (156 total exhibits, 145 projects).
+- Those five are Vite apps whose root `index.html` is only the dev entry, so their cards now link to the built site via a new per-exhibit `entry` field (e.g. `entry: 'dist/index.html'`); built the missing `dist/` for `gemini-4-neon铸魂MV`.
+- Generated `preview.jpg` cover images for the five new projects from their own artwork and refreshed the static hero statistics, collection range and asset version stamps to match the live counts.
+- Updated the gallery tests for the new ids (which include non-ASCII folder names) and now assert that every declared `entry` target exists; added `node_modules/` to `.gitignore`.
+
 ## 2026-12-06
 
 - Comprehensively refreshed the gallery lobby: animated hero artwork (drifting orbits, rotating halo, floating motes) with live exhibit statistics, masthead navigation with a scroll-progress line, and a floating back-to-top progress ring.
