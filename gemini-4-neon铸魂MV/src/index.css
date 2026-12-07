@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "./styles/fonts.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #05070b;
+    color: #efe9de;
+    font-family: "Noto Serif SC", "Cormorant Garamond", serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  button {
+    font-synthesis-weight: none;
+  }
+
+  * {
+    font-synthesis: none;
+  }
+}
+
+.font-serif-display {
+  font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+}
+
+.font-serif-zh {
+  font-family: "Noto Serif SC", "Cormorant Garamond", serif;
+}
+
+.font-mono-draft {
+  font-family: "IBM Plex Mono", "Noto Serif SC", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Engraved subtle thin scrollbar for drawers */
+.custom-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(122, 211, 247, 0.45);
+}
+
+/* Compact range slider styling */
+input[type="range"] {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 0;
+}

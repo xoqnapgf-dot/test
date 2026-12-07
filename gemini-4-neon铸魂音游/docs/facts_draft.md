@@ -1,0 +1,39 @@
+# 《铸魂者》项目事实与数据核查底稿（不进成品）
+
+- 歌曲名：铸魂者 | 来源：用户提供的 GitHub 压缩包文件名 `铸魂者_Suno数据.zip` (https://github.com/xoqnapgf-dot/test/blob/main/%E4%B8%B4%E6%97%B6/%E9%93%B8%E9%AD%82%E8%80%85_Suno%E6%95%B0%E6%8D%AE.zip)
+- 音频文件：`9998203409995911-2fb42a48-136b-482b-9afb-fe03dbc09e39-d6e62fe706db4f419b57d8c4130c8a75.mp3`，大小 5,887,353 字节（约 5.61 MiB / 5.89 MB） | 来源：用户提供的 `歌曲.zip` (https://github.com/xoqnapgf-dot/test/blob/main/%E4%B8%B4%E6%97%B6/%E6%AD%8C%E6%9B%B2.zip)
+- 音频编码参数：MPEG-1 Layer 3 (MP3), 48,000 Hz, VBR (64–320 kbps), 10,552 帧, 精确时长 253.248 秒（4:13） | 来源：Python 逐帧解析 MP3 帧头实测
+- 歌词对齐文件：`歌词对齐.json`，status=`complete`，hoot_cer=`0.812346`，alignment 共 867 个 token，waveform_data 共 512 点，首词 9.002s，末词结束 231.573s | 来源：`铸魂者_Suno数据.zip/歌词对齐.json`
+- MIDI 分轨文件：`音轨MIDI.json`，state=`complete`，共 5 条音轨：Acoustic Grand Piano (program 0, 1854 notes, 0.11–253.00s)、Electric Bass (finger) (program 33, 117 notes, 5.45–253.00s)、Synth Choir (program 54, 802 notes, 9.06–231.31s)、String Ensemble 1 (program 48, 1188 notes, 14.91–253.00s)、drums (is_drum=true, 800 notes, 4.77–242.57s)，总计 4,761 个 MIDI 音符 | 来源：`铸魂者_Suno数据.zip/音轨MIDI.json`
+- 鼓轨 MIDI 键位分布：36(Kick)=127, 38(Snare)=234, 41(Low Floor Tom)=21, 42(Closed Hi-Hat)=400, 49(Crash Cymbal)=5, 50(High Tom)=13 | 来源：`音轨MIDI.json` 统计
+- 精确 BPM 与拍点网格：对 28–235s 内 52 个强拍底鼓(pitch 36)做线性回归，BPM = 87.99844（标称 88 BPM，4/4 拍，每拍 0.681818s，每小节 2.727273s），bar 0 起点 t0 = -0.16867s，平均误差 2.50ms，最大误差 12.80ms | 来源：`音轨MIDI.json` 回归实测
+- 曲式段落（共 12 段 / 约 93 小节）：
+  - Intro (0.00–31.86s, bar 0–11): 德语老人独白、雾境、独奏钢琴 ("Ein neues Gespenst geht um in Europa. Das Gespenst des Individualismus.")
+  - Verse 1 (31.86–62.07s, bar 12–22): Marx 德语说唱，低沉沙哑，鼓点进入 ("Nebel über London, Gaslicht stirbt im Rauch...")
+  - Chorus 1a (62.07–73.72s, bar 23–26): 英语副歌，全鼓组+男声合唱 ("A new ghost walks through Europe, cold and blue...")
+  - Chorus 1b (73.72–84.59s, bar 27–30): 英语副歌重复
+  - Verse 2 (84.59–116.71s, bar 31–42): Dmitri 俄语说唱，冷静精密，钢琴分解+稀疏鼓组 ("Я не стреляю, доктор. Я просто считаю.")
+  - Chorus 2 (116.71–127.63s, bar 43–46): 英语副歌
+  - Verse 3 (127.63–156.28s, bar 47–57): Marx 德语说唱，愤怒加速感，弦乐顿弓 ("Ihr nennt es Freiheit, wenn der Hungernde unterschreibt...")
+  - Bridge (156.28–177.28s, bar 58–64): 德俄双声部交替对诘，鼓组降至钢琴与定音鼓 ("Wem gehören die Produktionsmittel?" / "Тому, кто создал их...")
+  - Verse 4 (177.28–198.51s, bar 65–72): Dmitri 俄语说唱，冷峻低语渐强 ("Вы правы, доктор, этот мир смертельно болен.")
+  - Final Chorus 1 (198.51–210.03s, bar 73–76): 英语终章副歌第一遍（蓄力）
+  - Final Chorus 2 (210.03–231.57s, bar 77–84): 英语终章副歌第二遍（人声双倍时值延展，全合唱与定音鼓轰鸣）
+  - Outro (231.57–253.25s, bar 85–92): 器乐尾声，雾中船笛，钢琴渐隐
+- PJSK (Project SEKAI: Colorful Stage!) 判定窗口参考（秒）：PERFECT ±0.04167s (±2.5 frames @ 60fps), GREAT ±0.08333s (±5 frames), GOOD ±0.10833s (±6.5 frames), BAD ±0.125s (±7.5 frames), MISS >0.125s（Flick / Trace / Critical 略宽松至约 ±0.05s~±0.055s；Hold 尾判与中继点按住即判）；轨道逻辑宽度为 12 单位（PC 端提供贴合键盘限制的 6 轨主区/映射并可选鼠标辅助 Flick/Slide，手机端完整 12 单位可变宽自由音符与多指支持） | 来源：PJSK 社区实测帧数体系（60fps 标准），本项目对键盘与触控手感微调并在 UI 标注
+- PJSK 难度参考：LV.12 (HARD 下位/中下)、LV.23 (EXPERT 入门-中位)、LV.29 (MASTER 中上位)
+- 成品 V2 6 张谱面编译与指法校验实测（`src/data/chartsData.ts`，新增 PJSK `TRACE` 轻触晶珠、`GUIDE` 渐隐叙事光带、平滑 `ease: 'inOut'` 曲线滑条）：
+  - `pc-12` (HARD 12): 414 combo (tap=266, trace=42, flick=18, slide=27, tick=34, crit=74), guides=20, avgNPS=1.84, peakNPS=3.3, maxF=2 (3F=0, 4F=0)
+  - `pc-23` (EXPERT 23): 929 combo (tap=647, trace=76, flick=43, slide=33, tick=97, crit=179), guides=32, avgNPS=4.13, peakNPS=6.6, maxF=2 (3F=0, 4F=0)
+  - `pc-29` (MASTER 29): 1524 combo (tap=1063, trace=86, flick=57, slide=46, tick=226, crit=298), guides=32, avgNPS=6.77, peakNPS=11.0, maxF=3 (3F=36, 4F=0, 单手严格 ≤2 键)
+  - `mobile-12` (HARD 12): 377 combo (tap=241, trace=36, flick=20, slide=25, tick=30, crit=74), guides=20, avgNPS=1.68, peakNPS=2.9, maxF=2 (严格 0 处多指)
+  - `mobile-23` (EXPERT 23): 933 combo (tap=626, trace=65, flick=47, slide=33, tick=129, crit=178), guides=32, avgNPS=4.15, peakNPS=6.2, maxF=2 (严格 0 处多指)
+  - `mobile-29` (MASTER 29): 1628 combo (tap=1003, trace=82, flick=85, slide=62, tick=334, crit=358), guides=32, avgNPS=7.24, peakNPS=16.1, maxF=4 (3F=141, 4F=66, 11 个多指高光段落)
+- 清洗后歌词句数：70 句（德/俄/英三语逐词对齐，全部附中文译文） | 来源：`歌词对齐.json`
+- 本项目使用外部开源字体（全部 SIL Open Font License 1.1，可商用，均已子集化为 woff2 并 base64 内联至 `src/styles/fonts.css`，无外链）：
+  - Cinzel Variable (wght 400–900) | https://github.com/google/fonts/tree/main/ofl/cinzel
+  - Cormorant Garamond Variable Regular & Italic (wght 300–700) | https://github.com/google/fonts/tree/main/ofl/cormorantgaramond
+  - JetBrains Mono Variable (wght 100–800) | https://github.com/google/fonts/tree/main/ofl/jetbrainsmono
+  - Noto Serif SC Variable (wght 200–900, 精确 809 汉字子集) | https://github.com/google/fonts/tree/main/ofl/notoserifsc
+- 本项目生成 AI 美术图：共生成 10 张，全部采用并无损感压缩为 progressive JPG（总计 2.07 MB，含新增 `lobby_opera_hall.jpg` 291.7 KB 与 `parchment_folio.jpg` 207.1 KB），无文字/水印
+- 离线合成音效包：6 套（prism / harp / forge / frost / clockwork / arcade）× 9 种 = 54 个 PCM 缓冲区，遍历校验 0 削波采样，全局峰值 0.8000 (-1.94 dBFS)
