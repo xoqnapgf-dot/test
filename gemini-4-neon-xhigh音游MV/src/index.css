@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #060914;
+    font-family: 'Noto Sans SC', 'Zen Kaku Gothic New', sans-serif;
+  }
+}
+
+.font-impact {
+  font-family: 'Dela Gothic One', 'Zen Kaku Gothic New', 'Noto Sans SC', sans-serif;
+}
+
+.font-kaku {
+  font-family: 'Zen Kaku Gothic New', 'Noto Sans SC', sans-serif;
+}
+
+.font-mincho {
+  font-family: 'Shippori Mincho', 'Noto Sans SC', serif;
+}
+
+.font-zh {
+  font-family: 'Noto Sans SC', 'Zen Kaku Gothic New', sans-serif;
+}
+
+.font-display {
+  font-family: 'Unbounded', 'Dela Gothic One', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Signature rhythm-game angled prism button clip */
+.clip-prism {
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.clip-notch {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+/* Custom thin dark scrollbar inside drawers & modals */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 216, 255, 0.35);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 216, 255, 0.65);
+}
