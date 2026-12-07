@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+@layer base {
+  html, body {
+    font-family: 'Noto Serif SC Subset', 'Songti SC', 'STSong', 'SimSun', serif;
+    font-synthesis: none;
+    background-color: #F6F3EC;
+    color: #1C1E21;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  section[id],
+  article[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  .font-serif {
+    font-family: 'Noto Serif SC Subset', 'Songti SC', 'STSong', 'SimSun', serif;
+    font-synthesis: none;
+  }
+}
+
+.math-serif {
+  font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Times New Roman', 'Noto Serif SC Subset', serif;
+  font-synthesis: none;
+}
