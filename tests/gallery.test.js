@@ -9,11 +9,12 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 test('all project and single-file entries exist without added overlay controls', () => {
   const source = read('gallery.js');
   const block = source.split('const categories =')[0];
-  const ids = Array.from(block.matchAll(/\{ id: '([a-z0-9-]+)'/g), m => m[1]);
+  const entries = Array.from(block.matchAll(/\{ id: '([^']+)'(?:[^}]*?entry: '([^']+)')?/g), m => ({ id: m[1], entry: m[2] }));
   const standalone = Array.from(block.matchAll(/\{ file: '([^']+\.html)'/g), m => m[1]);
-  assert.equal(new Set(ids).size, 140);
+  assert.equal(new Set(entries.map(entry => entry.id)).size, 145);
   assert.equal(new Set(standalone).size, 11);
-  for (const id of ids) {
+  for (const { id, entry } of entries) {
+    assert.ok(fs.existsSync(path.join(root, id, entry || 'index.html')), `${id}/${entry || 'index.html'} missing`);
     assert.ok(fs.existsSync(path.join(root, id, 'index.html')));
     assert.doesNotMatch(read(`${id}/index.html`), /gallery-return\.js/);
   }

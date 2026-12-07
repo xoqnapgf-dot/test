@@ -142,6 +142,11 @@
     { id: 'fengli-de-shui-rap-gemini4', title: '锋利的水：北平地下说唱志 · 五章重制全本', category: 'archives', categoryName: '档案设定', cover: 'fengli-de-shui-rap-gemini4/preview.jpg', mark: 'SHARP', description: '晚清末至民国八年（1910–1919）跨时空地下说唱重制中篇，附五道口防空洞密档、人物档案、跨洲年表与离线黑胶伴奏机。', tags: ['长篇小说', '黑胶伴奏', 'Gemini 4 Neon'] },
     { id: 'zhangsanfeng-divination-qwen4', title: '爻问 · 张三丰真的成仙了吗｜姤之蹇卦读', category: 'archives', categoryName: '档案设定', cover: 'zhangsanfeng-divination-qwen4/preview.jpg', mark: '姤→蹇', description: '天风姤二、四、上三爻动之水山蹇：先校卦，再依朱熹三爻变占法解卦，并以《明史》史料对读信仰尊奉与可核史实。', tags: ['易经解卦', '史料对读', 'Qwen 4 Max'] },
     { id: 'bangdream-archive-promo-gemini4-neon', title: 'MyGO!!!!! × Ave Mujica 资料库 · 宣传短片', category: 'moving-image', categoryName: '实时影像', cover: 'bangdream-archive-promo-gemini4-neon/preview.jpg', mark: '01:26', description: '1 分 26 秒 1920×1080 实时宣传短片：三实例 iframe 驱动真实档案站界面，全程水平正投影、零硬切连续镜头与 84 事件合成音效轨。', tags: ['实时短片', 'MyGO / Ave Mujica', 'Gemini 4 Neon'] },
+    { id: 'GEMINI4三清量级分析', entry: 'dist/index.html', title: '三清道场设定 · 公理集合论大基数疏证', category: 'archives', categoryName: '档案设定', cover: 'GEMINI4三清量级分析/preview.jpg', coverPos: 'center top', mark: 'ℵ', description: '把《三清道场》自在天·禹余天·清微天的段落逐句疏证到大基数谱系：强不可达、马洛、弱紧、微妙与不可言说，每条论断附核实出处。', tags: ['大基数疏证', '设定考据', 'Gemini 4'] },
+    { id: 'gemini-4-carbon-high_gpt-6-astra-max游戏口味分析', entry: 'dist/index.html', title: '好玩之外 · 写给你的游戏品味肖像', category: 'archives', categoryName: '档案设定', cover: 'gemini-4-carbon-high_gpt-6-astra-max游戏口味分析/preview.jpg', mark: '86', description: '读完 86 篇真实游戏评价生成的交互式品味肖像：四维散点、八组类型偏好、原评全文检索、可收藏推荐与本地待玩清单。', tags: ['游戏品味', '交互分析', 'Gemini 4 Carbon / GPT-6 Astra Max'] },
+    { id: 'gemini-4-neon-xhigh音游MV', entry: 'dist/index.html', title: '光速アンコール // LIGHT-SPEED ENCORE · 实时剧场版 MV', category: 'moving-image', categoryName: '实时影像', cover: 'gemini-4-neon-xhigh音游MV/preview.jpg', mark: '3:22', description: '3 分 22 秒实时剧场版 MV：五声部 MIDI 与纠偏后的词级对齐驱动逐句演出，BPM 189 的音游式判定视觉全程在浏览器里实时合成。', tags: ['实时 MV', '音游视觉', 'Gemini 4 Neon'] },
+    { id: 'gemini-4-neon铸魂MV', entry: 'dist/index.html', title: '铸魂者 · THE SOULFORGER — 实时交互歌曲 MV', category: 'moving-image', categoryName: '实时影像', cover: 'gemini-4-neon铸魂MV/preview.jpg', mark: '4:13', description: '德/俄/英三语实时交互电影级歌曲 MV：4,761 个 MIDI 音符与 867 条词级歌词对齐驱动逐句构图，支持在线放映与 1080p MP4/WebM 离线导出。', tags: ['实时 MV', 'MIDI 驱动', 'Gemini 4 Neon'] },
+    { id: 'gemini-4-neon铸魂音游', entry: 'dist/index.html', title: '铸魂者 · SOULFORGER — PJSK 单曲专属音游', category: 'games', categoryName: '游戏原型', cover: 'gemini-4-neon铸魂音游/preview.jpg', mark: 'LV.29', description: '为《铸魂者》单曲定制的浏览器音游：PJSK 判定窗口、六张校验谱面、TRACE 轻触与滑条，键盘/触控双操作随 88 BPM 十二段曲式推进。', tags: ['音游', 'PJSK 判定', 'Gemini 4 Neon'] },
   ];
 
   // Single-file works are kept together in standalone/.
@@ -190,7 +195,10 @@
   }
 
   function exhibitUrl(exhibit) {
-    return exhibit.standalone ? `./standalone/${encodeURIComponent(exhibit.file)}` : `./${exhibit.id}/index.html`;
+    if (exhibit.standalone) return `./standalone/${encodeURIComponent(exhibit.file)}`;
+    // Vite projects ship their static site in dist/; their root index.html is
+    // only the dev entry, so those cards link to the built page.
+    return exhibit.entry ? `./${exhibit.id}/${exhibit.entry}` : `./${exhibit.id}/index.html`;
   }
 
   function makeCard(exhibit, index) {
