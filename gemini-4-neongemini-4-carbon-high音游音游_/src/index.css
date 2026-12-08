@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@import "./styles/fonts.css";
+
+@theme {
+  --font-sans: "Outfit", "Noto Sans SC", "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
+  --font-jp: "Outfit", "Zen Kaku Gothic New", "Noto Sans SC", ui-sans-serif, sans-serif;
+  --font-display: "Outfit", "Zen Kaku Gothic New", "Noto Sans SC", ui-sans-serif, sans-serif;
+  --font-serif: "Cormorant Garamond", "Zen Kaku Gothic New", "Noto Sans SC", Georgia, serif;
+  --font-mono: "JetBrains Mono", "Outfit", "Noto Sans SC", ui-monospace, monospace;
+}
+
+.font-jp {
+  font-family: var(--font-jp);
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f5f2eb;
+    color: #172033;
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  select {
+    font-family: inherit;
+  }
+}
+
+/* Smooth glass vinyl spin when previewing chorus */
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: vinyl-spin 11s linear infinite;
+}
+
+/* Miniature live preview equalizer bars */
+@keyframes eq-bounce {
+  0%, 100% { height: 28%; }
+  50% { height: 100%; }
+}
+
+.eq-bar-1 { animation: eq-bounce 0.56s ease-in-out infinite; }
+.eq-bar-2 { animation: eq-bounce 0.42s ease-in-out 0.14s infinite; }
+.eq-bar-3 { animation: eq-bounce 0.64s ease-in-out 0.08s infinite; }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect user reduced-motion preference cleanly */
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3 {
+    animation: none !important;
+  }
+}
