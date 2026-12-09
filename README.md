@@ -9,7 +9,7 @@ Each project is a fresh test: it is built from scratch, without reading earlier 
 
 ## Gallery and iPhone home-screen app
 
-The root [`index.html`](index.html) is the gallery. It lists 145 project folders and 11 standalone HTML works in [`standalone/`](standalone/), with search, category filters with live counts, sorting and links to the full works. Works open in the same tab, so the browser back button or supported system gesture returns to the gallery without covering the artwork.
+The root [`index.html`](index.html) is the gallery. It lists 147 project folders and 11 standalone HTML works in [`standalone/`](standalone/), with search, category filters with live counts, sorting and links to the full works. Works open in the same tab, so the browser back button or supported system gesture returns to the gallery without covering the artwork.
 
 **This is a public, unencrypted website.** Anyone with the URL or repository access can browse the works and the Suno data. Do not publish private content or credentials here. Making the repository private later does not necessarily make GitHub Pages private, and old public versions may remain in copies or caches.
 
@@ -162,3 +162,5 @@ GitHub Pages publishes `main:/` at <https://xoqnapgf-dot.github.io/test/>; chang
 | [`gemini-4-neon-xhigh音游MV/`](gemini-4-neon-xhigh音游MV/) | **光速アンコール // LIGHT-SPEED ENCORE · 实时剧场版 MV** — 3′22″ real-time theatrical MV driven by five-part MIDI and corrected word-level alignment, with BPM 189 rhythm-game judgment visuals synthesized live in the browser (`Gemini 4 Neon`). Open `gemini-4-neon-xhigh音游MV/dist/index.html`. |
 | [`gemini-4-neon铸魂MV/`](gemini-4-neon铸魂MV/) | **铸魂者 · THE SOULFORGER — 实时交互歌曲 MV** — German/English/Russian interactive cinematic MV driven by 4,761 MIDI notes and 867 word-level lyric alignments, with online playback and 1080p MP4/WebM export (`Gemini 4 Neon`). Open `gemini-4-neon铸魂MV/dist/index.html`. |
 | [`gemini-4-neon铸魂音游/`](gemini-4-neon铸魂音游/) | **铸魂者 · SOULFORGER — PJSK 单曲专属音游** — browser rhythm game built for the Soulforgers single: PJSK judgment windows, six verified charts, trace notes and slides, keyboard and touch play across the 88 BPM twelve-section form (`Gemini 4 Neon`). Open `gemini-4-neon铸魂音游/dist/index.html`. |
+| [`gemini-4-neongemini-4-carbon-high音游音游_/`](gemini-4-neongemini-4-carbon-high音游音游_/) | **光速アンコール · APPEND Lv.31 单曲音游** — a 12-lane rhythm game for the complete song, with six-finger charts, PJSK/Our Notes judgments, section practice and loops, audio calibration, and configurable visuals. Open `gemini-4-neongemini-4-carbon-high音游音游_/dist/index.html`. |
+| [`gemini-4-neon鸡狗资料库视频2/`](gemini-4-neon鸡狗资料库视频2/) | **MyGO!!!!! × Ave Mujica 资料库 · 宣传短片** — distinct 76-second, 1920×1080 offline-playable real-time promo with synced SFX and MP4 export. Open `gemini-4-neon鸡狗资料库视频2/dist/index.html`. |

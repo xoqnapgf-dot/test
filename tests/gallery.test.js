@@ -11,8 +11,14 @@ test('all project and single-file entries exist without added overlay controls',
   const block = source.split('const categories =')[0];
   const entries = Array.from(block.matchAll(/\{ id: '([^']+)'(?:[^}]*?entry: '([^']+)')?/g), m => ({ id: m[1], entry: m[2] }));
   const standalone = Array.from(block.matchAll(/\{ file: '([^']+\.html)'/g), m => m[1]);
-  assert.equal(new Set(entries.map(entry => entry.id)).size, 145);
-  assert.equal(new Set(standalone).size, 11);
+  assert.equal(entries.length, 147);
+  assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length, 'project ids must be unique');
+  assert.equal(standalone.length, 11);
+  assert.equal(new Set(standalone).size, standalone.length, 'standalone files must be unique');
+  assert.ok(entries.some(({ id }) => id === 'gemini-4-neongemini-4-carbon-high音游音游_'), 'the new rhythm game should be catalogued');
+  assert.ok(entries.some(({ id }) => id === 'bangdream-archive-promo-gemini4-neon'), 'the original 86-second promo should remain catalogued');
+  assert.ok(entries.some(({ id }) => id === 'gemini-4-neon鸡狗资料库视频2'), 'the distinct 76-second promo should be catalogued separately from the existing cut');
+  assert.equal((block.match(/title: 'MyGO!!!!! × Ave Mujica 资料库 · 宣传短片'/g) || []).length, 2, 'both distinct cuts should remain listed under their shared title');
   for (const { id, entry } of entries) {
     assert.ok(fs.existsSync(path.join(root, id, entry || 'index.html')), `${id}/${entry || 'index.html'} missing`);
     assert.ok(fs.existsSync(path.join(root, id, 'index.html')));

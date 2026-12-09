@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-09
+
+- Added two distinct exhibits: 光速アンコール · APPEND Lv.31 单曲音游 and the 76-second MyGO!!!!! × Ave Mujica archive promo, each linked to its built `dist/index.html` with its own preview image.
+- Kept the existing 1:26 MyGO!!!!! × Ave Mujica promo alongside the new 1:16 cut. Although their titles match, the builds, durations and content differ, so both have separate gallery cards; their duration marks and descriptions distinguish them.
+- Updated the gallery's static counters, asset version stamps, README project table, and project-count tests: 158 exhibits (147 projects + 11 standalone works).
+
 ## 2026-12-07
 
 - Added five new exhibits to the gallery catalog: 三清道场设定 · 公理集合论大基数疏证, 好玩之外 · 写给你的游戏品味肖像, 光速アンコール // LIGHT-SPEED ENCORE 实时剧场版 MV, 铸魂者 · THE SOULFORGER 实时交互歌曲 MV, and 铸魂者 · SOULFORGER PJSK 单曲专属音游 (156 total exhibits, 145 projects).
