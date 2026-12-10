@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@import "./styles/fonts.css";
+
+:root,
+:root[data-paper="rice"] {
+  --paper-bg: #F6F3EC;
+  --paper-card: #EDE8DC;
+  --paper-surface: #FBF9F4;
+  --ink-primary: #1D1B18;
+  --ink-secondary: #534E45;
+  --ink-muted: #767064;
+  --border-hairline: #D6CFC0;
+  --border-strong: #B6ADA0;
+  --accent-seal: #9E3B2B;
+  --accent-wall: #2D4A5E;
+}
+
+:root[data-paper="slate"] {
+  --paper-bg: #EAE9E2;
+  --paper-card: #E0DFD6;
+  --paper-surface: #F2F1EB;
+  --ink-primary: #1A1A18;
+  --ink-secondary: #4B4A44;
+  --ink-muted: #6C6B63;
+  --border-hairline: #C8C6BA;
+  --border-strong: #A4A296;
+  --accent-seal: #943426;
+  --accent-wall: #254154;
+}
+
+html {
+  font-family: "HuijieSerif", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+.font-sans-ui {
+  font-family: "HuijieSerif", "Noto Serif SC", system-ui, -apple-system, sans-serif;
+}
+
+/* Semantic mathematical typography — genuine <sup> and <sub> without Unicode spacing glitches */
+.math-expr {
+  font-family: "HuijieMath", "HuijieMathFallback", "HuijieSerif", "Cambria Math", "STIX Two Math", Georgia, serif;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.math-formula-block .math-expr {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.math-sup,
+.math-sub {
+  font-size: 0.74em;
+  line-height: 1;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.math-sup {
+  top: -0.46em;
+}
+
+.math-sub {
+  bottom: -0.24em;
+}
+
+/* Nested exponents (e.g. Ω^{Ω^{ω}}) stay crisp and well-proportioned */
+.math-sup .math-sup {
+  font-size: 0.82em;
+  top: -0.34em;
+}
+
+.math-sub .math-sub {
+  font-size: 0.84em;
+  bottom: -0.18em;
+}
+
+/* Paired stacked sup+sub (e.g. Π^{1}_{2}, ω_{1}^{CK}) */
+.math-subsup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 0.92;
+  margin-left: 0.04em;
+  margin-right: 0.04em;
+}
+
+.math-subsup > .math-sup,
+.math-subsup > .math-sub {
+  position: static;
+  top: auto;
+  bottom: auto;
+  font-size: 0.68em;
+  line-height: 1.05;
+}
+
+/* Ensure zero faux-bold synthesis when genuine 700 weight is embedded */
+h1, h2, h3, strong, b, .font-bold {
+  font-synthesis-weight: none;
+}
