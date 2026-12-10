@@ -1,0 +1,334 @@
+@import "tailwindcss";
+@import "./styles/fonts.css";
+
+@theme {
+  --color-paper: #F4EDE0;
+  --color-paper-light: #FAF6ED;
+  --color-kraft: #E6DAC2;
+  --color-kraft-deep: #D6C6A6;
+  --color-ink: #1A1613;
+  --color-ink-soft: #483E34;
+  --color-ink-muted: #645648;
+  --color-desk: #14110F;
+  --color-desk-soft: #211D19;
+  --color-desk-line: #3F362E;
+  --color-vermilion: #A3221A;
+  --color-vermilion-bright: #DC4A3D;
+  --color-vermilion-soft: #F3DFDC;
+  --color-cobalt: #1A3963;
+  --color-cobalt-bright: #73A6E5;
+  --color-cobalt-soft: #E1EAF5;
+  --color-blueprint: #0E273F;
+  --color-blueprint-mid: #163A5B;
+  --color-blueprint-line: #3E6D98;
+  --color-emerald: #185141;
+  --color-emerald-soft: #E0ECE7;
+  --color-brass: #7B5716;
+  --color-brass-bright: #D9AC54;
+
+  --font-serif: "ArchiveSerif", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+  --font-hand: "ArchiveKai", "Kaiti SC", "STKaiti", "ArchiveSerif", serif;
+  --font-mono: "ArchiveMono", "ArchiveSerif", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: rgba(163, 34, 26, 0.22);
+  color: #1A1613;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #14110F;
+  color: #1A1613;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.72;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+  font-synthesis: none;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Museum-grade cotton-rag archival paper with subtle deckle warmth */
+.paper-surface {
+  background-color: #F4EDE0;
+  background-image:
+    radial-gradient(ellipse at 14% 10%, rgba(255, 253, 246, 0.78) 0%, transparent 52%),
+    radial-gradient(ellipse at 88% 90%, rgba(190, 166, 128, 0.28) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(255, 252, 245, 0.16) 0%, rgba(185, 160, 122, 0.07) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.036'/%3E%3C/svg%3E");
+}
+
+/* Aged manila / kraft folder paper */
+.kraft-surface {
+  background-color: #E6DAC2;
+  background-image:
+    radial-gradient(ellipse at 80% 10%, rgba(255, 249, 236, 0.36) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(255, 250, 240, 0.22) 0%, rgba(154, 128, 92, 0.15) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Dark smoked walnut archival desk with warm brass lamp vignette */
+.desk-surface {
+  background-color: #14110F;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(92, 68, 44, 0.26) 0%, transparent 60%),
+    radial-gradient(circle at 18% 25%, rgba(72, 52, 34, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 84% 78%, rgba(163, 34, 26, 0.09) 0%, transparent 46%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 240, 220, 0.012) 0px,
+      rgba(255, 240, 220, 0.012) 1px,
+      transparent 1px,
+      transparent 96px
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* Republic-era vermilion ruled ledger double frame (朱丝栏) */
+.zhusi-frame {
+  border: 2px solid #9B241D;
+  box-shadow:
+    inset 0 0 0 3px #FAF6ED,
+    inset 0 0 0 4px rgba(155, 36, 29, 0.48),
+    0 12px 32px -18px rgba(26, 22, 19, 0.35);
+}
+
+/* Double-bordered ink folio frame with tactile paper stack shadow */
+.ink-double-frame {
+  border: 2px solid #26201A;
+  box-shadow:
+    inset 0 0 0 3px #F4EDE0,
+    inset 0 0 0 4px rgba(38, 32, 26, 0.38),
+    0 24px 60px -16px rgba(0, 0, 0, 0.78),
+    0 4px 0 -1px #DFD2B8,
+    0 5px 0 0 #26201A;
+}
+
+/* Subtle archival card elevation (paper sheet lifted slightly off board) */
+.folio-card {
+  background-color: #FAF6ED;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 6px 18px -12px rgba(26, 22, 19, 0.32),
+    0 2px 0 rgba(26, 22, 19, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.folio-card:hover {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 14px 28px -14px rgba(26, 22, 19, 0.42),
+    0 3px 0 rgba(163, 34, 26, 0.22);
+}
+
+/* Cyanotype Prussian blueprint grid */
+.blueprint-surface {
+  background-color: #0E273F;
+  background-image:
+    linear-gradient(rgba(191, 223, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(191, 223, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(191, 223, 255, 0.036) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(191, 223, 255, 0.036) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, rgba(46, 114, 174, 0.38), transparent 64%);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px, 100% 100%;
+}
+
+/* Ruled red-line forensic slip */
+.lined-slip {
+  background-color: #FAF6ED;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 29px,
+    rgba(163, 34, 26, 0.13) 29px,
+    rgba(163, 34, 26, 0.13) 30px
+  );
+  box-shadow: 0 10px 26px -14px rgba(26, 22, 19, 0.35);
+}
+
+/* Mimeographed censorship sheet for intercepted 1919 bulletin board */
+.mimeo-slip {
+  background-color: #F6F0E2;
+  background-image:
+    linear-gradient(180deg, rgba(255, 252, 245, 0.65) 0%, rgba(218, 204, 178, 0.25) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  color: #1A1613;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Underground masking-tape margin note */
+.margin-note-card {
+  position: relative;
+  background-color: #E6F0EB;
+  border-left: 3px solid #185141;
+  border-top: 1px dashed rgba(24, 81, 65, 0.38);
+  border-right: 1px dashed rgba(24, 81, 65, 0.38);
+  border-bottom: 1px dashed rgba(24, 81, 65, 0.38);
+}
+
+/* Historical audit note box */
+.audit-box {
+  background-color: #E4ECF6;
+  border-left: 3px solid #1A3963;
+  border-top: 1px solid rgba(26, 57, 99, 0.26);
+  border-right: 1px solid rgba(26, 57, 99, 0.26);
+  border-bottom: 1px solid rgba(26, 57, 99, 0.26);
+}
+
+/* Museum archival photo frame with inner brass mat hairline & subtle corner guards */
+.archival-photo-frame {
+  position: relative;
+  background-color: #1D1814;
+  border: 1px solid #3C3228;
+  padding: 7px;
+  box-shadow:
+    inset 0 0 0 1px rgba(217, 172, 84, 0.22),
+    0 12px 28px -12px rgba(18, 14, 11, 0.55);
+}
+
+.archival-photo-frame::before,
+.archival-photo-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(217, 172, 84, 0.68);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.archival-photo-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.archival-photo-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+/* Crisp double-rule engraved seal stamp (zero text blur) */
+.dossier-seal {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+/* Interactive black-ink censorship bar */
+.redacted-hidden {
+  background-color: #1A1613;
+  color: transparent;
+  border-radius: 1px;
+  padding: 1px 4px;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: inset 0 -1px 0 rgba(163, 34, 26, 0.65);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.redacted-hidden:hover {
+  background-color: #362B24;
+  color: rgba(250, 246, 237, 0.55);
+}
+
+.redacted-revealed {
+  background-color: #F5E0DC;
+  color: #7D1711;
+  border-bottom: 1.5px dashed #A3221A;
+  padding: 1px 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Vinyl spin & DJ scratch animations */
+@keyframes vinyl-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.vinyl-spinning {
+  animation: vinyl-spin 2.2s linear infinite;
+}
+
+@keyframes scratch-jolt {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-30deg); }
+  55% { transform: rotate(26deg); }
+  80% { transform: rotate(-12deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.vinyl-scratch {
+  animation: scratch-jolt 0.32s ease-out;
+}
+
+@keyframes rewind-spin {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.vinyl-rewind {
+  animation: rewind-spin 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #A3221A;
+  outline-offset: 2px;
+}
+
+/* Subtle archival scrollbar for modals and drawers */
+.archival-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.archival-scroll::-webkit-scrollbar-track {
+  background: #EAE0CC;
+}
+.archival-scroll::-webkit-scrollbar-thumb {
+  background: #A99577;
+  border: 2px solid #EAE0CC;
+}

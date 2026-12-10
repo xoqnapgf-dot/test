@@ -1,0 +1,468 @@
+@import "./styles/embeddedFonts.css";
+@import "tailwindcss";
+
+:root {
+  /* Mulberry Xuan Paper (熟宣桑皮纸) */
+  --paper: #f4efe4;
+  --paper-deep: #e8dfc9;
+  --paper-soft: #faf6ed;
+
+  /* Warm Pine-Soot Ink Rubbing (松烟乌金拓 — zero cold tech slate) */
+  --stone: #181613;
+  --stone-card: #211e1a;
+  --stone-elev: #29241e;
+  --stone-line: #463c30;
+  --stone-ink: #ede5d6;
+  --stone-muted: #b3aa99;
+
+  /* Song Celadon Morning Mist (天青素绡雾) */
+  --mist-start: #eaeee9;
+  --mist-end: #f4f6f3;
+
+  /* Mineral Inks (松烟墨 · 朱砂 · 石青 · 旧黄铜) */
+  --ink: #1d1b17;
+  --ink-soft: #3a362e;
+  --ink-muted: #5c5549;
+  --rule: #cabfa9;
+  --rule-strong: #9e8b69;
+  --rule-light: #dfd6c3;
+  --cinnabar: #a63826;
+  --cinnabar-bright: #d4644e;
+  --cinnabar-tint: #f4e6e0;
+  --azurite: #285360;
+  --azurite-bright: #7eb0be;
+  --azurite-tint: #e2ecef;
+  --brass: #876429;
+  --brass-bright: #c8a362;
+  --brass-tint: #efe6d3;
+
+  --font-serif: "BookNotoSerifSC", "BookMathOps", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-math: "BookSTIXTwo", "BookMathOps", "BookNotoSerifSC", "STIX Two Text", "Cambria Math", Georgia, serif;
+  --font-ui: "BookNotoSerifSC", "BookMathOps", "Noto Serif SC", "PingFang SC", "Microsoft YaHei", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    overflow-x: clip;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  /* Strictly use embedded true weights (400 / 700), never synthetic faux-bold */
+  h1, h2, h3, h4, strong, b, th {
+    font-weight: 700;
+    font-synthesis: none;
+  }
+
+  em, i, var {
+    font-synthesis: style;
+  }
+}
+
+/* Reading body scale toggle for accessibility / astigmatism */
+.reader-root {
+  --body-size: 1.09rem;
+  --body-leading: 2.02;
+  --prose-gap: 1.5rem;
+}
+
+.reader-root.reader-large {
+  --body-size: 1.25rem;
+  --body-leading: 2.08;
+  --prose-gap: 1.72rem;
+}
+
+.story-prose p {
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  color: var(--ink);
+  margin: 0 0 var(--prose-gap) 0;
+  text-align: left;
+  letter-spacing: 0.02em;
+  overflow-wrap: break-word;
+}
+
+.story-prose-dark p {
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  color: var(--stone-ink);
+  margin: 0 0 var(--prose-gap) 0;
+  text-align: left;
+  letter-spacing: 0.022em;
+  overflow-wrap: break-word;
+}
+
+.story-prose p:last-child,
+.story-prose-dark p:last-child {
+  margin-bottom: 0;
+}
+
+/* Classical woodblock marginalia quote (朱砂双线引语) */
+.story-quote {
+  position: relative;
+  border-left: 3px solid var(--cinnabar);
+  background: linear-gradient(90deg, rgba(166, 56, 38, 0.055) 0%, rgba(166, 56, 38, 0) 88%);
+  padding: 0.75rem 1rem 0.75rem 1.4rem;
+  margin: 2rem 0;
+  color: var(--ink-soft);
+}
+
+.story-quote::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 1px;
+  background-color: rgba(135, 100, 41, 0.35);
+}
+
+.story-quote-dark {
+  position: relative;
+  border-left: 3px solid var(--brass-bright);
+  background: linear-gradient(90deg, rgba(200, 163, 98, 0.085) 0%, rgba(200, 163, 98, 0) 88%);
+  padding: 0.75rem 1rem 0.75rem 1.4rem;
+  margin: 2rem 0;
+  color: #e6dfd0;
+}
+
+/* Tactile handmade Xuan paper with ultra-faint laid bamboo lines (熟宣竹帘纹) */
+.surface-paper {
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(135, 100, 41, 0.018) 0px,
+      rgba(135, 100, 41, 0.018) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    radial-gradient(ellipse at 16% 0%, rgba(135, 100, 41, 0.06), transparent 56%),
+    radial-gradient(ellipse at 85% 100%, rgba(40, 83, 96, 0.038), transparent 52%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* Warm Pine-Soot Stone Rubbing (松烟乌金拓本) */
+.surface-stone {
+  background-color: var(--stone);
+  background-image:
+    radial-gradient(ellipse at 50% 6%, rgba(62, 102, 114, 0.16), transparent 54%),
+    radial-gradient(ellipse at 18% 88%, rgba(156, 122, 68, 0.08), transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.048'/%3E%3C/svg%3E");
+}
+
+/* Celadon Silk Mist (天青素绡雾) */
+.surface-mist {
+  background-color: #eef1ed;
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--paper) 0%,
+      #ecefe9 9%,
+      #edf1ee 48%,
+      #f3f5f2 88%,
+      var(--paper) 100%
+    );
+}
+
+/* Classical woodblock double-rule book frame on wide screens (四周界栏) */
+.book-margin-lines {
+  position: relative;
+}
+
+@media (min-width: 1280px) {
+  .book-margin-lines::before,
+  .book-margin-lines::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    pointer-events: none;
+    border-left: 1px solid rgba(135, 100, 41, 0.2);
+    border-right: 1px solid rgba(135, 100, 41, 0.09);
+  }
+  .book-margin-lines::before {
+    left: max(2rem, calc(50% - 39.5rem));
+  }
+  .book-margin-lines::after {
+    right: max(3.6rem, calc(50% - 39.5rem));
+  }
+
+  .book-margin-lines-dark::before,
+  .book-margin-lines-dark::after {
+    border-left-color: rgba(200, 163, 98, 0.18);
+    border-right-color: rgba(200, 163, 98, 0.08);
+  }
+}
+
+/* Wuyingdian-style outer-thick inner-thin horizontal double rule (武英殿双阑横线) */
+.double-rule-top {
+  border-top: 2px solid var(--rule-strong);
+  position: relative;
+}
+.double-rule-top::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--rule);
+  pointer-events: none;
+}
+
+.double-rule-top-dark {
+  border-top: 2px solid #7d643a;
+  position: relative;
+}
+.double-rule-top-dark::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: #463c30;
+  pointer-events: none;
+}
+
+/* Silk-mounted album plate frame (宋式册页装裱框) */
+.plate-frame {
+  position: relative;
+  border: 1px solid #bfb299;
+  background-color: #fbf8f1;
+  padding: 0.6rem;
+  box-shadow: 0 8px 26px -18px rgba(35, 28, 16, 0.35);
+}
+.plate-frame::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(135, 100, 41, 0.24);
+  pointer-events: none;
+}
+
+.plate-frame-dark {
+  position: relative;
+  border: 1px solid #4e4233;
+  background-color: #13110e;
+  padding: 0.5rem;
+  box-shadow: 0 12px 34px -16px rgba(0, 0, 0, 0.7);
+}
+.plate-frame-dark::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(200, 163, 98, 0.22);
+  pointer-events: none;
+}
+
+/* Tactile Craftsman Workbench Trays for the 4 Interactive Instruments */
+.workbench-paper {
+  position: relative;
+  border-top: 2px solid #967843;
+  border-bottom: 2px solid #967843;
+  border-left: 1px solid #c6b99f;
+  border-right: 1px solid #c6b99f;
+  background: linear-gradient(180deg, #ede5d4 0%, #f5efe2 42%, #ece3d0 100%);
+  box-shadow: inset 0 1px 0 #fbf8f1, 0 10px 28px -20px rgba(32, 25, 14, 0.42);
+}
+
+.workbench-rubbing {
+  position: relative;
+  border-top: 2px solid #8a6d3b;
+  border-bottom: 2px solid #8a6d3b;
+  border-left: 1px solid #453b2e;
+  border-right: 1px solid #453b2e;
+  background: linear-gradient(180deg, #1f1c18 0%, #171512 55%, #1e1b17 100%);
+  box-shadow: inset 0 1px 0 rgba(200, 163, 98, 0.14), 0 14px 36px -18px rgba(0, 0, 0, 0.78);
+}
+
+.workbench-mist {
+  position: relative;
+  border-top: 2px solid #60787e;
+  border-bottom: 2px solid #60787e;
+  border-left: 1px solid #bec9c5;
+  border-right: 1px solid #bec9c5;
+  background: linear-gradient(180deg, #f5f7f5 0%, #fafbfa 50%, #eef2ef 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 10px 26px -20px rgba(24, 42, 46, 0.32);
+}
+
+/* Mathematical formula typography: precise HTML sup/sub with zero line-height distortion */
+.math-expr {
+  font-family: var(--font-math);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.math-expr sub,
+.math-expr sup {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.math-expr sup {
+  top: -0.46em;
+}
+
+.math-expr sub {
+  bottom: -0.24em;
+}
+
+.math-expr sup sup {
+  top: -0.34em;
+  font-size: 0.8em;
+}
+
+.math-expr sub sub {
+  bottom: -0.18em;
+  font-size: 0.8em;
+}
+
+.math-expr .math-italic {
+  font-style: italic;
+}
+
+/* Stacked inline sup+sub (e.g., ω with subscript 1 and superscript CK) */
+.math-supsub {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: -0.18em;
+  line-height: 0.9;
+  font-size: 0.68em;
+  margin-left: 0.04em;
+  text-align: left;
+}
+
+/* Vertical editorial kicker on desktop */
+.vertical-label {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.34em;
+}
+
+/* Antique custom range slider for interactive instruments */
+input[type="range"].brass-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(135, 100, 41, 0.3);
+  border-radius: 1px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].brass-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  transform: rotate(45deg);
+  border-radius: 1px;
+  background: var(--cinnabar);
+  border: 2px solid #faf6ed;
+  box-shadow: 0 1px 5px rgba(20, 18, 15, 0.38);
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+input[type="range"].brass-slider::-webkit-slider-thumb:hover {
+  transform: rotate(45deg) scale(1.12);
+}
+
+input[type="range"].brass-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  transform: rotate(45deg);
+  border-radius: 1px;
+  background: var(--cinnabar);
+  border: 2px solid #faf6ed;
+  box-shadow: 0 1px 5px rgba(20, 18, 15, 0.38);
+  transition: transform 140ms ease;
+}
+
+input[type="range"].brass-slider-dark {
+  background: rgba(200, 163, 98, 0.32);
+}
+
+input[type="range"].brass-slider-dark::-webkit-slider-thumb {
+  background: var(--cinnabar-bright);
+  border-color: #181613;
+}
+
+input[type="range"].brass-slider-dark::-moz-range-thumb {
+  background: var(--cinnabar-bright);
+  border-color: #181613;
+}
+
+/* Subtle stamp/ripple feedback inside the interactive collapsing workshop */
+@keyframes workshopRipple {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.05);
+    opacity: 0;
+  }
+}
+
+.animate-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: workshopRipple 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes gentleLockPulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+.animate-lock-pulse {
+  animation: gentleLockPulse 2.4s ease-in-out infinite;
+}
+
+/* Focus ring */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--cinnabar);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Anchor scroll clearance beneath compact floating top bar */
+article[id] {
+  scroll-margin-top: 4.25rem;
+}
+
+section[id] {
+  scroll-margin-top: 3.35rem;
+}
