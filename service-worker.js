@@ -5,7 +5,7 @@
      home-screen web apps; falls back to the cached copy when offline.
    - Everything else in SHELL_FILES is immutable (standalone works, preview .jpg files) and
      stays cache-first for maximum speed and offline support. */
-const CACHE_NAME = 'ai-works-gallery-v8';
+const CACHE_NAME = 'ai-works-gallery-v9';
 const NETWORK_FIRST_FILES = [
   "./",
   "./index.html",

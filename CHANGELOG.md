@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10
+
+- Registered two ordinal novels and two Republican-era alternate-history archives, linking to their static builds and reusing their cover art. The gallery now has 162 exhibits (151 projects + 11 standalone works).
+
 ## 2026-12-09
 
 - Added two distinct exhibits: 光速アンコール · APPEND Lv.31 单曲音游 and the 76-second MyGO!!!!! × Ave Mujica archive promo, each linked to its built `dist/index.html` with its own preview image.

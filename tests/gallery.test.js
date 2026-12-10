@@ -11,7 +11,7 @@ test('all project and single-file entries exist without added overlay controls',
   const block = source.split('const categories =')[0];
   const entries = Array.from(block.matchAll(/\{ id: '([^']+)'(?:[^}]*?entry: '([^']+)')?/g), m => ({ id: m[1], entry: m[2] }));
   const standalone = Array.from(block.matchAll(/\{ file: '([^']+\.html)'/g), m => m[1]);
-  assert.equal(entries.length, 147);
+  assert.equal(entries.length, 151);
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length, 'project ids must be unique');
   assert.equal(standalone.length, 11);
   assert.equal(new Set(standalone).size, standalone.length, 'standalone files must be unique');
