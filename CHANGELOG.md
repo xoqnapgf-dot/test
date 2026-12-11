@@ -2,6 +2,8 @@
 
 ## 2026-12-10
 
+- Audited every exhibit for broken font references: 26 projects pointed at 663 local font files that were absent from the checkout (split CJK subsets, self-hosted Latin faces, renamed custom families). Rebuilt all of them from their correct upstream sources — Noto Sans/Serif SC, Cormorant Garamond, Inter, IBM Plex Mono, Manrope, Outfit, Oswald, Instrument Serif, Ma Shan Zheng, Special Elite, Titan One, Noto Sans Symbols 2 and LXGW WenKai Regular/Mono — subsetting each file to the `unicode-range` or page text declared by its `@font-face` and instancing single weights where declared. A full-repo scan now reports zero missing font references (663 files, ~51 MB added).
+- Fixed `sin-world-ch1-kerria`'s three font URLs, which escaped the project via `../public/fonts/`; they now load from the project's own `fonts/` folder alongside its existing OFL license files.
 - Registered two ordinal novels and two Republican-era alternate-history archives, linking to their static builds and reusing their cover art. The gallery now has 162 exhibits (151 projects + 11 standalone works).
 
 ## 2026-12-09
