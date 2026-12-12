@@ -10,7 +10,7 @@ const chromiumModule = requireOrbit('@sparticuz/chromium');
 const { chromium: playwright } = requireOrbit('playwright-core');
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 let server, browser, page, origin;
-const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.mp3':'audio/mpeg'};
+const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.mp3':'audio/mpeg','.woff':'font/woff','.woff2':'font/woff2'};
 
 before(async () => {
   server = createServer(async (req, res) => {
@@ -59,6 +59,37 @@ async function backToGallery() {
   await page.locator('.exhibit-card').first().waitFor();
 }
 
+test('all bundled webfont families load from local assets', async () => {
+  const failedAssets = [];
+  const onResponse = response => {
+    if (new URL(response.url()).pathname.startsWith('/showroom-fonts/') && response.status() >= 400) failedAssets.push(response.url());
+  };
+  page.on('response', onResponse);
+  await page.goto(`${origin}/aeria-sky-farm-sandbox/`, {waitUntil:'load'});
+  const results = await page.evaluate(async () => {
+    const samples = [
+      ['Caveat', 'Hello'], ['Cinzel', 'IV'], ['Cormorant Garamond', 'Cormorant'], ['DM Sans', 'Garden'],
+      ['IBM Plex Mono', '0101'], ['Instrument Serif', 'Stories'], ['JetBrains Mono', '0101'],
+      ['Long Cang', '长巷'], ['Ma Shan Zheng', '山水'], ['Noto Sans SC', '展厅字体'],
+      ['Noto Serif SC', '展厅字体'], ['Special Elite', 'CASE']
+    ];
+    return Promise.all(samples.map(async ([family, sample]) => {
+      const faces = await document.fonts.load(`400 16px "${family}"`, sample);
+      return [family, faces.length > 0];
+    }));
+  });
+  page.off('response', onResponse);
+  assert.deepEqual(results.filter(([, loaded]) => !loaded).map(([family]) => family), []);
+  assert.deepEqual(failedAssets, []);
+
+  await page.goto(`${origin}/old-gods-box-codex-gpt61-fable51/`, {waitUntil:'load'});
+  const archiveFaces = await page.evaluate(async () => Promise.all([
+    ['Archive Serif', '旧神'], ['Archive Sans', '世界'], ['Archive Roman', 'ARCHIVE']
+  ].map(async ([family, sample]) => [family, (await document.fonts.load(`400 16px "${family}"`, sample)).length > 0])));
+  assert.deepEqual(archiveFaces.filter(([, loaded]) => !loaded).map(([family]) => family), []);
+  await page.goto(origin, {waitUntil:'load'});
+});
+
 test('Suno opens in the same tab and browser back returns to the gallery', async () => {
   const card = page.locator('.exhibit-card').filter({hasText:'Suno v6 Remaster'});
   await card.locator('.full-link').click();
@@ -79,7 +110,7 @@ test('single-file work opens without overlay and browser back returns', async ()
 test('gallery service worker installs with available offline resources', async () => {
   await page.evaluate(() => navigator.serviceWorker.ready);
   const result = await page.evaluate(async () => {
-    const cache = await caches.open('ai-works-gallery-v8');
+    const cache = await caches.open('ai-works-gallery-v10');
     return {shell:!!(await cache.match('./index.html')), songData:!!(await cache.match('./suno-v6-remaster/data/songs.js')), standalone:!!(await cache.match('./standalone/pelican-bike.html'))};
   });
   assert.deepEqual(result, {shell:true, songData:true, standalone:true});

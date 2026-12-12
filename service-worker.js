@@ -5,7 +5,7 @@
      home-screen web apps; falls back to the cached copy when offline.
    - Everything else in SHELL_FILES is immutable (standalone works, preview .jpg files) and
      stays cache-first for maximum speed and offline support. */
-const CACHE_NAME = 'ai-works-gallery-v9';
+const CACHE_NAME = 'ai-works-gallery-v10';
 const NETWORK_FIRST_FILES = [
   "./",
   "./index.html",
@@ -18,6 +18,7 @@ const NETWORK_FIRST_FILES = [
   "./suno-v6-remaster/data/songs.js"
 ];
 const CACHE_FIRST_FILES = [
+  "./showroom-fonts/fonts.css",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./apple-touch-icon.png",
@@ -88,6 +89,21 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (NETWORK_FIRST_PATHS.has(url.pathname)) {
     event.respondWith(networkFirst(request));
+    return;
+  }
+  // Shared font files are cached on first use instead of preloading the full (40 MB) bundle.
+  // This keeps the exact face/subset available for subsequent offline openings without making
+  // the service-worker install download thousands of unused font shards.
+  if (url.pathname.startsWith(toPath('./showroom-fonts/'))) {
+    event.respondWith(caches.match(request).then(async cached => {
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response.clone());
+      }
+      return response;
+    }));
     return;
   }
   if (CACHE_FIRST_PATHS.has(url.pathname)) {
