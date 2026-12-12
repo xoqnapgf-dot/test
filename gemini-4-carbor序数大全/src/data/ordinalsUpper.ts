@@ -1,0 +1,1235 @@
+import { RawOrdinalEntry } from "./ordinalsTypes";
+
+export const ORDINALS_UPPER: RawOrdinalEntry[] = [
+  // ==================== ERA IV (cont.) ====================
+  {
+    id: "gmt",
+    rank: 28,
+    eraId: "era-4",
+    tex: "|\\mathrm{GMT}|_{\\Pi^1_1}",
+    altTex: ["\\text{PTO}(\\text{Robertson–Seymour})"],
+    nameZh: "罗伯逊–西摩图子式定理序数（区间）",
+    nameEn: "Proof-Theoretic Ordinal of the Graph Minor Theorem",
+    searchAliases: ["GMT", "Robertson", "Seymour", "图子式", "Krombholz", "Rathjen", "Pi11-TR0", "SSCG"],
+    status: "frontier",
+    kindLabel: "公开组合序数区间",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "可计算 · 精确标准记法未完全定型",
+    fundamentalSeqOrClosure: "尚无公认精确闭式；已知其严格超越 $|\\Pi^1_1\\text{-TR}_0|$（从而远超 $\\mathrm{TFBO} = \\psi_0(\\varepsilon_{\\Omega_\\omega+1})$）",
+    theoryEquivalent: "罗伯逊–西摩定理（20 篇论文逾 500 页）：**任意无穷列有限图必存在 $i < j$ 使 $G_i$ 是 $G_j$ 的子式（minor）**",
+    growthOrModelProperty: "驱动大数界著名的 **Friedman 亚立方图函数 $\\mathrm{SSCG}(n)$ 与 $\\mathrm{SCG}(n)$**（远超 $\\mathrm{TREE}(n)$！）",
+    summary:
+      "在主流纯数学（非数理逻辑！）已证明的著名定理中，**罗伯逊–西摩图子式定理（GMT）**拥有迄今已知最高的证明论强度之一。三十余年来学界只知道它的强下界，直到 2019 年才首次获得严谨显式上界——其精确的单一序数记号至今仍是活跃课题！",
+    formalDefinition:
+      "有限图 $H$ 称为 $G$ 的**子式（minor）**，若 $H$ 可由 $G$ 经由删点、删边与**收缩边**得到。GMT 作为一个 $\\Pi^1_1$ 二阶算术句子断言 $(\\mathrm{FinGraph}, \\preceq_{\\mathrm{minor}})$ 是良拟序。因其在 $\\mathrm{ZFC}$ 中可证，由 Shoenfield 绝对性定理它亦在 $\\mathrm{ZF}$ 中可证，其精确序数 $|\\mathrm{RCA}_0 + \\mathrm{GMT}|_{\\Pi^1_1}$ 是一个严格小于 $\\omega_1^{CK}$ 的确定可数序数。",
+    crossNotations: [
+      { system: "已知经典下界 (FRS 1987)", tex: "> |\\Pi^1_1\\text{-CA}_0|,\\; \\text{完整 GMT } > |\\Pi^1_1\\text{-TR}_0|" },
+      { system: "有界树宽 / 固定曲面版", tex: "\\equiv \\Pi^1_1\\text{-CA}_0 + \\Pi^1_1\\text{-RFN}(\\Pi^1_1\\text{-CA}_0)" },
+      { system: "已知上界范围 (KR 2019)", tex: "< |\\Pi^1_2\\text{-CA}_0|\\;(\\text{显著低于 } \\Pi^1_2\\text{-CA}_0)" },
+    ],
+    complexityLeap:
+      "从**有限树**的克鲁斯卡尔定理（无标记 $\\mathrm{SVO}$、间隙条件 $\\approx \\mathrm{BO}/\\mathrm{TFBO}$）跃迁至**一般任意亏格有限图**的子式分解（树分解 + 曲面嵌入 + 涡旋结构），组合复杂度直接推穿了整个 $\\Pi^1_1\\text{-CA}_0 + \\mathrm{BI}$ 乃至 $\\Pi^1_1\\text{-TR}_0$ 层级。",
+    applications: [
+      "**算法图论基石**：推论是任意“子式封闭图族”（如平面图、可嵌入环面图、无链嵌入图）都只有有限个禁子式，且成员判定可在多项式时间完成。",
+      "**Friedman 的 $\\mathrm{SCG}(n)$ / $\\mathrm{SSCG}(n)$**：$\\mathrm{SSCG}(3)$ 远超 $\\mathrm{TREE}(3)$，正是因为完整有限图子式定理的证明论序数跨越多重不可数基数坍缩，遥遥领先于有限标记克鲁斯卡尔树定理 $\\theta(\\Omega^{\\omega+1}, 0)$。",
+    ],
+    exactOrderCaveat:
+      "此条代表**未完全钉死的证明论区间**，仅知其严格高于 $\\mathrm{EBO} = \\psi_0(\\Phi_1(0)) = |\\Pi^1_1\\text{-TR}_0|$，且严格低于 $|\\Pi^1_2\\text{-CA}_0|$。",
+    statusNote: {
+      heading: "近年前沿突破（2019）：三十余年后的首个显式上界",
+      body: "1987 年 **Friedman, Robertson & Seymour** 确定了**有界树宽图子式定理**的精确强度恰好位于 $\\Pi^1_1\\text{-CA}_0 + \\Pi^1_1\\text{-RFN}(\\Pi^1_1\\text{-CA}_0)$（略高于 $\\Pi^1_1\\text{-CA}_0$），并证明完整 GMT 不可在 $\\Pi^1_1\\text{-TR}_0$ 中证明。但因原证明长达 500 余页，此后 32 年无人能给出完整 GMT 的显式上界。**Martin Krombholz & Michael Rathjen（2019, `arXiv:1907.00412`）** 首次系统重构了 *Graph Minors* 系列的极小坏序列与曲面归纳步骤，证明 $\\forall \\Sigma\\text{-GMT}$（任意定向曲面）与有界树宽版等价，并为完整 GMT 与带标记图子式定理确立了首个显式证明论上界；精确紧界仍在收拢之中。",
+      verdict: "区间位置严谨确立，但具体闭式序数（是否精准匹配某经典理论如 $\\Pi^1_1\\text{-TR}_0$ 反射扩张或接近 $\\mathrm{KPi}$）尚属开放问题。",
+    },
+    references: [
+      {
+        authors: "H. Friedman, N. Robertson & P. Seymour",
+        title: "The metamathematics of the graph minor theorem",
+        venue: "Contemporary Mathematics 65, AMS, 229–261",
+        year: "1987",
+      },
+      {
+        authors: "Martin Krombholz & Michael Rathjen",
+        title: "Upper bounds on the graph minor theorem",
+        venue: "arXiv:1907.00412",
+        year: "2019",
+      },
+    ],
+  },
+  {
+    id: "ebo",
+    rank: 29,
+    eraId: "era-4",
+    tex: "\\psi_0(\\Omega_{\\Omega_{\\Omega_{\\cdot_{\\cdot_{\\cdot}}}}})",
+    altTex: ["\\mathrm{EBO}", "\\psi_0(\\Phi_1(0))"],
+    nameZh: "Π¹₁-超限递归序数 / 扩展布赫霍尔茨极限",
+    nameEn: "PTO of Π¹₁-TR₀ / Extended Buchholz's Ordinal (EBO)",
+    searchAliases: ["EBO", "Extended Buchholz", "Pi11-TR0", "ITR0", "Kriz", "GT", "Maksudov", "Phi_1(0)", "阿列夫不动点"],
+    status: "ambiguous",
+    kindLabel: "首个阿列夫不动点坍缩",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "可计算 · 原始递归",
+    fundamentalSeqOrClosure: "$\\mathrm{EBO}[0] = \\psi_0(\\Omega),\\; \\mathrm{EBO}[n+1] = \\psi_0(\\Omega_{\\mathrm{inner}_n})$，即坍缩首个满足 $\\Omega_\\alpha = \\alpha$ 的基数不动点 $\\Phi_1(0)$",
+    theoryEquivalent: "**$|\\Pi^1_1\\text{-TR}_0| = |\\mathrm{ACA}_0 + \\mathrm{GT}| = |\\mathrm{ACA}_0 + \\mathrm{K\\check{r}T}| = \\psi_0(\\Phi_1(0)) = \\mathrm{EBO}$**（$\\Pi^1_1$-超限递归、Friedman 强间隙树定理 $\\mathrm{GT}$ 与 Kříž 序数标记树定理！）",
+    growthOrModelProperty: "注意：**$\\Phi_1(0) = \\sup\\{\\Omega, \\Omega_\\Omega, \\dots\\}$ 是奇异基数（$\\mathrm{cf} = \\omega$），严格小于首个弱不可达基数 $I$！**",
+    summary:
+      "不断把 $\\Omega$ 自身塞进下标：$\\Omega, \\Omega_\\Omega, \\Omega_{\\Omega_\\Omega}, \\dots$ 的极限是第一个基数（阿列夫）不动点 $\\Phi_1(0) = \\min\\{\\kappa : \\omega_\\kappa = \\kappa\\}$。将其坍缩至可数域即得 **$\\psi_0(\\Phi_1(0)) = \\mathrm{EBO}$**——它恰好等于二阶算术 **$\\Pi^1_1\\text{-TR}_0$**（沿任意可数良序迭代 $\\Pi^1_1$-概括）以及 **Kříž 序数标记树定理** 的精确证明论序数！",
+    formalDefinition:
+      "定义 $\\alpha_0 = 1$，$\\alpha_{n+1} = \\Omega_{\\alpha_n}$，令 $\\Lambda = \\sup_{n<\\omega} \\alpha_n = \\min\\{\\kappa : \\Omega_\\kappa = \\kappa\\}$。借助允许任意序数作为下标 $\\nu$ 的推广 Buchholz 坍缩函数，取：$$\\mathrm{EBO} = \\psi_0(\\Lambda) = \\psi_0(\\Omega_{\\Omega_{\\Omega_{\\cdot_{\\cdot_{\\cdot}}}}})$$ 重要辨析：$\\Lambda$ 虽然满足 $\\omega_\\Lambda = \\Lambda$（是阿列夫不动点 / **弱极限基数**），但 $\\mathrm{cf}(\\Lambda) = \\omega < \\Lambda$，所以它**不是正则基数**，离真正的第一个弱不可达基数 $I$（要求**既**是阿列夫不动点**又**是正则基数！）还差着难以想象的鸿沟！",
+    crossNotations: [
+      { system: "Maksudov 扩展 Buchholz", tex: "\\psi_0(\\Omega_{\\Omega_{\\cdot_{\\cdot_{\\cdot}}}})" },
+      { system: "基数维布伦 + 坍缩", tex: "\\psi_0(\\Phi_1(0)) \\;(\\text{此处 } \\Phi_1(0) = \\min\\{\\alpha:\\Omega_\\alpha=\\alpha\\})" },
+      { system: "Jäger–Buchholz ψ_Ω", tex: "\\psi_\\Omega(\\Phi_1(0)) < \\psi_\\Omega(I)" },
+    ],
+    complexityLeap:
+      "对阿列夫枚举 $\\alpha \\mapsto \\Omega_\\alpha$ 首次取不动点并坍缩，迈入通往第一个弱不可达基数坍缩 $|\\mathrm{KPi}| = \\psi_\\Omega(\\varepsilon_{I+1})$ 的前厅（实际上 $|\\mathrm{KPi}|$ 不仅跨越了第一个不动点 $\\Phi_1(0)$，还跨越了 $\\Phi_2(0), \\Phi_\\Omega(0), \\Phi_{\\Phi_1(0)}(0)$ 等全部**非正则**基数维布伦层级，直抵第一个**正则**不动点 $I$！）。",
+    applications: [
+      "清晰展示“阿列夫不动点 $\\kappa = \\aleph_\\kappa$”与“弱不可达基数 $I$”在证明论坍缩中的天壤之别。",
+      "在大数记法研究（如 Buchholz 扩展、BMS Bashicu 矩阵低段分析）中常作为关键对照路标。",
+    ],
+    statusNote: {
+      heading: "学术来源与形式化状态区分：经典证明论 vs 大数社区扩展",
+      body: "1. **经典 Buchholz (1986)** 原论文**仅**定义到 $\\nu \\le \\omega$（上限是 $\\mathrm{TFBO}$）；<br/>2. 网络上广泛流传的“Extended Buchholz's function ($\\mathrm{EBO}$)”直接源自 **Denis Maksudov (2015)** 在大数社区对 Buchholz $\\psi$ 的自然推广（以及后续的 **三元/超限扩展**，如 $\\mathrm{SHO}, \\mathrm{LBO}$）。其对应低段（到 $\\psi_0(\\Omega_{\\Omega_{\\cdot}})$）与证明论中 **Jäger (1984) 的 $\\psi_\\Omega$ + $\\Phi$-函数**及 **Rathjen $\\varphi_\\Omega$** 的序型一致，**良基性可借助 $\\mathrm{KPi}$ 内嵌严格确立**；但注意**部分非正式博客曾错误把 $\\mathrm{EBO}$ 说成大于 $|\\mathrm{KPi}|$ 或等于 $|\\mathrm{ZFC}|$**，这完全错误！事实上 $\\mathrm{EBO} = \\psi_0(\\Phi_1(0)) < \\psi_\\Omega(I) < |\\mathrm{KPi}| = \\psi_\\Omega(\\varepsilon_{I+1})$！",
+      verdict: "作为 $\\psi_\\Omega(\\Phi_1(0))$ 的序数本身完全严格良基；但请严格区分经同行评审的 Jäger/Rathjen $\\psi_\\Omega$ 与未经充分审稿的高层网络魔改 OCF（后者经常出现循环或塌缩 bug！）。",
+    },
+    references: [
+      {
+        authors: "Gerhard Jäger",
+        title: "ρ-inaccessible ordinals, collapsing functions and a recursive notation system",
+        venue: "Arch. Math. Logik Grundlag. 24, 49–62",
+        year: "1984",
+      },
+      {
+        authors: "Wilfried Buchholz",
+        title: "A simplified version of local predicativity",
+        venue: "Proof Theory (Leeds 1990), Cambridge Univ. Press, 115–147",
+        year: "1992",
+      },
+    ],
+  },
+
+  // ==================== ERA V ====================
+  {
+    id: "kpi",
+    rank: 30,
+    eraId: "era-5",
+    tex: "\\psi_\\Omega(\\varepsilon_{I + 1})",
+    altTex: ["|\\mathrm{KPi}|", "|\\Delta^1_2\\text{-CA} + \\mathrm{BI}|", "|T_0|"],
+    nameZh: "递归不可达坍缩序数（KPi 序数）",
+    nameEn: "Proof-Theoretic Ordinal of KPi (Jäger–Pohlers Ordinal)",
+    searchAliases: ["KPi", "Delta12-CA", "BI", "T0", "Jager", "Pohlers", "不可达基数", "I", "Feferman显式数学", "MLW宇宙"],
+    status: "canonical",
+    kindLabel: "不可达基数坍缩 · 里程碑",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "可计算 · 原始递归",
+    fundamentalSeqOrClosure: "以首个**弱不可达基数 $I$** 驱动两级坍缩：先在 $I$ 下方生成所有正则基数 $\\Omega_\\xi < I$，再经 $\\psi_\\Omega$ 坍缩入可数域",
+    theoryEquivalent: "**$|\\mathrm{KPi}| = |\\Delta^1_2\\text{-CA} + \\mathrm{BI}| = |\\Sigma^1_2\\text{-AC} + \\mathrm{BI}| = |\\mathrm{T}_0| = |\\mathrm{CZF} + \\mathrm{REA}| = \\psi_\\Omega(\\varepsilon_{I+1})$**",
+    growthOrModelProperty: "在可构造宇宙意义下，$\\mathrm{KPi}$ 的最小标准模型 $L_{\\iota_0}$ 高度为首个递归不可达序数 $\\iota_0$（但证明论序数被坍缩至 $\\psi_\\Omega(\\varepsilon_{I+1}) < \\omega_1^{CK} < \\iota_0$！）",
+    summary:
+      "证明论正式**迎请大基数出山**的历史性时刻！Jäger 与 Pohlers（1982）利用集合论中的第一个**弱不可达基数 $I$**（既是极限正则基数又是阿列夫不动点）构造序数坍缩函数，首次算出了 **$\\Delta^1_2\\text{-CA} + \\mathrm{BI}$**、**$\\mathrm{KPi}$**（“每个集合都落入某容许集”）与 Feferman 显式数学全系统 **$T_0$** 的精确证明论序数。",
+    formalDefinition:
+      "令 $I$ 为第一个弱不可达基数（在无大基数的证明论替代方案中，亦可用第一个递归不可达序数 $\\iota_0$ 代替），用 $\\Omega_\\alpha$ 枚举 $I$ 以下的正则基数（$\\Omega_1 = \\Omega$），并引进在正则基数 $\\pi \\le I$ 上坍缩的函数 $\\psi_\\pi$。$\\mathrm{KPi}$ 的证明论序数是 $I$-幂塔 $\\varepsilon_{I+1}$ 被逐级压回 $\\Omega$ 之下的极限：$$|\\mathrm{KPi}| = |\\Delta^1_2\\text{-CA} + \\mathrm{BI}| = |\\Sigma^1_2\\text{-AC} + \\mathrm{BI}| = \\psi_\\Omega(\\varepsilon_{I+1})$$ **对比去掉 $\\mathrm{BI}$ 与归纳后的精准退阶（Pohlers 1998; Jäger–Pohlers 1982）**：\n• $|\\Delta^1_2\\text{-CA}_0| = \\psi_0(\\Omega_\\omega) = \\mathrm{BO}$（仅带集合归纳，`#29`）；\n• $|\\Delta^1_2\\text{-CA}| = |\\Sigma^1_2\\text{-AC}| = |\\mathrm{W\\text{-}KPi}| = |\\mathrm{ID}_{<\\varepsilon_0}| = \\psi_0(\\Omega_{\\varepsilon_0})$（带全自然数归纳但无 $\\mathrm{BI}$，`#32`）；\n• $|\\mathrm{KPi}^0| = \\Gamma_0$（受限基础且无完全 $\\in$-归纳，`#20`）；唯有补齐完整基础公理（即 $\\mathrm{BI}$）才一举跃升至 $\\psi_\\Omega(\\varepsilon_{I+1})$！",
+    crossNotations: [
+      { system: "Jäger–Pohlers (1982)", tex: "\\psi_{\\Omega_1}(\\varepsilon_{I+1})" },
+      { system: "Buchholz 算子控制 (1992)", tex: "\\psi_0(\\varepsilon_{I+1})" },
+      { system: "Rathjen/Pohlers 记法", tex: "|\\mathrm{KPi}|_{\\Pi^1_1} = \\psi_\\Omega(\\varepsilon_{I+1})" },
+    ],
+    complexityLeap:
+      "首次跨越**奇异基数极限**，调用**弱不可达基数 $I$** 的正则性：任何长度 $< I$ 且取值 $< I$ 的序列都被严格压在 $I$ 之下，因此 $I$ 无法通过低阶 $\\Omega_\\xi$ 的任何常规闭包逼近！此外 **Buchholz (1992)** 为此发明了极其优美的**算子控制推导（operator controlled derivations）**，成为此后 35 年所有高阶序数分析的黄金工具。",
+    applications: [
+      "囊括五座重镇：**$\\mathrm{KPi}$**（迭代容许集合论）、**$\\Delta^1_2\\text{-CA} + \\mathrm{BI}$**、**$\\Sigma^1_2\\text{-AC} + \\mathrm{BI}$**、**Feferman 显式数学 $T_0$**、以及 **Aczel 构造性集合论 + 正则扩张公理 $\\mathrm{CZF} + \\mathrm{REA}$**（Rathjen 1993）与**带 Mahlo 前马丁–勒夫 $W$-宇宙的 $\\mathrm{MLW}$ 扩张**。",
+      "注：$\\Pi^1_1\\text{-TR}_0$ 亦严格落于 $\\mathrm{TFBO}$ 与 $|\\mathrm{KPi}|$ 之间（$|\\Pi^1_1\\text{-TR}_0| < |\\Delta^1_2\\text{-CA}+\\mathrm{BI}| = \\psi_\\Omega(\\varepsilon_{I+1})$）。",
+    ],
+    references: [
+      {
+        authors: "Gerhard Jäger & Wolfram Pohlers",
+        title: "Eine beweistheoretische Untersuchung von (Δ¹₂-CA) + (BI) und verwandter Systeme",
+        venue: "Sitzungsber. Bayer. Akad. Wiss. Math.-Natur. Kl., 1–28",
+        year: "1982",
+      },
+      {
+        authors: "Wilfried Buchholz",
+        title: "A simplified version of local predicativity",
+        venue: "Proof Theory, Cambridge University Press, 115–147",
+        year: "1992",
+      },
+    ],
+  },
+  {
+    id: "kpm",
+    rank: 31,
+    eraId: "era-5",
+    tex: "\\psi_\\Omega(\\varepsilon_{M + 1})",
+    altTex: ["|\\mathrm{KPM}|", "\\text{Rathjen's Small } \\psi"],
+    nameZh: "递归马洛坍缩序数（KPM 序数）",
+    nameEn: "Proof-Theoretic Ordinal of KPM (Bachmann–Rathjen Mahlo Ordinal)",
+    searchAliases: ["KPM", "Mahlo", "马洛基数", "Rathjen", "拉特延", "chi_M", "Setzer", "MLM"],
+    status: "canonical",
+    kindLabel: "马洛基数坍缩 · 里程碑",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "可计算 · 原始递归",
+    fundamentalSeqOrClosure: "以**弱马洛基数 $M$** 及驻性投影函数 $\\chi_\\alpha$ 将 $M$ 内部的正则/不可达驻集逐层坍缩回 $\\Omega$",
+    theoryEquivalent: "**$|\\mathrm{KPM}| = |\\mathrm{MLM}| = \\psi_\\Omega(\\varepsilon_{M+1})$**（$\\mathrm{KPM}$：递归马洛集合论；$\\mathrm{MLM}$：含 Mahlo 宇宙的马丁–勒夫类型论，Setzer 2000）",
+    growthOrModelProperty: "在 $I$ 之上跨越超不可达 $I_2, I_\\omega, I_I, \\dots$ 等整座不可达高塔，直抵第一个驻性不动点 $M$",
+    summary:
+      "Michael Rathjen（1991）打破了长达九年的 $\\mathrm{KPi}$ 僵局！他借用比弱不可达基数强得多的**弱马洛基数（weakly Mahlo cardinal）$M$**——在 $M$ 之下，正则基数全体不仅是无界的，更是**驻集（stationary set）**——并发明新的坍缩函数 $\\chi_M$，完成了对 $\\mathrm{KPM}$ 的里程碑式序数分析。",
+    formalDefinition:
+      "一个正则基数 $M$ 称为**弱马洛基数**，若 $\\mathrm{Reg} \\cap M$ 与 $M$ 的任意闭无界子集（club）相交（从而任何正规函数 $f: M \\to M$ 必有**正则基数**作为不动点！）。Rathjen 引入函数 $\\chi_\\alpha$ 在 $M$ 内捕捉这些正则不动点：$\\chi_0(0) = I$（首个弱不可达），$\\chi_1(0) = $ 首个弱 $2$-不可达（不可达基数的正则极限），$\\chi_\\alpha$ 将 $\\alpha < \\varepsilon_{M+1}$ 映射至 $M$ 下的临界正则基数，再由 $\\psi_\\pi$ 级联坍缩至可数世界：$$|\\mathrm{KPM}| = \\psi_\\Omega(\\varepsilon_{M+1})$$",
+    crossNotations: [
+      { system: "Rathjen (1991) ψ-χ", tex: "\\psi_\\Omega(\\varepsilon_{M+1})" },
+      { system: "集合论公理", tex: "|\\mathrm{KP} + \\text{“每个 }\\Delta_0\\text{-闭无界类含容许集”}|" },
+      { system: "类型论对应 (Setzer 2000)", tex: "|\\mathrm{MLM}|\\;(\\text{Martin-Löf + Mahlo Universe})" },
+    ],
+    complexityLeap:
+      "在 $\\mathrm{KPi}$ 中，不可达基数 $I$ 下方的所有常规正则基数只需用枚举函数 $\\Omega_\\xi$ 静态排列；但 $M$ 拥有**一阶反射/驻性威力**，必须用全新的**双层坍缩机制（$\\chi$ 负责把 $> M$ 的序数坍缩为 $M$ 下的正则基数，$\\psi$ 负责把正则基数坍缩为普通序数）**才能驯服！",
+    applications: [
+      "**Anton Setzer (2000)** 证明：包含单个 **Mahlo 宇宙**的直觉主义马丁–勒夫类型论 $\\mathrm{MLM}$ 的证明论序数恰为 $|\\mathrm{KPM}| = \\psi_\\Omega(\\varepsilon_{M+1})$（这是 Agda / 依赖类型论宇宙公理研究中的传奇高点之一）。",
+      "**Toshiyasu Arai (2018)** 为递归马洛操作构造了对应的**组合九头蛇游戏**，证明其终止性独立于 $\\mathrm{KPM}$。",
+    ],
+    references: [
+      {
+        authors: "Michael Rathjen",
+        title: "Proof-theoretic analysis of KPM",
+        venue: "Archive for Mathematical Logic 30(5–6), 377–403",
+        year: "1991",
+      },
+      {
+        authors: "Anton Setzer",
+        title: "Extending Martin-Löf type theory by one Mahlo-universe",
+        venue: "Archive for Mathematical Logic 39(3), 155–181",
+        year: "2000",
+      },
+    ],
+  },
+  {
+    id: "kp-pi3",
+    rank: 32,
+    eraId: "era-5",
+    tex: "\\Psi_\\Omega^{\\varepsilon_{K + 1}}",
+    altTex: ["|\\mathrm{KP} + \\Pi_3\\text{-Ref}|", "\\text{Rathjen's Large } \\Psi"],
+    nameZh: "弱紧反映坍缩序数（Rathjen 大 Ψ）",
+    nameEn: "Rathjen's Big Psi Ordinal / PTO of KP + Π₃-Reflection",
+    searchAliases: ["Psi", "K", "弱紧基数", "weakly compact", "Pi3-Ref", "Rathjen大Psi", "Δ¹₂-CA+BI+...", "Pi11-indescribable"],
+    status: "canonical",
+    kindLabel: "弱紧基数坍缩 · 经典峰巅",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "可计算 · 原始递归",
+    fundamentalSeqOrClosure: "以**弱紧基数（$\\Pi^1_1$-不可描述基数）$K$** 与驻性反射层级 $\\Xi(\\alpha)$、$\\Psi_\\pi^\\xi$ 坍缩至 $\\Omega$",
+    theoryEquivalent: "**$|\\mathrm{KP} + \\Pi_3\\text{-Ref}| = |\\Delta^1_2\\text{-CA} + \\mathrm{BI} + \\text{相关 }\\Pi_3\\text{-反射}| = \\Psi_\\Omega^{\\varepsilon_{K+1}}$**（Rathjen 1994 *APAL*）",
+    growthOrModelProperty: "在 Taranovsky (2018) 评述中，曾被誉为“**在极度复杂化之前，最强的相对简洁自然序数记法系统**”",
+    summary:
+      "将马洛性迭代至 $\\alpha$-马洛、超马洛、甚至极大马洛之后，迎来大基数谱系中的又一巨头——**弱紧基数（weakly compact cardinal）$K$**（在可构造宇宙中恰等价于 $\\Pi^1_1$-不可描述基数）。Rathjen (1994) 利用 $K$ 构造了著名的“**大 $\\Psi$ 函数**”，完成了 **$\\mathrm{KP} + \\Pi_3\\text{-Reflection}$** 的序数分析。",
+    formalDefinition:
+      "在 $\\mathrm{KP}$ 中，$\\Pi_2$-反射等价于容许性（$\\mathrm{KP}\\omega$ 自身即满足 $\\Pi_2$-反射！）；而**$\\Pi_3$-反射**（若全宇宙满足某 $\\Pi_3$ 公式 $\\varphi(a)$，则存在传递集 $u \\ni a$ 满足 $\\varphi^u(a)$）威力骤增，它在最小可构造模型中恰刻画**递归弱紧序数**（它蕴含 universe 是容许的、递归不可达的、递归马洛的、超马洛的……乃至一切可迭代的马洛阶！）。Rathjen 引入双上/下标坍缩 $\\Psi_\\kappa^\\xi(\\alpha)$（对 $\\xi$-马洛正则基数 $\\kappa \\le K$）：$$|\\mathrm{KP} + \\Pi_3\\text{-Ref}| = \\Psi_\\Omega^{\\varepsilon_{K+1}}$$",
+    crossNotations: [
+      { system: "Rathjen (1994) 大 Ψ", tex: "\\Psi_\\Omega^{\\varepsilon_{K+1}} = \\psi_\\Omega(\\varepsilon_{K+1})\\;(\\text{简写})" },
+      { system: "Michelbrink (2006)", tex: "\\text{Buchholz 算子控制重构版}" },
+      { system: "等效算术强度", tex: "|\\Pi^1_1\\text{-TI} + \\Delta^1_2\\text{-CA} + \\text{Bar-Rule 反射}|" },
+    ],
+    complexityLeap:
+      "大基数**反射原理（Reflection）**取代静态驻性成为核心引擎：在 $\\mathrm{KPM}$ 中只需保证“一条 club 撞上正则基数”；而在 $\\Pi_3$-反射中，任何二阶 $\\Pi^1_1$ 性质（包括“$K$ 本身是 $\\alpha$-马洛的！”）都会被无限次向下反射到更小的基数 $\\pi < K$ 上！",
+    applications: [
+      "Markus Michelbrink (2006, *JSL*) 将 Rathjen 的证明转化为更现代透明的 Buchholz 算子控制推导系统。",
+      "作为通往任意一阶反射 $\\mathrm{KP} + \\Pi_N\\text{-Ref}$ 与稳定序数的直接基石；在构造性数学中亦对应带弱紧宇宙的类型论扩张（Rathjen 2005）。",
+    ],
+    references: [
+      {
+        authors: "Michael Rathjen",
+        title: "Proof theory of reflection",
+        venue: "Annals of Pure and Applied Logic 68(2), 181–224",
+        year: "1994",
+      },
+      {
+        authors: "Markus Michelbrink",
+        title: "A Buchholz derivation system for the ordinal analysis of KP + Π₃-Reflection",
+        venue: "Journal of Symbolic Logic 71(4), 1237–1283",
+        year: "2006",
+      },
+    ],
+  },
+  {
+    id: "kp-pin",
+    rank: 33,
+    eraId: "era-5",
+    tex: "|\\mathrm{KP} + \\Pi_N\\text{-Ref}| \\;(N \\ge 4)",
+    altTex: ["|\\mathrm{KP}\\Pi_N|", "\\Psi_\\Omega(\\varepsilon_{\\Upsilon+1})\\;(\\text{Stegert 2010})"],
+    nameZh: "任意一阶反映序数与 Stegert / Arai 体系",
+    nameEn: "Ordinal of KP + Π_N-Reflection (First-Order Reflection)",
+    searchAliases: ["PiN-Ref", "Pi4-Ref", "Stegert", "Arai", "新井敏康", "一阶反映", "indescribable", "不可描述基数"],
+    status: "frontier",
+    kindLabel: "高阶不可描述坍缩 · 前沿",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "可计算 · 原始递归",
+    fundamentalSeqOrClosure: "以 **$\\Pi^1_{N-2}$-不可描述基数**（$N \\ge 3$）构建递归反射度记法 $OT(\\Pi_N)$ 并坍缩至 $\\Omega = \\omega_1^{CK}$",
+    theoryEquivalent: "**$\\mathrm{KP} + \\Pi_N\\text{-Ref}$**（对一切 $N < \\omega$ 取并即为 $\\mathrm{KP} + \\text{完全一阶反映}$，等价于存在 $\\kappa^+$-稳定序数的下邻域！）",
+    growthOrModelProperty: "$N=3 \\leftrightarrow \\Pi^1_1$-不可描述（弱紧）；$N=4 \\leftrightarrow \\Pi^1_2$-不可描述；一般 $N \\leftrightarrow \\Pi^1_{N-2}$-不可描述",
+    summary:
+      "把 $\\Pi_3$-反射推广至任意一阶 Lévy 复杂度 $\\Pi_N$-反射（$\\mathrm{KP}\\Pi_4, \\mathrm{KP}\\Pi_5, \\dots, \\mathrm{KP}\\Pi_\\omega$）。Rathjen (1994) 奠基、**Jan-Carl Stegert (2010)** 博士论文大幅拓展至强反射与迭代稳定、而东京大学 **新井敏康（Toshiyasu Arai, 2020, *JSL*）** 用显式 Mostowski 坍缩给出了轰动学界的**极简透明重构与直接良基性证明**！",
+    formalDefinition:
+      "在 $\\mathrm{KP}\\Pi_N$ 中，对每个 $\\Pi_N$ 集合论公式 $\\varphi(a)$，公理断言 $\\varphi(a) \\to \\exists z\\,(z\\text{ 传递} \\land a \\in z \\land \\varphi^z(a))$。为了在坍缩记法中消去 $\\Pi_N$-反射推理规则，记法项不仅要记录基数本身，还要携带**有限反射构型（Mahlo / reflection degrees）**，表示“$\\pi$ 可以将 $\\Pi_k$-公式向下反射到同样具备高阶反射度的 $\\rho < \\pi$ 之上”。",
+    crossNotations: [
+      { system: "Rathjen (1994) / Stegert (2010)", tex: "|\\mathrm{KP}\\Pi_N|,\\; \\Psi_{\\Omega_1}(\\varepsilon_{\\mathbb{K}_N + 1})" },
+      { system: "Arai (2020) 记法", tex: "\\psi_\\Omega(\\varepsilon_{\\mathbb{K}+1}) = |OT(\\Pi_N) \\cap \\Omega|" },
+      { system: "Taranovsky (猜想对应)", tex: "\\text{§4 Degrees of Reflection 系统}" },
+    ],
+    complexityLeap:
+      "从单层 $\\Pi_3$-反射跨入**任意多层交替量词的交叉反射**（例如：“最小既是 $\\Pi_4$-反映、又能 $\\Pi_3$-反映到 $\\Pi_5$-反映序数集合上的序数”），记法比较规则出现极其微妙的反射优先级嵌套。",
+    applications: [
+      "**Stegert (2010)**（Wolfram Pohlers 指导的明斯特博士论文）一路推进到了 $\\mathrm{KP} + \\forall \\alpha\\,\\exists \\beta\\,(\\beta\\text{ 是 }\\alpha\\text{-稳定的})$ 等强反射扩张，在科普与大数圈中常合称“Stegert 序数”。",
+      "**Arai (2023, *AML*)** 利用“极大可区分集（maximal distinguished set）”进一步统一给出了 $\\Pi^1_1$-反射及一阶反射记法系统的优雅良基性证明。",
+    ],
+    statusNote: {
+      heading: "近年前沿简化（2020–2023）：Toshiyasu Arai 的透明化革命",
+      body: "长期以来 $\\Pi_N$-反射以上的序数分析以冗长晦涩著称。**新井敏康（Toshiyasu Arai）** 在 *Journal of Symbolic Logic* 85 (2020, `arXiv:1907.07611`) 发表《*A simplified ordinal analysis of first-order reflection*》，并于 2023 年在 *Archive for Mathematical Logic* 62 (`arXiv:2211.08619`) 及专著 *Ordinal Analysis with an Introduction to Proof Theory* (Springer, 2020) 中建立了一套结合**算子控制推导 + 显式 Mostowski 坍缩**的新范式，成为其 2024–2025 年连克“单稳定序数”与“$\\Pi_N$-收集公理”的直接引擎。",
+      verdict: "严格定理，同行评审完全确立；“Stegert 序数”在非正式网站中常被泛指 Stegert 论文末尾的最强系统 $\\mathrm{KP} + \\text{强反射}$，引用时建议指明具体理论名。",
+    },
+    references: [
+      {
+        authors: "Jan-Carl Stegert",
+        title: "Ordinal proof theory of Kripke–Platek set theory augmented by strong reflection principles",
+        venue: "PhD Dissertation, Universität Münster",
+        year: "2010",
+      },
+      {
+        authors: "Toshiyasu Arai",
+        title: "A simplified ordinal analysis of first-order reflection",
+        venue: "Journal of Symbolic Logic 85(3), 1163–1185 (arXiv:1907.07611)",
+        year: "2020",
+      },
+      {
+        authors: "Toshiyasu Arai",
+        title: "Wellfoundedness proof with the maximal distinguished set",
+        venue: "Archive for Mathematical Logic 62, 333–357 (arXiv:2211.08619)",
+        year: "2023",
+      },
+    ],
+  },
+  {
+    id: "single-stable",
+    rank: 34,
+    eraId: "era-5",
+    tex: "\\psi_\\Omega(\\Omega_{S + \\omega})",
+    altTex: ["|\\Sigma^{1-}_2\\text{-CA} + \\Pi^1_1\\text{-CA}_0|", "|\\mathrm{KP}\\ell^r + (M \\prec_{\\Sigma_1} V)|"],
+    nameZh: "单一稳定序数 / 无参数 Π¹₂-概括序数",
+    nameEn: "Ordinal of a Single Stable Ordinal / Parameter-Free Π¹₂-CA",
+    searchAliases: ["stable", "稳定序数", "parameter free Pi12-CA", "Arai 2024", "Rathjen 2005", "Stegert", "2208.12944"],
+    status: "frontier",
+    kindLabel: "稳定性坍缩 · 2024 新突破",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "可计算 · 原始递归",
+    fundamentalSeqOrClosure: "$\\psi_\\Omega(\\Omega_{S+\\omega}) := \\sup_{0 < N < \\omega} \\psi_\\Omega(\\varepsilon_{\\Omega_{S+N}+1})$，其中 $S$ 表示稳定序数项，$\\Omega_{S+N}$ 是 $S$ 上方第 $N$ 个容许序数",
+    theoryEquivalent: "**$|\\Sigma^{1-}_2\\text{-CA} + \\Pi^1_1\\text{-CA}_0|_{\\Sigma^\\Omega_1} = |\\mathrm{KP}\\ell^r + (M \\prec_{\\Sigma_1} V)| = \\psi_\\Omega(\\Omega_{S+\\omega})$**（Rathjen 2005 分析了更强的 $\\mathrm{KPi} + (M \\prec_{\\Sigma_1} V) \\equiv \\Pi^{1-}_2\\text{-CA} + \\mathrm{BI}$）",
+    growthOrModelProperty: "严格超越一切有限一阶反映 $\\mathrm{KP} + \\Pi_N\\text{-Ref}$！因为 $L_S \\prec_{\\Sigma_1} L_{S+1}$ 就已经强于任意 $\\Pi_N$-反射",
+    summary:
+      "真正叩响 **$\\Pi^1_2$-概括公理**大门的**最强完整公开发表**的证明论序数级别！其集合论灵魂是“存在一个**非空传递 $\\Sigma_1$-初等子宇宙 $M \\prec_{\\Sigma_1} V$**”（即存在一个**稳定序数 $S$**），等价于二阶算术加上**无参数** $\\Sigma^1_2$（等价于无参数 $\\Pi^1_2$）概括公理。",
+    formalDefinition:
+      "称序数 $\\kappa$ 是**$\\beta$-稳定的**（$\\kappa < \\beta$），若 $L_\\kappa \\prec_{\\Sigma_1} L_\\beta$（即任何带 $L_\\kappa$ 内参数的 $\\Sigma_1$ 语句，只要在更大的 $L_\\beta$ 中为真，就早已在 $L_\\kappa$ 内部找到见证！）。如果对一切 $\\beta$ 成立则称 $\\kappa$ 稳定。注意 Arai (2024, `arXiv:2208.12944v11`) 定理 1.3 的精确公式（记 $\\Omega = \\omega_1^{CK}$，$S$ 为弱不可达基数项模拟稳定序数，$\\Omega_{S+N}$ 为 $S$ 上第 $N$ 个正则/容许序数）：$$|\\mathrm{KP}\\ell^r + (M \\prec_{\\Sigma_1} V)|_{\\Sigma^\\Omega_1} = \\sup_{0 < N < \\omega} \\psi_\\Omega(\\varepsilon_{\\Omega_{S+N}+1}) = \\psi_\\Omega(\\Omega_{S+\\omega})$$ 而 **Rathjen (2005, *AML* 44:3)** 给出了更强扩张 $\\mathrm{KPi} + (M \\prec_{\\Sigma_1} V)$（对应无参数 $\\Pi^{1-}_2\\text{-CA} + \\mathrm{BI}$）的序数分析。",
+    crossNotations: [
+      { system: "Arai (2024) 定理 1.3", tex: "\\psi_\\Omega(\\Omega_{S+\\omega}) = |OT \\cap \\Omega|" },
+      { system: "Rathjen (2005) 更强版", tex: "|\\Pi^{1-}_2\\text{-CA} + \\mathrm{BI}| = |\\mathrm{KPi} + (M \\prec_{\\Sigma_1} V)|" },
+    ],
+    complexityLeap:
+      "从**内部反射**（公式仅向下反映）一跃进入**向上稳定性**（$S$ 居然能“预知”遥远上方 $S+1, S+2, \\dots, \\Omega_{S+N}$ 中是否存在 $\\Sigma_1$ 见证！）。为了在切消去中消掉稳定性公理，必须借助**超限阶不可描述基数 / 显式 Mostowski 坍缩**把上方的见证强行拉回 $S$ 以下。",
+    applications: [
+      "是目前数学文献中**公认已完整公开发表详细证明**的最高证明论序数高峰带之一（与紧邻的 $\\mathrm{KP}\\omega + \\Pi_N\\text{-Collection}$ 共同构成 2024–2025 年的最前沿）。",
+      "无参数 $\\Pi^1_2\\text{-CA}$ 已能直接定义诸如哥德尔 $L$ 中的最小稳定序数所编码的复杂集合。",
+    ],
+    statusNote: {
+      heading: "最新前沿与历史勘误（2005 → 2010 → 2024年8月）",
+      body: "1. **Rathjen (2005, *AML* 44:1 & 44:3)** 接连发表两篇逾 160 页巨作，分别分析 $\\mathrm{KPi} + \\forall \\rho\\,\\exists \\pi\\,(\\pi\\text{ 是 }\\pi+\\rho\\text{-稳定})$ 与无参数 $\\Pi^{1-}_2\\text{-CA}$；<br/>2. **Jan-Carl Stegert (2010)** 在博士论文中发现 Rathjen 2005 弱版本构造中的一处技术疏漏，并给出了严格修补；<br/>3. **新井敏康（Toshiyasu Arai, `arXiv:2208.12944v11`, 2024年8月修订）** 独立给出《*An ordinal analysis of a single stable ordinal*》，以 Buchholz 算子控制推导 + 显式 Mostowski 坍缩完全重证了 $\\Sigma^{1-}_2\\text{-CA} + \\Pi^1_1\\text{-CA}_0$ 的精确序数 $\\psi_\\Omega(\\Omega_{S+\\omega})$，大幅提升了该层证明的可核查性！",
+      verdict: "核心强度级别经 Rathjen–Stegert–Arai 多重独立交叉推进，属当今最顶尖的活体前沿研究。",
+    },
+    references: [
+      {
+        authors: "Michael Rathjen",
+        title: "An ordinal analysis of parameter free Π¹₂-comprehension",
+        venue: "Archive for Mathematical Logic 44(3), 263–362",
+        year: "2005",
+      },
+      {
+        authors: "Michael Rathjen",
+        title: "An ordinal analysis of stability",
+        venue: "Archive for Mathematical Logic 44(1), 1–62",
+        year: "2005",
+      },
+      {
+        authors: "Toshiyasu Arai",
+        title: "An ordinal analysis of a single stable ordinal",
+        venue: "arXiv:2208.12944v11 (August 2024)",
+        year: "2024",
+      },
+    ],
+  },
+  {
+    id: "pi-n-collection",
+    rank: 45,
+    eraId: "era-5",
+    tex: "|\\Pi^1_3\\text{-CA}_0| < |\\Delta^1_{N+2}\\text{-CA}+\\mathrm{BI}| \\;\\;(N \\ge 2)",
+    altTex: ["|\\mathrm{KP}\\omega + \\Pi_N\\text{-Collection}|", "\\psi_\\Omega(\\varepsilon_{I_N + 1})\\;(\\text{Arai 2025 宣称})"],
+    nameZh: "Π¹₃-概括与高阶 Π_N-收集层级（Arai 2025 预印本）",
+    nameEn: "Π¹₃-CA₀ & Higher Π_N-Collection Hierarchy (Arai 2025 Preprint)",
+    searchAliases: ["Pi13-CA0", "Pi^1_3-CA_0", "Pi_N-Collection", "Delta14-CA", "Sigma14-DC", "Arai 2025", "2311.12459", "Lean 4", "I_N"],
+    status: "frontier",
+    kindLabel: "2025 轰动预印本 · 尚待同行审定",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "可计算 · 可执行项系统 $OT(I_N)$（审校中）",
+    fundamentalSeqOrClosure: "Arai 2025 项系统 $OT(I_N) \\cap \\Omega$（记 $I_N$ 模拟满足 $\\mathrm{KP}\\omega + \\Pi_N\\text{-Collection} + (V=L)$ 的序数），宣称序型为 $\\psi_\\Omega(\\varepsilon_{I_N+1})$",
+    theoryEquivalent: "**定理级等价**：$\\mathrm{KP}\\omega + \\Pi_N\\text{-Collection}$ 蕴含 **$\\Sigma_N$-分离**！在二阶算术中等价于 **$\\Delta^1_{N+2}\\text{-CA}+\\mathrm{BI} \\equiv \\Sigma^1_{N+2}\\text{-AC}+\\mathrm{BI} \\equiv \\Sigma^1_{N+2}\\text{-DC}+\\mathrm{BI}$**（对 $N=2$ 严格超越 $\\Pi^1_3\\text{-CA}_0$！）",
+    growthOrModelProperty: "在 $V=L$ 下，$\\Sigma_{N+1}$-容许层级随 $N = 1, 2, 3, \\dots$ 严格攀升：$\\Pi^1_2\\text{-CA}_0 < \\Delta^1_3\\text{-CA}+\\mathrm{BI} < \\Pi^1_3\\text{-CA}_0 < \\Delta^1_4\\text{-CA}+\\mathrm{BI} < \\cdots$",
+    summary:
+      "越过 $|\\Delta^1_3\\text{-CA}+\\mathrm{BI}|$（$N=1$）后，紧接着便是 **$\\Pi^1_3\\text{-CA}_0$**（等价于 $\\mathrm{KP}\\omega+\\Sigma_2\\text{-分离}$）、**$\\Delta^1_4\\text{-CA}+\\mathrm{BI}$**（$N=2$）、**$\\Pi^1_4\\text{-CA}_0$**……传统上这里被视作遥不可及的无人区；而东京大学 **新井敏康（Toshiyasu Arai, `arXiv:2311.12459v4`, 2025年8月）** 在引发学界震动的长篇预印本中，**宣称**借助嵌套 $i$-稳定谓词 $M \\prec_{\\Sigma_i} V$ 与算子控制切消去给出了任意有限 $N$ 的 $\\mathrm{KP}\\omega + \\Pi_N\\text{-Collection}$ 序数分析！",
+    formalDefinition:
+      "**关键集合论证明（为何 $\\Pi_N$-收集蕴含 $\\Sigma_N$-分离！）**：取任意 $\\Sigma_N$ 公式 $\\exists y\\,\\varphi(x,y)$（$\\varphi \\in \\Pi_{N-1}$）与集合 $a$。令 $A(x,y) := \\varphi(x,y) \\lor (\\neg\\exists z\\,\\varphi(x,z) \\land y=0)$。注意 $A$ 是 $\\Pi_{N-1} \\lor \\Pi_N \\subseteq \\Pi_N$ 公式！且显然 $\\forall x \\in a\\,\\exists y\\,A(x,y)$。对其应用 **$\\Pi_N$-收集** 得到界集 $b$，于是 $\\exists y\\,\\varphi(x,y) \\iff \\exists y \\in b\\,\\varphi(x,y)$ 降阶为有界量词！由归纳假设的 $\\Delta_N$-分离立即切出 $\\{x \\in a : \\exists y\\,\\varphi(x,y)\\}$。\n在 Arai (`arXiv:2311.12459v4`) 中，扩充语言 $\\mathrm{SI}_N$ 加入谓词 $\\mathrm{st}_i(M) \\iff (M \\prec_{\\Sigma_i} V)$（$0 < i \\le N$），其宣称的 **Theorem 1.3** 为：$$|\\Delta^1_{N+2}\\text{-CA}+\\mathrm{BI}| = |\\Sigma^1_{N+2}\\text{-AC}+\\mathrm{BI}| = |\\Sigma^1_{N+2}\\text{-DC}+\\mathrm{BI}| = |\\mathrm{KP}\\omega + \\Pi_N\\text{-Collection}|_{\\Sigma^\\Omega_1} = \\psi_\\Omega(\\varepsilon_{I_N+1})$$",
+    crossNotations: [
+      { system: "严格强度链", tex: "|\\Pi^1_{N+1}\\text{-CA}_0| < |\\Delta^1_{N+2}\\text{-CA}+\\mathrm{BI}| < |\\Pi^1_{N+2}\\text{-CA}_0|" },
+      { system: "集合论对应", tex: "|\\mathrm{KP}\\omega+\\Sigma_N\\text{-Sep}| < |\\mathrm{KP}\\omega+\\Pi_N\\text{-Col}| < |\\mathrm{KP}\\omega+\\Sigma_{N+1}\\text{-Sep}|" },
+      { system: "Arai (2025) 项系统", tex: "OT(I_N) \\cap \\Omega \\;(\\text{待独立同行审定})" },
+    ],
+    complexityLeap:
+      "每提升 $1$ 阶 $N \\to N+1$，不仅收集与分离复杂度双双跨过一层无界量词交替（$\\Sigma_N \\to \\Sigma_{N+1}$），底层稳定结构也从 $L_\\kappa \\prec_{\\Sigma_N} V$ 跃升至 $L_\\kappa \\prec_{\\Sigma_{N+1}} V$，彻底摆脱了 $N=1$ 时代尚可依托的 Shoenfield 绝对性与机敏基数舒适区。",
+    applications: [
+      "统一涵盖 Arai 早期 $N=1$ 论文（`arXiv:2112.09871v10`, 2023 年底撤回并合并入本篇 `2311.12459`）。",
+      "**Lean 4 形式化试验**：开源项目 `koteitan/oa-of-pi-n-collection-lean` 正在尝试将该 2025 年预印本的 $\\tilde{\\theta}_b(\\xi;\\Lambda)$ 项系统与 $OT(I_N)$ 序关系机器化核验（前半段 $\\S 3$ 项正规形与比较递归式已通过验证，核心切消去与良基性仍在推进）。",
+    ],
+    exactOrderCaveat:
+      "理论自身的绝对大小链 $|\\Pi^1_2\\text{-CA}_0| < |\\Delta^1_3\\text{-CA}+\\mathrm{BI}| < |\\Pi^1_3\\text{-CA}_0| < |\\Delta^1_4\\text{-CA}+\\mathrm{BI}| < \\cdots < |Z_2|$ 是**100% 无争议的经典定理**；处于“尚待独立验证”状态的是 Arai (2025) 预印本对该序数的**显式记法计算证明**。",
+    statusNote: {
+      heading: "2025 重大前沿预印本警示（arXiv:2311.12459v4 · 未正式刊发审定）",
+      body: "该论文由世界顶级证明论大师新井敏康于 2023 年 11 月首投，至 **2025 年 8 月更新至 v4（逾 57 页极高密度推导）**。由于其推论（Theorem 1.4）直指百年圣杯**完整二阶算术 $Z_2$**，目前国际逻辑学界持**高度重视但严格审慎的待核查态度**（尚未在顶级期刊完成正式同行评审与独立重构；参照 Rathjen 2005 亦曾耗数年经 Stegert 检出细微技术漏洞）。",
+      verdict: "理论排位铁板钉钉；显式序数表达式 $\\psi_\\Omega(\\varepsilon_{I_N+1})$ 属于**截至 2025 年尚未最终完成独立同行审定的重大前沿宣称**。",
+    },
+    references: [
+      {
+        authors: "Toshiyasu Arai",
+        title: "An ordinal analysis of Π_N-Collection",
+        venue: "arXiv:2311.12459v4 (August 2025)",
+        year: "2025",
+      },
+      {
+        authors: "Toshiyasu Arai",
+        title: "Ordinal Analysis with an Introduction to Proof Theory",
+        venue: "Springer, Logic in Asia: Studia Logica Library",
+        year: "2020",
+      },
+    ],
+  },
+  {
+    id: "pi12-ca0",
+    rank: 36,
+    eraId: "era-5",
+    tex: "|\\Pi^1_2\\text{-CA}_0|_{\\Pi^1_1}",
+    altTex: ["|\\mathrm{KP}\\omega + \\Sigma_1\\text{-Separation}|", "\\Psi_{\\Omega_1}(\\varepsilon_{\\Upsilon+1})\\;(\\text{Rathjen 1995})"],
+    nameZh: "Π¹₂-概括公理的证明论序数",
+    nameEn: "Proof-Theoretic Ordinal of Π¹₂-Comprehension",
+    searchAliases: ["Pi12-CA0", "Pi^1_2-CA_0", "Sigma1-Separation", "shrewd", "机敏基数", "strongly unfoldable", "Rathjen 1995", "Lucke 2022"],
+    status: "ambiguous",
+    kindLabel: "当代经典证明论最高峰 · 出版争议",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "可计算 · 记法极度繁复",
+    fundamentalSeqOrClosure: "基于**机敏基数（shrewd cardinals）**与**稳定基数**构筑的多重驻性/不可描述坍缩表示系统",
+    theoryEquivalent: "**$\\Pi^1_2\\text{-CA}_0 \\equiv \\mathrm{KP}\\omega + \\Sigma_1\\text{-Separation}$**（允许带任意实数参数的 $\\Pi^1_2$ 二阶公式定义自然数子集！）",
+    growthOrModelProperty: "其典型模型对应“对每个 $\\beta > \\pi$ 均可实现任意嵌套 $\\beta$-稳定结构”的极其庞大的初始段 $L_\\alpha$",
+    summary:
+      "二阶算术概括层级继 $\\mathrm{ACA}_0$（$\\varepsilon_0$）和 $\\Pi^1_1\\text{-CA}_0$（$\\psi_0(\\Omega_\\omega)$）之后的**下一座史诗级雪峰**！等价于 **$\\mathrm{KP}\\omega + \\Sigma_1\\text{-分离公理}$**。Michael Rathjen (1995) 宣布完成了它的序数分析并为此发明了全新的大基数——**机敏基数（shrewd cardinal）**。",
+    formalDefinition:
+      "Rathjen (1995) 定义：基数 $\\kappa$ 称为**$\\lambda$-机敏（$\\lambda$-shrewd）**的，若对任意带一元谓词的公式 $\\varphi$ 与子集 $A \\subseteq V_\\kappa$，只要 $(V_{\\kappa+\\lambda}, \\in, A) \\models \\varphi(\\kappa)$，就存在 $\\alpha, \\lambda' < \\kappa$ 使得 $(V_{\\alpha+\\lambda'}, \\in, A \\cap V_\\alpha) \\models \\varphi(\\alpha)$；若对**所有**序数 $\\lambda$（含 $\\lambda > \\kappa$！）均成立则称**机敏基数**。**Philipp Lücke (2022, *PAMS*)** 优雅地证明：**机敏基数与模型论中的强可展开基数（strongly unfoldable cardinal, Villaveces 1998）完全等价！** 机敏性正是容许序数**$\\beta$-稳定性**的大基数精准镜像。",
+    crossNotations: [
+      { system: "Rathjen (1995 *BSL* 预告)", tex: "|\\Pi^1_2\\text{-CA}_0| \\text{ via shrewd collapsing}" },
+      { system: "Rathjen (2006 *ICM* 综述)", tex: "\\psi_{\\Omega_1}^{\\text{shrewd}}(\\dots)" },
+      { system: "集合论精确等价", tex: "|\\mathrm{KP}\\omega + \\Sigma_1\\text{-Sep}|" },
+    ],
+    complexityLeap:
+      "跨过 $\\Pi^1_1\\text{-CA}_0$（只需一列 $\\Omega_n$）到 $\\Pi^1_2\\text{-CA}_0$，证明论横跨了整整 30 年与 $\\mathrm{KPi} \\to \\mathrm{KPM} \\to \\Pi_3\\text{-Ref} \\to \\Pi_N\\text{-Ref} \\to \\text{单稳定} \\to \\text{带参数完全稳定}$ 六大天堑！因为在 $L$ 中，**每一个可构造实数都在某个可数序数下是 $\\Delta^1_2$-可定义的**，攻克 $\\Pi^1_2\\text{-CA}_0$ 被视作理解 $L$ 与弱大基数的核心门户。",
+    applications: [
+      "在描述集合论与逆数学中，超过 $\\Pi^1_1\\text{-CA}_0$ 后许多著名定理（如 $\\Sigma^0_2$-博弈决定性、银币/Silver 共解析等价关系定理的强推广、Kondo $\\Pi^1_1$-单值化定理！注：Kondo 单值化恰对应 $\\Pi^1_2\\text{-CA}_0$ 之下/$\\Delta^1_2\\text{-CA}_0$ 附近，完整 $\\Delta^0_3$ 决定性则远超 $\\Pi^1_2\\text{-CA}_0$！）相继涌现。",
+      "副产品**机敏基数**反哺了纯大基数集合论与强力迫公理研究（Lücke 2022 *JML* & *PAMS*）。",
+    ],
+    statusNote: {
+      heading: "学界严谨争议：Π¹₂-CA₀ 的序数分析究竟“彻底完成了吗”？",
+      body: "这是一个极其微妙、必须如实向读者交代的数理逻辑现状：<br/>• **正面共识**：1995 年 Rathjen 在 *Bulletin of Symbolic Logic* 发表概览，并在 2006 年 **ICM 国际数学家大会**一小时/特邀报告《*The Art of Ordinal Analysis*》中阐述框架；2005 年发表的“三部曲”前两篇已完成稳定性与**无参数** $\\Pi^{1-}_2\\text{-CA}$。<br/>• **争议与未尽处**：规划中的**三部曲第三篇（完整带参数 $\\Pi^1_2\\text{-CA}_0$ 全部逐行细节）至今未见完整期刊终稿刊出**；加之系统记法极度庞大繁复、且前两篇的弱片断曾被 Stegert (2010) 检出需要修补的细节（参见 MathOverflow 与 Taranovsky 2020 FOM 通信记录）。因此，严谨的证明论学家通常表述为：**“带参数 $\\Pi^1_2\\text{-CA}_0$ 的序数分析已由 Rathjen 宣布并给出蓝图，但完全公开发表且经独立逐行核验的最高里程碑仍紧贴在 $\\Pi^{1-}_2\\text{-CA} + \\mathrm{BI}$ 与 Arai 的稳定性/收集分析一线。”**",
+      verdict: "序数 $|\\Pi^1_2\\text{-CA}_0|_{\\Pi^1_1}$ 本身客观存在且 $< \\omega_1^{CK}$；其**显式分析的完全公开核验状态**在学界持审慎态度，正待完整刊出或 Arai 新体系/形式化证明彻底封棺。",
+    },
+    references: [
+      {
+        authors: "Michael Rathjen",
+        title: "Recent advances in ordinal analysis: Π¹₂-CA and related systems",
+        venue: "Bulletin of Symbolic Logic 1(4), 468–485",
+        year: "1995",
+      },
+      {
+        authors: "Michael Rathjen",
+        title: "The art of ordinal analysis",
+        venue: "Proceedings of the International Congress of Mathematicians (ICM Madrid), Vol. II, 45–69",
+        year: "2006",
+      },
+      {
+        authors: "Philipp Lücke",
+        title: "Ascending paths and forcings that specialize higher Aronszajn trees / Shrewd = strongly unfoldable",
+        venue: "Proc. Amer. Math. Soc. 150, 4005–4020",
+        year: "2022",
+      },
+    ],
+  },
+  {
+    id: "taranovsky",
+    rank: 37,
+    eraId: "era-5",
+    tex: "C(\\Omega_\\omega, 0) \\;\\text{与}\\; C(\\Omega_n, 0)",
+    altTex: ["\\text{Taranovsky's Ordinal Notation (TON)}"],
+    nameZh: "塔拉诺夫斯基序数记法系统",
+    nameEn: "Taranovsky's Ordinal Notations (Conjectural)",
+    searchAliases: ["Taranovsky", "TON", "C(Omega_n,0)", "C(Omega_omega,0)", "MP", "passthrough", "Z2", "非良基", "大数"],
+    status: "conjectural",
+    kindLabel: "极高强度猜想记法 · 部分变体已证非良基",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega \\;(\\text{若良基})",
+    computabilityClass: "序关系 $<$ 原始递归；**高阶良基性未证！**",
+    fundamentalSeqOrClosure: "仅用两个常量 $0, \\Omega_n$ 与一个**极简二元函数符号 $C(a, b)$** + “$n$-自下而上构造（$n$-built-from-below）”标准项筛选条件！",
+    theoryEquivalent: "**猜想**第 $n$ 系统强度飙升至高阶分析乃至 $Z_2$ 级别（**下界完全未证！** 仅低层系统及特定弱化版证得良基）",
+    growthOrModelProperty: "以惊世骇俗的**语法极简性**闻名（几行规则即可写完），与 Rathjen 数百页坍缩体系形成极端反差",
+    summary:
+      "MIT 出身的数学家 **Dmytro Taranovsky**（2005–2020, `arXiv:1610.04633`）提出的一族极其简洁却被**猜想威力直逼甚至超越完整二阶算术 $Z_2$** 的序数记法系统！它在大数研究与证明论边缘圈引发巨大震动——但作者本人在论文首页即郑重警告：**未标明为定理的论断一律视为猜想！**",
+    formalDefinition:
+      "以第 $n$ 个**主系统**为例：项仅由 $0, \\Omega_n$ 与二元符号 $C(a, b)$ 生成。比较规则 $<$ 是几条简单的字典序式递归规则（与普通加法与坍缩融合，例如在底层 $C(a, b) \\approx b + \\omega^a$）。核心约束在于定义**标准项**：要求 $C(a, b)$ 中 $a$ 从 $C(a, b)$ 出发是 **“$n$-自下而上构造的（$n$-built-from-below）”**：• $0$-built-from-below 即 $a < d$；• $(k+1)$-built-from-below 要求对 $a$ 的任意真子项 $x > a$，存在 $a$ 的子项 $y \\sqsupseteq x$ 是从 $d$ 出发 $k$-built-from-below 的。于是可把所有 $n$ 统一成极限常量 $\\Omega_\\omega$。",
+    crossNotations: [
+      { system: "第 1 系统 (n=1)", tex: "C(\\Omega_1, 0) \\text{ 对应 } \\mathrm{BHO}\\text{ 以上递归不可达级}" },
+      { system: "第 2 系统 (n=2)", tex: "C(\\Omega_2, 0)\\;(\\text{2014 发现强于 Degrees of Reflection!})" },
+      { system: "主系统极限 / 变体", tex: "\\lim_n C(\\Omega_n, 0) \\;\\text{（强度与良基性未证）}" },
+    ],
+    complexityLeap:
+      "若其高阶良基性与正则序数指派猜想最终成立，将彻底颠覆“强证明论记法必然长达数百页”的悲观预期，以“单一二元算子 + 分层对称自下而上”统摄反射、稳定性乃至更高阶理解公理。",
+    applications: [
+      "Taranovsky 于 **2020 年 5 月在 FOM 邮件列表**宣布：在弱基理论 + $\\Pi^1_1\\text{-Sound}(\\Pi^1_2\\text{-CA}_0)$ 中证明了论文中一个**新分层/穿透/对称系统**的良基性，并猜想它恰对应 $|\\Pi^1_2\\text{-CA}_0|$（但强度下界仍依赖结构映射启发式论证，尚无正式切消去证明！）。",
+      "与 **Bashicu Matrix System (BMS)**、**Beklemishev 广义蠕虫** 等同属“极简递归良序猜想家族”——极易定义、却极难证明“没有隐藏的无穷降链”。",
+    ],
+    exactOrderCaveat:
+      "由于**尚未证明其下界**（也未在 $\\mathrm{ZFC}$ 内完成完整主系统的良基性证明），将其列在 $|\\Pi^1_2\\text{-CA}_0|$ 与 $|Z_2|$ 之间**仅反映主流启发式预期位置**，绝非已证不等式！",
+    statusNote: {
+      heading: "重大警示：极高猜想风险 + 2023 年变体 MP 已被证非良基！",
+      body: "1. **从未正式在同行评审期刊发表**（主要载于个人主页与 `arXiv:1610.04633v3`, 2018），作者坦承 *“strength lower bounds are not proved”*；<br/>2. **多次修订误判**：2014 年发现第 2 系统**并非**等价于“Degrees of Reflection”（存在更小项 $C(\\Omega_2, C(C(\\Omega_2, \\Omega_2), 0))$ 扮演 $\\Omega$ 角色）；Hyp cos 等审阅者亦曾检出早期 §3 推广中的等价反例；<br/>3. **2023 年关键反例**：曾被寄予厚望的带穿透机制变体 **Main System with Passthrough (MP)** **已于 2023 年被证明非良基（non-well-founded，存在无穷降链！）**——这意味着它根本不对应任何序数！<br/>4. 不带该缺陷的主系统 $C(\\Omega_n, 0)$ 与 2020 年改进变体目前仍未发现无穷降链，但也缺少完整下界定理。",
+      verdict: "数学思想极具天才启发力，但在严格学术写作中**严禁**把 $C(\\Omega_\\omega, 0)$ 当作已证实的“大于 $|Z_2|$ 的序数”直接引用！",
+    },
+    references: [
+      {
+        authors: "Dmytro Taranovsky",
+        title: "Ordinal Notation",
+        venue: "arXiv:1610.04633v3 (December 2018)",
+        year: "2018",
+      },
+      {
+        authors: "Dmytro Taranovsky",
+        title: "Update on ordinal analysis",
+        venue: "Foundations of Mathematics (FOM) Mailing List, May 5, 2020",
+        year: "2020",
+      },
+    ],
+  },
+  {
+    id: "z2",
+    rank: 46,
+    eraId: "era-5",
+    tex: "|Z_2|_{\\Pi^1_1} = |\\mathrm{ZFC}^-|_{\\Pi^1_1}",
+    altTex: ["\\sup_{n < \\omega} |\\Pi^1_n\\text{-CA}_0|", "\\psi_\\Omega(I_\\omega)\\;(\\text{Arai 2025 宣称})"],
+    nameZh: "完整二阶算术 Z₂（分析全体）的证明论序数",
+    nameEn: "Proof-Theoretic Ordinal of Full Second-Order Arithmetic Z₂",
+    searchAliases: ["Z2", "二阶算术", "希尔伯特第二问题", "Hilbert", "竹内猜想", "Takeuti", "圣杯", "ZFC-", "Arai Theorem 1.4"],
+    status: "conjectural",
+    kindLabel: "百年证明论圣杯 · 审定未决",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "可计算（严格 $< \\omega_1^{CK}$）· 尚无学界终审公认记法",
+    fundamentalSeqOrClosure: "$|Z_2|_{\\Pi^1_1} = \\sup_{n < \\omega} |\\Pi^1_n\\text{-CA}_0| = \\sup_{N < \\omega} |\\mathrm{KP}\\omega + \\Pi_N\\text{-Collection}|$",
+    theoryEquivalent: "**$Z_2$（完整二阶算术 / 经典实分析全体）**，在 $\\Pi^1_1$ 语句上与 **$\\mathrm{ZFC}^-$（去掉幂集公理的 $\\mathrm{ZFC}$）**完全保守等价！",
+    growthOrModelProperty: "涵盖整个解析层级 $\\Pi^1_1, \\Pi^1_2, \\Pi^1_3, \\dots$ 与 $\\Sigma^1_\\infty\\text{-DC}$ 依赖选择模式",
+    summary:
+      "百年证明论最耀眼的**圣杯**，希尔伯特第二问题（“证明实分析一致性”）的直接化身！在 Arai (2025) `arXiv:2311.12459v4` 预印本 Theorem 1.4 中，作者最新**宣称** $|Z_2| = |\\mathrm{ZFC}-\\mathrm{Power}|_{\\Sigma^\\Omega_1} = \\psi_\\Omega(I_\\omega) := \\sup_N \\psi_\\Omega(I_N)$——但鉴于结果之震撼与证明之极度繁复，**目前国际证明论界尚未将其宣布为已独立验证的定论！**",
+    formalDefinition:
+      "在假设 $Z_2$ 是 $\\Pi^1_1$-可靠的前提下（在 $\\mathrm{ZFC}$ 中轻而易举，因 $(\\mathbb{N}, \\mathcal{P}(\\mathbb{N}))$ 是 $Z_2$ 的标准全模型！），每条 $Z_2$ 证明为良基的递归关系都对应一个可数递归序数。由 $\\Sigma^1_1$-有界性定理，它们的上确界：$$|\\Pi^1_2\\text{-CA}_0| < |\\Pi^1_3\\text{-CA}_0| < |\\Pi^1_4\\text{-CA}_0| < \\dots < |Z_2|_{\\Pi^1_1} < \\omega_1^{CK}$$ **全部都是严格确定的、有限长度图灵机可枚举的可计算序数！** 然而迄今没人知道需要借用什么级别的大基数（可能涉及非投影/$\Sigma_n$-稳定、精微基数 subtle、乃至不可言语 ineffable / Ramsey 邻域）才能为 $\\Pi^1_3\\text{-CA}_0$ 建立自然坍缩记法。",
+    crossNotations: [
+      { system: "逐层分解", tex: "|Z_2|_{\\Pi^1_1} = \\sup_{n<\\omega} |\\Pi^1_n\\text{-CA}_0|_{\\Pi^1_1}" },
+      { system: "集合论等价", tex: "|\\mathrm{ZFC}^-|_{\\Pi^1_1} = |\\mathrm{KP} + \\text{Full Sep} + \\text{Full Col}|" },
+      { system: "描述集合论参照", tex: "\\text{博雷尔决定性 (Friedman 1971) 甚至超越 } Z_2!" },
+    ],
+    complexityLeap:
+      "在 $\\Pi^1_2$ 层，Shoenfield 绝对性保证了问题可以忠实翻译进哥德尔 $L$ 的 $\\Sigma_1$-稳定性（“$L_\\kappa \\prec_{\\Sigma_1} L_\\beta$”）；但一跨入 **$\\Pi^1_3\\text{-CA}_0$**，就触及 **$L$ 中的 $\\Sigma_2$-稳定性（$L_\\kappa \\prec_{\\Sigma_2} L_\\beta$）** 与**完全脱离 $\\Pi^1_2$ 绝对性的复杂交错量词**，现有的算子控制 + 局部驻性坍缩技术遭遇本质性高墙！",
+    applications: [
+      "**马丁博雷尔决定性定理（Martin, 1975）**：Harvey Friedman (1971) 早已证明，证明所有博雷尔博弈都有必胜策略需要迭代 $\\omega_1$ 次幂集——它在强度上**严格超越完整二阶算术 $Z_2$**！",
+      "几乎所有非集合论的日常本科/研究生分析学、微分方程、泛函分析定理都早已落入 $Z_2$ 乃至 $\\Pi^1_1\\text{-CA}_0$ 之中。",
+    ],
+    statusNote: {
+      heading: "百年圣杯的 2024–2025 最新态势：待核查的宣称 vs 严格共识",
+      body: "传统共识（Rathjen 2006 *ICM* 等）长期认为完整 $Z_2$ 的显式序数分析遥不可及。2023–2025 年间出现两项受瞩目的预印本进展：<br/>1. **Toshiyasu Arai（`arXiv:2311.12459v4`, 2025年8月）**：通过分析每个有限 $N$ 的 $\\mathrm{KP}\\omega + \\Pi_N\\text{-Collection}$，在 **Theorem 1.4** 中直接宣称给出 $|Z_2| = |\\mathrm{ZFC}-\\mathrm{Power}|_{\\Sigma^\\Omega_1} = \\psi_\\Omega(I_\\omega)$（目前尚在预印本审校与社区 Lean 4 试验核验阶段）；<br/>2. **定性/高阶证明树路径（`arXiv:2403.17922`, 2024）**：探索与 Girard ptykes 相关的非显式“证明修改证明”定性序数分析；另见 **Rathjen (2014, *APAL*)** 相对化幂集分析与 **Pakhomov–Walsh (2021)** 反射秩纲领。<br/>**严格立场**：在 Arai 预印本获得同行评审期刊正式发表及独立逐行/机器形式化确认之前，学界仍将 $Z_2$ 的彻底解决标记为**待终审核验的重大未决问题**。",
+      verdict: "作为抽象序数，$|Z_2|_{\\Pi^1_1} < \\omega_1^{CK}$ 铁定存在；Arai (2025) 宣称的显式等式 $|Z_2| = \\psi_\\Omega(I_\\omega)$ 正在接受学界与形式化检验。",
+    },
+    references: [
+      {
+        authors: "Michael Rathjen",
+        title: "The realm of ordinal analysis",
+        venue: "Sets and Proofs (Leeds 1997), Cambridge Univ. Press, 219–279",
+        year: "1999",
+      },
+      {
+        authors: "Michael Rathjen",
+        title: "Relativized ordinal analysis: The case of Power Kripke–Platek set theory",
+        venue: "Annals of Pure and Applied Logic 165(1), 316–339",
+        year: "2014",
+      },
+    ],
+  },
+  {
+    id: "pto-zfc",
+    rank: 39,
+    eraId: "era-5",
+    tex: "|\\mathrm{ZFC}|_{\\Pi^1_1}",
+    altTex: ["\\mathrm{PTO}_{\\Pi^1_1}(\\mathrm{ZFC})", "\\sup\\{\\alpha : \\mathrm{ZFC} \\vdash \\mathrm{WO}(\\alpha)\\}"],
+    nameZh: "ZFC 的 Π¹₁-证明论序数（及自然良序问题）",
+    nameEn: "Proof-Theoretic Ordinal of ZFC & The Natural Well-Ordering Problem",
+    searchAliases: ["ZFC", "ZF", "PTO(ZFC)", "自然良序", "natural well-ordering", "Kreisel", "2407.10198", "Busy Beaver", "BB"],
+    status: "ambiguous",
+    kindLabel: "非构造性确定序数 · 自然性歧义",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "**仍然可计算（严格 $< \\omega_1^{CK}$）！**",
+    fundamentalSeqOrClosure: "若 $\\mathrm{ZFC}$ 是 $\\Pi^1_1$-可靠的，则它是**某个可计算良序的序型**（将全部 $\\mathrm{ZFC}$ 可证良基的原始递归关系 $\\prec_i$ 依次首尾相加 $\\sum_i \\prec_i$！）",
+    theoryEquivalent: "策梅洛–弗兰克尔集合论 $\\mathrm{ZFC}$（以及同 $\\Pi^1_1$-序数的 $\\mathrm{ZF}$！因 Shoenfield 绝对性保证 $\\mathrm{ZFC}$ 对 $\\Pi^1_1$ 与 $\\Pi^1_2$ 语句是 $\\mathrm{ZF}$ 的保守扩张！）",
+    growthOrModelProperty: "注：**$|\\mathrm{ZFC}|_{\\Pi^1_1} = |\\mathrm{ZF}|_{\\Pi^1_1} = |\\mathrm{ZF} + V=L|_{\\Pi^1_1}$**；且往 $\\mathrm{ZFC}$ 上方还可继续攀登 $|\\mathrm{ZFC}+\\text{不可达}| < |\\mathrm{ZFC}+\\text{马洛}| < |\\mathrm{ZFC}+\\text{可测}| < |\\mathrm{ZFC}+\\text{伍丁}| < \\omega_1^{CK}$！",
+    summary:
+      "一个令无数人震惊的真相：现代数学的终极地基 $\\mathrm{ZFC}$，它的证明论序数 $|\\mathrm{ZFC}|_{\\Pi^1_1}$ **不仅可数，甚至还是一个严格小于 $\\omega_1^{CK}$ 的可计算（递归）序数**！哪怕在 $\\mathrm{ZFC}$ 上继续添加不可达基数、可测基数、超紧基数乃至秩入秩 $I_0$ 公理（只要仍 $\\Pi^1_1$-可靠），得到的证明论序数**统统都挤在 $\\omega_1^{CK}$ 下方微不足道的角落里**！",
+    formalDefinition:
+      "枚举所有原始递归二元关系 $R_0, R_1, R_2, \\dots$ 并枚举所有 $\\mathrm{ZFC}$ 的形式证明。构造可计算序关系 $\\prec_{\\mathrm{ZFC}}$：每当发现第 $p$ 个证明恰好证得了 $\\mathrm{WO}(R_i)$，就把一份 $R_i$ 拼接到当前线序的右端。在假设 **$\\mathrm{ZFC}$ 是 $\\Pi^1_1$-可靠**的前提下（注意：仅假设 $\\mathrm{Con}(\\mathrm{ZFC})$ **不够**！因为存在一致但 $\\omega$-不一致 / $\\Pi^1_1$-不可靠的理论 $\\mathrm{ZFC}+\\neg\\mathrm{Con}(\\mathrm{ZFC})$ 或误证某个非良基序良基的扩张），$\\prec_{\\mathrm{ZFC}}$ 本身是一个**真正的递归良序**，其序型恰为 $|\\mathrm{ZFC}|_{\\Pi^1_1} < \\omega_1^{CK}$！同时，由 **Shoenfield 绝对性定理**，选择公理 $\\mathrm{AC}$ 与连续统假设 $\\mathrm{CH}$ 不增加任何新的 $\\Pi^1_1$ 定理，故：$$|\\mathrm{ZF}|_{\\Pi^1_1} = |\\mathrm{ZFC}|_{\\Pi^1_1} = |\\mathrm{ZFC} + \\mathrm{CH}|_{\\Pi^1_1} = |\\mathrm{ZFC} + \\neg\\mathrm{CH}|_{\\Pi^1_1}$$",
+    crossNotations: [
+      { system: "严格定义", tex: "|\\mathrm{ZFC}|_{\\Pi^1_1} = \\sup\\{\\|{\\prec}\\| : \\prec\\text{ PR},\\; \\mathrm{ZFC} \\vdash \\mathrm{WO}(\\prec)\\}" },
+      { system: "Σ¹₁-绝对不变性", tex: "|\\mathrm{ZFC} + \\text{任意真 } \\Sigma^1_1\\text{ 句}|_{\\Pi^1_1} = |\\mathrm{ZFC}|_{\\Pi^1_1}" },
+      { system: "反直觉对比", tex: "|\\mathrm{PA}(X) + \\mathrm{Con}(\\mathrm{ZFC})|_{\\Pi^1_1} = \\varepsilon_0 \\ll |\\mathrm{ZFC}|_{\\Pi^1_1}" },
+    ],
+    complexityLeap:
+      "在 $|Z_2|$ 与 $|\\mathrm{ZFC}|_{\\Pi^1_1}$ 之间还横亘着三阶算术 $Z_3$、四阶算术 $Z_4$、完整高阶算术 $Z_\\omega$、策梅洛集合论 $Z$、带 $\\Sigma_n$-替换的 $\\mathrm{ZFC}$ 片段等无数巨人；再往上是 $\\mathrm{ZFC}+\\text{大基数}$、$\\mathrm{NBG}$、$\\mathrm{MK}$……可它们在下一格的 $\\omega_1^{CK}$ 面前，全部沦为尘埃！",
+    applications: [
+      "区分**“证明论序数 $|T|_{\\Pi^1_1}$”**与**“一致性强度”**：因为 $\\mathrm{Con}(\\mathrm{ZFC})$ 只是 $\\Pi^0_1 \\subset \\Sigma^1_1$ 语句，而添加任何真 $\\Sigma^1_1$ 语句**不改变** $|T|_{\\Pi^1_1}$（Rathjen 1999, Prop. 2.24），所以 $|\\mathrm{PA}(X) + \\mathrm{Con}(\\mathrm{ZFC})|_{\\Pi^1_1} = \\varepsilon_0$！",
+      "与**忙碌的海狸函数 $\\mathrm{BB}(n)$** 的关系：已知一个仅需 **745 个状态**（2016 年 Riebel 降至 745，2023–2024 年由 Riebel 与 bbchallenge 社区进一步降至 **744 / 643** 状态左右）的图灵机，停机当且仅当 $\\mathrm{ZFC}$ 不一致！类似地，$f_{|\\mathrm{ZFC}|_{\\Pi^1_1}}(n)$ 与 $\\mathrm{ZFC}$ 可证全递归函数紧密相关，但仍远慢于非可计算的 $\\mathrm{BB}(n)$。",
+    ],
+    statusNote: {
+      heading: "核心歧义与元数学难题：“自然序数记法问题（The Problem of Natural Well-Orderings）”",
+      body: "既然上面三句话就能构造出一个序型恰为 $|\\mathrm{ZFC}|_{\\Pi^1_1}$ 的可计算良序 $\\prec_{\\mathrm{ZFC}}$，为什么证明论学家还说 **“$\\mathrm{ZFC}$ 的序数分析完全没解决”**？<br/>这就是著名的 **Kreisel 病态良序反例**！如果允许任意“作弊”编码证明搜索的原始递归关系 $\\prec$，Kreisel 证明甚至可以构造一个序型**只有 $\\omega$** 的病态良序 $\\prec^*$，使得 $\\mathrm{PRA} + \\mathrm{TI}(\\prec^*, \\Delta_0) \\vdash \\mathrm{Con}(\\mathrm{ZFC})$（做法：把 $\\prec^*$ 设成普通自然数序，但一旦发现 $p$ 是 $\\mathrm{ZFC}$ 矛盾的证明，就在底部人为塞进一条无穷降链！）。因此，真正的序数分析要求找到**“自然序数记法系统”**——然而迄今学界**仍没有对“自然性”的唯一公认形式化定义**（最新讨论参见 `arXiv:2407.10198`, 2024，《*Automatic structures and the problem of natural well-orderings*》；以及 Pakhomov–Walsh 基于扩张子范畴的客观刻画尝试）！",
+      verdict: "必须严格区分两件事：（1）作为抽象集合论序数，$|\\mathrm{ZFC}|_{\\Pi^1_1}$ 只要假定 $\\Pi^1_1$-可靠性便唯一确定且 $< \\omega_1^{CK}$；（2）作为自然构造性记法系统，我们对它仍几乎一无所知。",
+    },
+    references: [
+      {
+        authors: "Georg Kreisel",
+        title: "Wie die Beweistheorie zu ihren Ordinalzahlen kam und kommt",
+        venue: "Jahresbericht der DMV 78, 177–223",
+        year: "1977",
+      },
+      {
+        authors: "Fedor Pakhomov & James Walsh",
+        title: "Reflection ranks and ordinal analysis",
+        venue: "Journal of Symbolic Logic 86(4), 1350–1384",
+        year: "2021",
+      },
+      {
+        authors: "arXiv:2407.10198",
+        title: "Automatic structures and the problem of natural well-orderings",
+        venue: "arXiv:2407.10198 [math.LO]",
+        year: "2024",
+      },
+    ],
+  },
+
+  // ==================== ERA VI ====================
+  {
+    id: "church-kleene",
+    rank: 40,
+    eraId: "era-6",
+    tex: "\\omega_1^{CK}",
+    altTex: ["|\\mathcal{O}|", "\\delta^1_1", "\\text{首个 } > \\omega \\text{ 容许序数}"],
+    nameZh: "丘奇–克莱尼序数",
+    nameEn: "Church–Kleene Ordinal",
+    searchAliases: ["w1ck", "omega1ck", "Church", "Kleene", "丘奇克莱尼", "最小非递归", "可计算极限", "容许序数", "delta11", "Kleene O", "HYP"],
+    status: "canonical",
+    kindLabel: "可计算性绝对悬崖 · 第四座丰碑",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "**首个非递归（不可计算）序数！**",
+    fundamentalSeqOrClosure: "存在上升 $\\omega$-序列逼近（因它可数！），但**不存在任何可计算基本列**！是**全体递归序数的集合/上确界**",
+    theoryEquivalent: "**$L_{\\omega_1^{CK}} \\models \\mathrm{KP}\\omega$**（最小非平凡容许集合）；克莱尼–苏斯林定理：$L_{\\omega_1^{CK}} \\cap \\mathcal{P}(\\omega) = \\Delta^1_1 = \\mathrm{HYP}$",
+    growthOrModelProperty: "在无参数解析层级中等于 **$\\delta^1_1$**（全体 $\\Delta^1_1$ 良序、$\\Sigma^1_1$ 良序、甚至原始递归良序的**共同上确界**！）",
+    summary:
+      "整段 $\\omega \\to \\omega_1$ 旅程中最震撼心灵的断崖！**丘奇–克莱尼序数 $\\omega_1^{CK}$** 是**所有图灵机可计算的良序序型的集合（上确界）**，也是**第一个不可计算序数**。在它面前，前述 49 级阶梯——从 $\\varepsilon_0, \\Gamma_0, \\mathrm{BHO}, \\mathrm{TFBO}$ 直到 $|Z_2|$ 和 $|\\mathrm{ZFC}+\\text{超紧基数}|_{\\Pi^1_1}$——全都是它内部微小的成员！然而在基数眼中，**$|\\omega_1^{CK}|$ 依然仅仅是 $\\aleph_0$**（因为图灵机总共只有可数无穷多台！）。",
+    formalDefinition:
+      "以下五个截然不同领域的定义奇迹般地给出**完全相同的序数 $\\omega_1^{CK}$**：\n1. **可计算性**：最小不能作为任何**可计算**（或原始递归）自然数良序 $(\\mathbb{N}, \\prec)$ 之序型的序数；\n2. **记法系统**：**克莱尼 $\\mathcal{O}$**（Kleene's $\\mathcal{O}$，通用构造性序数记法树）的秩高度；\n3. **描述集合论**（Spector 1955 / Markwald 1954）：$\\delta^1_1$，即全体 $\\Delta^1_1$-可定义（甚至 $\\Sigma^1_1$-可定义！）自然数良序的序型上确界；\n4. **可构造集合论**：大于 $\\omega$ 的**最小容许序数**（使 $L_\\alpha \\models \\mathrm{KP}\\omega$）；\n5. **超图灵时钟**：所有 $\\alpha$-递归论的最小非平凡封闭域（更高阶的无限时间图灵机 **ITTM 时钟序数 $\\gamma = \\lambda$** 详见排位 `#59`）。",
+    crossNotations: [
+      { system: "可计算性记法", tex: "\\omega_1^{\\mathrm{CK}}" },
+      { system: "轻体射影序数", tex: "\\delta^1_1" },
+      { system: "克莱尼记法秩", tex: "\\|\\mathcal{O}\\|" },
+      { system: "高阶证明论简写", tex: "\\text{常记作 } \\Omega\\;(\\text{勿与 } \\omega_1 \\text{ 混!})" },
+    ],
+    complexityLeap:
+      "从**有穷算法可编码的秩序**一脚踏空坠入**非算法世界**！特别令人震撼的是它的**可计算正则性**：$\omega_1^{CK}$ 在外部集合论看来共尾度仍是 $\\omega$（因为可数），但在**任何图灵机与超算术（$\\Delta^1_1$）函数眼中**，没有任何长度为 $\\omega$ 的可计算/超算术上升列能逼近它——它正是 **$\\omega_1$ 在可计算宇宙中的全息缩影**（故符号刻意模仿 $\\omega_1$ 加上标 $CK$）！",
+    applications: [
+      "**克莱尼–苏斯林定理**：一个实数（自然数子集）是超算术的（可从 $\\emptyset$ 沿某个递归序数 $< \\omega_1^{CK}$ 迭代图灵跳跃 $0^{(\\alpha)}$ 得到），当且仅当它是 $\\Delta^1_1$ 的，当且仅当它出现在 $L_{\\omega_1^{CK}}$ 之中！",
+      "**证明论替代 $\\omega_1$**：Buchholz 与 Rathjen 的多数序数分析中，可以直接令 $\\Omega = \\omega_1^{CK}$ 而非不可数基数 $\\omega_1$，从而避免依赖全集幂集，在纯可数/容许集合论内部运作！",
+      "**$\\omega_1^{\\mathrm{CK}}$ 上的无限递归论（Sacks 高阶递归论）**与 **Barwise 紧致性定理**的经典范例宇宙 $L_{\\omega_1^{CK}}$。",
+      "**无限国际象棋序数 $\\omega_1^{\\mathfrak{Ch}}$**（Evans & Hamkins, 2014; Bolan & Tsevas）：在 $\\mathbb{Z}^2$ 无界棋盘上，**可计算局面**的必胜超限步数上确界已被证恰为 $\\omega_1^{\\mathfrak{Ch},c} = \\omega_1^{CK}$；允许**任意无穷棋子**时高达真不可数 $\\omega_1^{\\mathfrak{Ch}'} = \\omega_1$；而仅限**有限枚棋子**的 $\\omega_1^{\\mathfrak{Ch}}$ 已被证 $\\le \\omega_1^{CK}$ 并被猜想等于 $\\omega_1^{CK}$（但已构造出的最高有限棋子下界目前仅约 $\\omega^2$，是趣味十足的公开难题！）。",
+    ],
+    references: [
+      {
+        authors: "Stephen C. Kleene",
+        title: "On notation for ordinal numbers",
+        venue: "Journal of Symbolic Logic 3(4), 150–155",
+        year: "1938",
+      },
+      {
+        authors: "Gerald E. Sacks",
+        title: "Higher Recursion Theory",
+        venue: "Springer-Verlag, Perspectives in Mathematical Logic",
+        year: "1990",
+      },
+      {
+        authors: "Jon Barwise",
+        title: "Admissible Sets and Structures",
+        venue: "Springer-Verlag",
+        year: "1975",
+      },
+    ],
+  },
+  {
+    id: "iterated-ck",
+    rank: 41,
+    eraId: "era-6",
+    tex: "\\omega_2^{CK}, \\; \\omega_\\omega^{CK}, \\; \\omega_{\\omega_1^{CK}}^{CK}",
+    altTex: ["(\\omega_1^{CK})^+, \\; \\sup_n \\omega_n^{CK}"],
+    nameZh: "迭代容许序数族",
+    nameEn: "Iterated Admissible Ordinals",
+    searchAliases: ["w2ck", "omega2ck", "admissible", "容许序数", "alpha+", "O的跳", "神谕"],
+    status: "canonical",
+    kindLabel: "高阶容许序数族",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "非递归 · 相对化可计算（$\\omega_1^{\\mathcal{O}}$ 等）",
+    fundamentalSeqOrClosure: "$\\alpha^+$ 表示严格大于 $\\alpha$ 的最小容许序数；$\\omega_{\\xi+1}^{CK} = (\\omega_\\xi^{CK})^+$；极限处取并集 $\\omega_\\lambda^{CK} = \\sup_{\\xi < \\lambda} \\omega_\\xi^{CK}$",
+    theoryEquivalent: "$L_{\\omega_2^{CK}}$ 满足 $\\mathrm{KP}\\omega + \\text{“存在容许集 } L_{\\omega_1^{CK}}\\text{”}$；借助**超跳跃（克莱尼 $\\mathcal{O}$ 神谕）**，精确有 **$\\omega_1^{\\mathcal{O}} = \\omega_2^{CK}$**！",
+    growthOrModelProperty: "**注意**：$\\omega_\\omega^{CK}$ 是容许序数的极限（满足 $\\mathrm{KPl}$），但它**本身不是容许序数**！",
+    summary:
+      "跨过 $\\omega_1^{CK}$ 后，整套不可数基数阶梯 $\\omega_1, \\omega_2, \\dots, \\omega_\\omega, \\dots$ 在**可数非递归宇宙中完美重演**！用**容许序数**扮演“正则基数”，便得到第二个容许序数 $\\omega_2^{CK}$、第三个 $\\omega_3^{CK}$、首个容许极限 $\\omega_\\omega^{CK}$ 乃至 $\\omega_{\\omega_1^{CK}}^{CK}$。",
+    formalDefinition:
+      "对任意序数 $\\alpha$，定义其**下一个容许序数** $\\alpha^+ = \\min\\{\\beta > \\alpha : L_\\beta \\models \\mathrm{KP}\\omega\\}$。有两个核心性质：\n1. **极限未必容许**：像 $\\omega_\\omega^{CK} = \\sup_n \\omega_n^{CK}$ 这样的序数，映射 $n \\mapsto \\omega_n^{CK}$ 在 $L_{\\omega_\\omega^{CK}}$ 内部是 $\\Sigma_1$-可定义的，它把有界集 $\\omega$ 共尾地映满全宇宙，直接违背 $\\Sigma_1$-收集公理。因此 **$\\omega_\\omega^{CK}$ 不是容许序数**（正如 $\\aleph_\\omega$ 是奇异基数），其最小容许后继是 $\\omega_{\\omega+1}^{CK}$。\n2. **与超跳跃的精确对应**：因为克莱尼 $\\mathcal{O}$ 是完全 $\\Pi^1_1$ 集，它在 $L_{\\omega_1^{CK}}$ 上 $\\Sigma_1$-可定义，故 $\\mathcal{O} \\in L_{\\omega_1^{CK}+1} \\subset L_{\\omega_2^{CK}}$。含 $\\mathcal{O}$ 的最小容许集恰好就是 $L_{\\omega_2^{CK}}$，因此以 $\\mathcal{O}$ 为神谕的相对丘奇–克莱尼序数严格满足 **$\\omega_1^{\\mathcal{O}} = \\omega_2^{CK}$**，同理迭代超跳跃给出 $\\omega_1^{\\mathcal{O}^{(n)}} = \\omega_{n+1}^{CK}$！（对比：仅给普通**图灵跳跃** $0'$ 作为神谕完全不够，因为 $0' \\in \\Delta^1_1$，恒有 $\\omega_1^{0'} = \\omega_1^{0^{(\\alpha)}} = \\omega_1^{CK}$！）",
+    crossNotations: [
+      { system: "迭代容许记法", tex: "\\omega_2^{CK},\\; \\omega_3^{CK},\\; \\dots,\\; \\omega_\\omega^{CK},\\; \\omega_{\\omega+1}^{CK}" },
+      { system: "超跳跃 (Hyperjump)", tex: "\\omega_2^{CK} = \\omega_1^{\\mathcal{O}}, \\quad \\omega_3^{CK} = \\omega_1^{\\mathcal{O}^{(2)}}" },
+      { system: "可数谱刻画", tex: "\\forall \\alpha < \\omega_1\\;(\\alpha\\text{ 容许} \\iff \\exists X \\subseteq \\omega,\\; \\alpha = \\omega_1^X)" },
+    ],
+    complexityLeap:
+      "在可计算性侧，迈入**超跳跃（hyperjump，$X \\mapsto \\mathcal{O}^X$）**的迭代——相比图灵跳跃，单次超跳跃一口气吞掉了整整 $\\omega_1^X$ 次图灵跳跃！**Sacks 定理（1976）**揭示：*每一个*可数容许序数 $\\alpha > \\omega$ 都是某个实数神谕 $X$ 的相对丘奇–克莱尼序数 $\\omega_1^X$！",
+    applications: [
+      "**Sacks 定理（1976）**打通了容许集合论与高阶可计算论之间的任督二脉：容许序数就是“相对化可计算世界里的不可达墙壁”。",
+      "$\\omega_\\omega^{CK}$ 是 $\\mathrm{KPl}$（等价于 $\\Pi^1_1\\text{-CA}_0 + \\mathrm{BI}$ 的集合论版）的最小 $\\beta$-标准模型 $L_{\\omega_\\omega^{CK}}$ 的高度——对比：$\\mathrm{KPl}$ 的**证明论序数**是 $\\mathrm{TFBO} \\ll \\omega_1^{CK}$，而它的**最小传递模型高度**是 $\\omega_\\omega^{CK} > \\omega_1^{CK}$！",
+    ],
+    references: [
+      {
+        authors: "Gerald E. Sacks",
+        title: "Countable admissible ordinals and hyperdegrees",
+        venue: "Advances in Mathematics 20(2), 213–262",
+        year: "1976",
+      },
+    ],
+  },
+  {
+    id: "rec-inacc-mahlo",
+    rank: 42,
+    eraId: "era-6",
+    tex: "\\iota_0",
+    altTex: ["\\omega_{\\iota_0}^{CK} = \\iota_0 \\;(\\text{容许})", "\\min\\{\\alpha : L_\\alpha \\models \\mathrm{KPi}\\}"],
+    nameZh: "最小递归不可达序数",
+    nameEn: "Least Recursively Inaccessible Ordinal",
+    searchAliases: ["inaccessible", "mahlo", "iota_0", "rho_0", "递归不可达", "递归马洛", "KPi模型", "KPM模型", "Ad"],
+    status: "canonical",
+    kindLabel: "递归大基数 · 非递归模型高度",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "非递归 · $L_\\alpha$ 容许大基数类比",
+    fundamentalSeqOrClosure: "$\\iota_0$：首个**既是容许序数又是容许序数极限**者；$\\rho_0$：首个**任意 $\\alpha$-递归（$L_\\alpha$ 中 $\\Delta_1$/总 $\\Sigma_1$）闭无界子集都含容许序数**者",
+    theoryEquivalent: "$L_{\\iota_0}$ 是 **$\\mathrm{KPi}$ 的最小标准传递模型**；$L_{\\rho_0}$ 是 **$\\mathrm{KPM}$ 的最小标准传递模型**！",
+    growthOrModelProperty: "先跨越非容许的 $\\omega_\\omega^{CK}, \\omega_{\\omega_\\omega^{CK}}^{CK}, \\dots$ 的第一个**容许不动点** $\\iota_0$；再跨越递归超不可达直抵 $\\rho_0$",
+    summary:
+      "切莫把它们与第五纪元的 $|\\mathrm{KPi}| = \\psi_\\Omega(\\varepsilon_{I+1})$ 和 $|\\mathrm{KPM}| = \\psi_\\Omega(\\varepsilon_{M+1})$ 搞混！第五纪元是理论的**证明论序数（严格 $< \\omega_1^{CK}$）**；而这里的 $\\iota_0$ 与 $\\rho_0$ 是让 $L_\\alpha$ **真正成为 $\\mathrm{KPi}$ 与 $\\mathrm{KPM}$ 模型**的**实际高度（远大于 $\\omega_1^{CK}$！）**。",
+    formalDefinition:
+      "• **递归不可达序数（recursively inaccessible）**：序数 $\\alpha > \\omega$ 既是容许序数，又是容许序数的极限（即 $\\alpha \\in \\mathrm{Ad}$ 且 $\\alpha = \\omega_\\alpha^{CK}$）。等价地，$L_\\alpha \\models \\mathrm{KPi}$。最小的记作 $\\iota_0$。\n• **递归马洛序数（recursively Mahlo）**：容许序数 $\\alpha$ 满足：对每个 $L_\\alpha$ 上以 $L_\\alpha$ 元素为参数的**全 $\\Sigma_1$-可定义函数** $f: \\alpha \\to \\alpha$，存在小于 $\\alpha$ 的容许序数 $\\beta$ 使 $f''\\beta \\subseteq \\beta$（即每个 $\\alpha$-递归 club 都命中 $\\mathrm{Ad} \\cap \\alpha$）。等价地，$L_\\alpha \\models \\mathrm{KPM}$。最小的记作 $\\rho_0$。",
+    crossNotations: [
+      { system: "模型高度 vs PTO", tex: "|\\mathrm{KPi}|_{\\Pi^1_1} \\ll \\omega_1^{CK} \\ll \\iota_0 \\ll \\rho_0" },
+      { system: "迭代递归马洛", tex: "\\rho_0 < \\rho_1 < \\dots < \\text{递归 } 2\\text{-马洛} < \\text{超马洛}" },
+      { system: "可数性恒真", tex: "|\\iota_0| = |\\rho_0| = \\aleph_0" },
+    ],
+    complexityLeap:
+      "将集合论宇宙中令人敬畏的不可达基数（需要超越 $\\mathrm{ZFC}$ 的大基数公理！）与马洛基数，**零额外公理地**在 $\\mathrm{ZFC}$（甚至 $Z_2$！）内部用**可数**可构造层 $L_\\alpha$ 忠实投影出来！",
+    applications: [
+      "严格说明“一个理论的最小传递模型高度 $\\mathrm{height}(\\min M \\models T)$”与“该理论的证明论序数 $|T|_{\\Pi^1_1}$”之间的天渊之别：$|\\mathrm{KP}\\omega| = \\mathrm{BHO} \\ll \\omega_1^{CK}$；$|\\mathrm{KPi}| = \\psi_\\Omega(\\varepsilon_{I+1}) \\ll \\iota_0$；$|\\mathrm{KPM}| = \\psi_\\Omega(\\varepsilon_{M+1}) \\ll \\rho_0$！",
+      "由**勒文海姆–斯科伦 + Mostowski 坍缩**，哪怕 $\\mathrm{ZFC}$ 自身若存在传递模型，其最小传递模型 $L_\\beta$ 的高度 $\\beta$（最小 $\\mathrm{ZFC}$-模型序数，属于 $\\mathrm{Def}$ 下方但远大于 $\\delta^1_2$）依然只是一个**可数序数**！",
+    ],
+    references: [
+      {
+        authors: "Peter G. Hinman",
+        title: "Recursion-Theoretic Hierarchies",
+        venue: "Springer-Verlag, Perspectives in Mathematical Logic",
+        year: "1978",
+      },
+      {
+        authors: "Wayne Richter & Peter Aczel",
+        title: "Inductive definitions and reflecting properties of admissible ordinals",
+        venue: "Generalized Recursion Theory (Oslo 1972), North-Holland, 301–381",
+        year: "1974",
+      },
+    ],
+  },
+  {
+    id: "rec-wc",
+    rank: 43,
+    eraId: "era-6",
+    tex: "\\kappa^{\\Pi_3}",
+    altTex: ["\\text{首个递归弱紧序数}", "\\text{2-admissible}"],
+    nameZh: "最小 Π₃-反映序数（递归弱紧）",
+    nameEn: "Least Π₃-Reflecting (Recursively Weakly Compact) Ordinal",
+    searchAliases: ["Pi3-reflecting", "Pi_n-reflecting", "递归弱紧", "反映序数", "Richter", "Aczel", "Kripke"],
+    status: "canonical",
+    kindLabel: "非递归反映序数族",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "非递归 · Lévy 反映层级",
+    fundamentalSeqOrClosure: "若 $L_\\alpha \\models \\varphi(\\vec{a})$（$\\varphi \\in \\Pi_n, \\vec{a} \\in L_\\alpha$），则存在 $\\beta < \\alpha$ 使 $\\vec{a} \\in L_\\beta$ 且 $L_\\beta \\models \\varphi(\\vec{a})$",
+    theoryEquivalent: "容许 $\\iff \\Pi_2$-反映；**递归弱紧 $\\iff \\Pi_3$-反映**（$L_\\alpha$ 是 $\\mathrm{KP}+\\Pi_3\\text{-Ref}$ 最小标准模型）；一般 $L_{\\kappa^{\\Pi_n}} \\models \\mathrm{KP}+\\Pi_n\\text{-Ref}$",
+    growthOrModelProperty: "经典对称性（Richter–Aczel 1974）：对所有 $n \\ge 2$，**$\\Sigma_{n+1}$-反映 $\\iff \\Pi_n$-反映**（因外层存在见证可直接收入传递集 $L_\\beta$！例如 $\\Sigma_3$-反映 $\\iff \\Pi_2$-反映 $\\iff$ 容许）",
+    summary:
+      "由 Richter 与 Aczel（1974）经典奠基的非递归反映阶梯：$\\Pi_2$-反映给出 $\\omega_1^{CK}$，**$\\Pi_3$-反映**跨越一切递归马洛与超马洛序数给出**递归弱紧序数**，继而是 $\\Pi_4$-反映、$\\Pi_5$-反映……直至对**一切一阶公式**全反映的 $\\kappa^{\\Pi_\\omega}$。",
+    formalDefinition:
+      "对公式类 $\\Gamma$（如 $\\Pi_n$ 或 $\\Pi^1_1$），称序数 $\\alpha > \\omega$ 是 **$\\Gamma$-反映的**，若对每个带 $L_\\alpha$ 参数的公式 $\\varphi \\in \\Gamma$，$$L_\\alpha \\models \\varphi \\implies \\exists \\beta < \\alpha\\;(L_\\beta \\models \\varphi)$$ 由此形成逐级递增的反映阶梯：$\\Pi_2$-反映 $\\iff$ 容许（最小者 $\\omega_1^{CK}$）；$\\Pi_3$-反映 $\\iff$ 递归弱紧（在 $\\mathrm{Ad}$ 上对应任意递归可写马洛操作的不动点反射，且恰为 $\\mathrm{KP}+\\Pi_3\\text{-Ref}$ 的最小标准模型高度）；对一切 $n$ 同时成立即全一阶反映 $\\kappa^{\\Pi_\\omega}$。再往上是二阶 **$\\Pi^1_1$-反映序数**，由 Richter–Aczel (1974) 经典定理，它严格强于所有一阶 $\\Pi_n$-反映序数；而 **$\\alpha^+$-稳定性**（$L_\\alpha \\prec_{\\Sigma_1} L_{\\alpha^+}$）则直接充当其与下一节局部稳定性之间的核心桥梁。",
+    crossNotations: [
+      { system: "Π₂-反映（起点）", tex: "\\kappa^{\\Pi_2} = \\omega_1^{CK}" },
+      { system: "Π₃-反映（递归弱紧）", tex: "\\kappa^{\\Pi_3} > \\rho_0" },
+      { system: "Π_ω-反映（全一阶）", tex: "\\kappa^{\\Pi_\\omega} = \\min\\{\\alpha : \\forall n,\\, \\alpha\\text{ 是 }\\Pi_n\\text{-反映}\\}" },
+      { system: "与 Σ₂-容许关系", tex: "\\kappa^{\\Pi_3} < \\min\\{\\alpha : L_\\alpha \\models \\Sigma_2\\text{-Adm}\\}" },
+    ],
+    complexityLeap:
+      "一个极其精妙的量词陷阱：$\\Pi_2$-反映恰好等价于 $\\Sigma_1$-容许（普通容许性），但 **$\\Pi_3$-反映并不蕴含 $\\Sigma_2$-容许（$\\Pi_1$-收集）**！因为把 $\\forall x \\in a\\,\\exists y\\,\\theta(x,y)$（$\\theta \\in \\Pi_1$）反射进 $L_\\beta$ 后，$\\Pi_1$ 性质未必能向上保持回 $L_\\alpha$。相反，任何 $\\Sigma_2$-容许序数都是 $\\Pi_3$-反映于其 $\\alpha$-稳定子集上的，故 $\\kappa^{\\Pi_3}$ 不仅小于 $\\sigma_2^{\\mathrm{adm}}$，两者之间还横亘着 $\\kappa^{\\Pi_\\omega}$（`#55`）、$\\kappa^{(^+)}$（`#56`）与 $\\pi_0^{\\mathrm{np}}$（`#57`）三座山脉！",
+    applications: [
+      "精确刻画**非单调一阶归纳定义**的闭包序数：$|\\mathrm{IND}(\\Pi^0_n)| = \\kappa^{\\Pi_n}$ 级别（Richter–Aczel 1974）。",
+      "下一节的 **无限时间图灵机（ITTM）序数 $\\lambda, \\zeta, \\Sigma$** 恰好就精准锚定在这一带之上（超越所有 $\\Pi_n$-反映序数 $\\kappa^{\\Pi_\\omega}$ 乃至 $\\Sigma_2$-容许序数！）。",
+    ],
+    references: [
+      {
+        authors: "Wayne Richter & Peter Aczel",
+        title: "Inductive definitions and reflecting properties of admissible ordinals",
+        venue: "Generalized Recursion Theory, Studies in Logic 79, North-Holland, 301–381",
+        year: "1974",
+      },
+    ],
+  },
+  {
+    id: "ittm",
+    rank: 44,
+    eraId: "era-6",
+    tex: "\\lambda \\;<\\; \\zeta \\;<\\; \\Sigma",
+    altTex: ["\\gamma = \\lambda", "L_\\lambda \\prec_{\\Sigma_1} L_\\zeta \\prec_{\\Sigma_2} L_\\Sigma"],
+    nameZh: "无限时间图灵机序数三元组",
+    nameEn: "Infinite Time Turing Machine (ITTM) Ordinals",
+    searchAliases: ["ITTM", "lambda", "zeta", "Sigma", "Hamkins", "Lewis", "Welch", "writable", "clockable", "无限时间图灵机", "超图灵", "OTM"],
+    status: "frontier",
+    kindLabel: "超图灵计算序数 · 里程碑",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "ITTM 可写 / 最终可写 / 意外可写（超图灵）",
+    fundamentalSeqOrClosure: "**Welch $\\lambda\\text{-}\\zeta\\text{-}\\Sigma$ 定理（2000/2009）**：$(\\lambda, \\zeta, \\Sigma)$ 是满足 **$L_\\lambda \\prec_{\\Sigma_1} L_\\zeta \\prec_{\\Sigma_2} L_\\Sigma$** 的字典序最小三元组！",
+    theoryEquivalent: "Hamkins–Lewis (2000) 无限时间图灵机（允许运行**所有超限序数步**！极限时刻状态取 `limit`、读写头归零、纸带每格取 $\\limsup$）",
+    growthOrModelProperty: "不仅超越一切 $\\kappa^{\\Pi_n}$ 与 $\\kappa^{\\Pi_\\omega}$，更**严格超越最小非投影序数 $\\pi_0^{\\mathrm{np}}$ 与最小 $\\Sigma_2$-容许序数 $\\sigma_2^{\\mathrm{adm}}$**，且严格小于首个隙序数 $\\beta_0$ 与 $\\delta^1_2$！",
+    summary:
+      "如果让一台普通图灵机不只运行有限步，而是跨过 $\\omega, \\omega+1, \\omega^2, \\dots$ 在**超限时间**里持续运转（极限步每格取 $\\limsup$），它最多能写出多大的序数？Hamkins & Lewis（2000）与 Philip Welch（2000/2009）发现，ITTMs 竟与哥德尔可构造宇宙的**局部初等反射链**严丝合缝地锁定在一起！",
+    formalDefinition:
+      "对于无输入无限时间图灵机，定义四类核心可数序数上确界：\n• **时钟序数 $\\gamma$（clockable）**：停机机器的停机时刻上确界；\n• **可写序数 $\\lambda$（writable）**：停机机器在输出带上写出的良序代码之序型上确界；**Welch 惊人定理：$\\gamma = \\lambda$！**（尽管时钟序数集合内部存在奇妙的“空隙 gap”，不可停机时段可以长达任意 $< \\lambda$ 的容许长度！）；\n• **最终可写序数 $\\zeta$（eventually writable）**：机器**无需停机**，只需从某时刻起输出带内容**永久稳定不再改变**，所能写出的良序上确界；\n• **意外可写序数 $\\Sigma$（accidentally writable）**：机器在漫长循环中**哪怕仅在某一瞬间**闪现在纸带上的良序上确界。\n**Philip Welch (2000, 2009)** 证明了数理逻辑史上最美妙的公式之一：$$L_\\lambda \\prec_{\\Sigma_1} L_\\zeta \\prec_{\\Sigma_2} L_\\Sigma$$ 并且 $(\\lambda, \\zeta, \\Sigma)$ 正是满足该双初等嵌入条件的**字典序最小序数三元组**！同时每一步都严格处于 $\\delta^1_2$ 之下：$\\omega_1^{CK} \\ll \\lambda < \\zeta < \\Sigma < \\delta^1_2$。",
+    crossNotations: [
+      { system: "可写 = 时钟", tex: "\\lambda = \\gamma \\;(\\text{远超 } \\kappa^{\\Pi_\\omega})" },
+      { system: "最终可写", tex: "\\zeta \\;(\\text{是 } \\Sigma_2\\text{-可延展的极限})" },
+      { system: "意外可写", tex: "\\Sigma \\;(\\text{但 } \\Sigma \\text{ 本身非容许!})" },
+      { system: "相关高阶机器", tex: "\\text{ITRM} < \\text{ITTM} < \\text{OTM（序数图灵机，带无参数仍 } < \\delta^1_2\\text{!）}" },
+    ],
+    complexityLeap:
+      "为什么一台区区有限状态、一条可数纸带的 ITTM 永远逃不出 $\\delta^1_2$？因为任何 ITTM 只有可数多状态且一旦在两个 $\\Sigma_2$-反射时刻呈现相同纸带快照就会**陷入永恒超限死循环**（恰好发生在 $\\Sigma$ 之前！）。由此，计算理论与 $\\Sigma_1/\\Sigma_2$-稳定性实现了跨界合流。",
+    applications: [
+      "**可判定 $\\Pi^1_1$ 全集**：借助超限时间模拟克莱尼–布劳威尔树秩消去（无需枚举不可数多个实数），ITTM 可以**停机判定**任意算术、超算术（$\\Delta^1_1$）乃至所有 **$\\Pi^1_1$ 与 $\\Sigma^1_1$ 实数集**，但仍无法判定全部 $\\Delta^1_2$ 集合！",
+      "**Koepke (2005) 序数图灵机（OTM）**与 **Merlin Carl (2019–2024)** *Ordinal Computability*：近年活跃拓展至 $\\alpha$-ITTM、无限时间寄存器机（ITRM，其序数落于 $\\omega_\\omega^{CK}$ 之下）、无限时间 Blum–Shub–Smale 机及相对化 Welch 理论！",
+      "**令人拍案的时钟空隙（clockable gaps）**：虽然 $\\sup(\\text{clockable}) = \\lambda$，但 $\\omega_1^{CK}$ 本身不可被停机计出，且从 $\\omega_1^{CK}$ 起一直到 $\\omega_1^{CK} + \\omega$ 是一段完全没有任何机器能停机的“寂静沙漠”！",
+    ],
+    statusNote: {
+      heading: "活跃研究方向（2009–2025）：高阶超图灵机与可识别实数",
+      body: "Welch 的 $\\lambda\\text{-}\\zeta\\text{-}\\Sigma$ 定理本身已完全定论并载入经典；近十年来 **Philip Welch、Joel David Hamkins、Peter Koepke、Merlin Carl、Philipp Schlicht** 等学者持续将该理论推广至 **多头/无参数 OTM**（无参数 OTM 可写序数上确界对应满足 $L_\\alpha \\models \\mathrm{KP} + \\Sigma_1\\text{-Sep}$？更确切地：对应 $\\Sigma$ 之上、**非投影序数**附近的 $L_\\sigma$！）、**带有序数参数的 OTM**（恰计算全部可构造集 $L$！）以及 **$\\alpha$-tape ITTM**（允许 $\\omega_1$ 长纸带等）。",
+      verdict: "$\\lambda < \\zeta < \\Sigma < \\delta^1_2$ 及 $L_\\lambda \\prec_{\\Sigma_1} L_\\zeta \\prec_{\\Sigma_2} L_\\Sigma$ 均为**完全严格确立的璀璨定理**。",
+    },
+    references: [
+      {
+        authors: "Joel David Hamkins & Andy Lewis",
+        title: "Infinite time Turing machines",
+        venue: "Journal of Symbolic Logic 65(2), 567–604",
+        year: "2000",
+      },
+      {
+        authors: "Philip D. Welch",
+        title: "Characteristics of discrete transfinite Turing machine models: Halting times, stabilization times, and Normal Form theorems",
+        venue: "Theoretical Computer Science 410(4–5), 426–442",
+        year: "2009",
+      },
+      {
+        authors: "Merlin Carl",
+        title: "Ordinal Computability: An Introduction to Infinitary Machines",
+        venue: "De Gruyter Studies in Logic",
+        year: "2019",
+      },
+    ],
+  },
+  {
+    id: "nonprojectible",
+    rank: 45,
+    eraId: "era-6",
+    tex: "\\pi_0^{\\mathrm{np}}",
+    altTex: ["\\rho_1(\\alpha) = \\alpha", "\\sup\\{\\beta<\\alpha : L_\\beta \\prec_{\\Sigma_1} L_\\alpha\\} = \\alpha"],
+    nameZh: "最小非投影序数",
+    nameEn: "Least Non-Projectible Ordinal",
+    searchAliases: ["nonprojectible", "non-projectible", "非投影", "Jensen", "精细结构", "projectum", "Sigma1-Sep"],
+    status: "canonical",
+    kindLabel: "L 的精细结构里程碑",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "非递归 · 不可 $\\Sigma_1$-压缩",
+    fundamentalSeqOrClosure: "不存在带 $L_\\alpha$ 参数的 $\\Sigma_1$-可定义单射 $f: \\alpha \\hookrightarrow \\gamma$（对任何 $\\gamma < \\alpha$）；等价于 $\\alpha$-稳定序数在 $\\alpha$ 中无界",
+    theoryEquivalent: "**$L_{\\pi_0^{\\mathrm{np}}} \\models \\mathrm{KP}\\omega + \\Sigma_1\\text{-Separation}$**（正是二阶算术 **$\\Pi^1_2\\text{-CA}_0$** 的最小标准可构造模型高度！）",
+    growthOrModelProperty: "严格大于一切递归马洛、$\\Pi_n$-反映与 $(^+)$-稳定序数；严格小于最小 $\\Sigma_2$-容许序数 $\\sigma_2^{\\mathrm{adm}}$（Madore 2017）",
+    summary:
+      "对于较小的可数容许序数 $\\alpha$（如 $\\omega_1^{CK}, \\iota_0, \\rho_0, \\kappa^{\\Pi_3}$），虽在 $L_\\alpha$ 内无双射 $\\alpha \\to \\omega$，但只需**一次带参数的 $\\Sigma_1$-定义**就能把整个 $\\alpha$ 单射压进某个更小的 $\\gamma < \\alpha$。**第一个拒绝任何此类 $\\Sigma_1$-压缩的可数序数**，就是**最小非投影序数 $\\pi_0^{\\mathrm{np}}$**！",
+    formalDefinition:
+      "称序数 $\\alpha > \\omega$ 是**非投影序数（non-projectible ordinal）**，若其 Jensen $\\Sigma_1$-投射度 $\\rho_1(\\alpha) = \\alpha$，即对任意 $\\gamma < \\alpha$ 都不存在带 $L_\\alpha$ 参数的 $\\Sigma_1$-可定义单射 $f: \\alpha \\hookrightarrow \\gamma$（等价地，不存在部分 $\\Sigma_1$ 满射把某 $X \\subseteq \\gamma$ 映满 $\\alpha$）。\n**三大经典等价定理（Kripke / Jensen）**：\n1. $\\rho_1(\\alpha) = \\alpha$（不可 $\\Sigma_1$-投影）；\n2. $L_\\alpha \\models \\mathrm{KP}\\omega + \\Sigma_1\\text{-Separation}$；\n3. 集合 $\\{\\beta < \\alpha : L_\\beta \\prec_{\\Sigma_1} L_\\alpha\\}$ 在 $\\alpha$ 中无界（进而 $\\alpha$ 必 $\\Pi_2$-反映于该稳定子集上，且必为递归马洛序数！）。\n注：由 **Leeds–Putnam (1971)**，真正不再诞生新实数的**首个隙序数**是远在其上的 $\\beta_0$（排位 `#60`），而 **$\\Sigma_2$-非投影序数**则已于 2024 年被证明恰好是**精微基数（subtle cardinal）**的递归类比（`arXiv:2312.15818`）！",
+    crossNotations: [
+      { system: "Jensen 投射度", tex: "\\rho_1(\\pi_0^{\\mathrm{np}}) = \\pi_0^{\\mathrm{np}}" },
+      { system: "严格大小链", tex: "\\kappa^{(^+)} < \\pi_0^{\\mathrm{np}} < \\sigma_2^{\\mathrm{adm}} < \\lambda < \\zeta < \\Sigma < \\beta_0 < \\delta^1_2" },
+      { system: "最小模型特征", tex: "L_{\\pi_0^{\\mathrm{np}}} \\models \\mathrm{KP}\\omega + \\Sigma_1\\text{-Separation}" },
+    ],
+    complexityLeap:
+      "在 $L_{\\pi_0^{\\mathrm{np}}}$ 中，**$\\omega$ 第一次与全宇宙高度 $\\alpha$ 之间立起了 $\\Sigma_1$ 不可逾越的屏障**——这恰好是真不可数基数 $\\omega_1$ 在 $\\Sigma_1$ 语言下的精准全息赝品！（而 $\\Sigma_1$-分离公理正是二阶算术 $\\Pi^1_2\\text{-CA}_0$ 的集合论化身，所以 $|\\Pi^1_2\\text{-CA}_0|$ 的“最小传递模型高度”正锚定在 $\\pi_0^{\\mathrm{np}}$！）",
+    applications: [
+      "在哥德尔可构造宇宙中，**第一个非投影序数 $\\pi_0^{\\mathrm{np}}$ 就是“无参数 $\\Delta^1_2$ 不可达”的前夜**，而且恰好是 $L_{\\alpha} \\models \\mathrm{KP}\\omega + \\Sigma_1\\text{-Separation}$ 的最小高度！",
+      "由 **Putnam (1963)**，隙的长度可以任意长（可数范围内）：存在长为 $2, \\omega, \\omega_1^{CK}$ 甚至可允许长的隙，揭示了 $L$ 生成实数时“剧烈爆发 ↔ 漫长沉寂”的奇异脉冲节律。",
+    ],
+    references: [
+      {
+        authors: "Hilary Putnam",
+        title: "A note on constructible sets of integers",
+        venue: "Notre Dame Journal of Formal Logic 4(4), 270–273",
+        year: "1963",
+      },
+      {
+        authors: "W. Marek & M. Srebrny",
+        title: "Gaps in the constructible universe",
+        venue: "Annals of Mathematical Logic 6(3–4), 359–394",
+        year: "1974",
+      },
+      {
+        authors: "Keith J. Devlin",
+        title: "Constructibility",
+        venue: "Springer-Verlag, Perspectives in Mathematical Logic",
+        year: "1984",
+      },
+    ],
+  },
+  {
+    id: "delta12",
+    rank: 46,
+    eraId: "era-6",
+    tex: "\\delta^1_2",
+    altTex: ["\\sigma_0 \\;(\\text{最小 } \\Sigma_1\\text{-稳定序数})", "L_{\\delta^1_2} \\prec_{\\Sigma_1} L"],
+    nameZh: "最小稳定序数（轻体 δ¹₂）",
+    nameEn: "Least Stable Ordinal (Lightface Delta-1-2)",
+    searchAliases: ["delta12", "delta^1_2", "stable", "稳定序数", "Sigma1-stable", "Shoenfield", "绝对性", "Kripke-Platek"],
+    status: "canonical",
+    kindLabel: "绝佳绝对性界标 · 第五座丰碑",
+    cardinalityTex: "\\aleph_0",
+    cofinalityTex: "\\omega",
+    computabilityClass: "非递归 · 无参数 $\\Delta^1_2$ 良序上确界",
+    fundamentalSeqOrClosure: "$\\delta^1_2 = \\min\\{\\alpha : L_\\alpha \\prec_{\\Sigma_1} L\\} = \\min\\{\\alpha : L_\\alpha \\prec_{\\Sigma_1} L_{\\omega_1}\\}$",
+    theoryEquivalent: "全体**无实数参数 $\\Delta^1_2$-可定义**（乃至 $\\Sigma^1_2$-与 $\\Pi^1_2$-可定义！）自然数良序之序型上确界",
+    growthOrModelProperty: "由 **Shoenfield 绝对性定理**，$\\delta^1_2$ 在真实宇宙 $V$ 与可构造宇宙 $L$ 中**绝对相同**：$(\\delta^1_2)^V = (\\delta^1_2)^L < \\omega_1^L \\le \\omega_1^V$！",
+    summary:
+      "继 $\\omega_1^{CK} = \\delta^1_1$ 之后，可数序数荒原上最巍峨、也最稳固的一座**绝对性灯塔**！$L_{\\delta^1_2}$ 是整个无限辽阔的哥德尔可构造宇宙 $L$（遍历**全部真类序数 $\\mathrm{On}$**，包括 $\\omega_1, \\omega_2, \\aleph_\\omega, \\dots$！）的**最小 $\\Sigma_1$-初等子结构**。",
+    formalDefinition:
+      "$$\\delta^1_2 = \\min\\{\\alpha \\in \\mathrm{On} : L_\\alpha \\prec_{\\Sigma_1} L\\}$$ 这意味着：取任意只含存在量词前缀的集合论陈述 $\\exists x\\,\\varphi(x, a_1, \\dots, a_k)$（其中 $\\varphi$ 仅含有界量词，参数 $a_i \\in L_{\\delta^1_2}$）。**只要在整个无边无际的真类 $L$ 中能找到见证 $x$——哪怕 $x$ 原本大到超越 $\\aleph_{\\omega_1}$——就必定早已在小小的可数层 $L_{\\delta^1_2}$ 内部藏着一个见证 $x'$！**\n在描述集合论中（Kripke–Platek / Takeuti / Barwise），$\\delta^1_2$ 等价于：\n• 全体**无实数参数 $\\Delta^1_2$** 自然数良序的序型上确界；\n• 全体**无实数参数 $\\Sigma^1_2$** 自然数良序的序型上确界（由 Kondo–Addison $\\Pi^1_1$-单值化定理推出的对称奇迹；对比第一层：$\\delta^1_1 = \\omega_1^{CK}$ 同样是 $\\Delta^1_1$ 与 $\\Sigma^1_1$ 良序的共同上确界，而 $\\Pi^1_1$ 良序则已可达到 $\\omega_1^{CK}$ 乃至远超其上直探 $\\delta^1_2$！）；\n• 同样是许多集合论传递模型高度的上界：比如若 $L$ 存在不可达基数，那么 $L_{\\delta^1_2}$ 里面就**已经存在**无穷多在 $L_{\\delta^1_2}$ 看来是不可达基数的对象！**同样，$\\delta^1_2$ 严格大于“最小传递 $\\mathrm{ZFC}$-模型 $L_\\beta$ 的高度 $\\beta$”（假设 $L$ 有传递 $\\mathrm{ZFC}$-模型！因为“$\\exists M\\,(M\\text{ 传递} \\land M \\models \\mathrm{ZFC})$”是个真 $\\Sigma_1$ 语句，必在 $L_{\\delta^1_2}$ 内找到见证！）**！",
+    crossNotations: [
+      { system: "轻体射影序数", tex: "\\delta^1_2 = \\sigma^1_2" },
+      { system: "稳定性刻画", tex: "L_{\\delta^1_2} \\prec_{\\Sigma_1} L" },
+      { system: "宇宙绝对性", tex: "(\\delta^1_2)^L = (\\delta^1_2)^V \\ll \\omega_1^L" },
+    ],
+    complexityLeap:
+      "一脚迈到“最小 $\\mathrm{ZFC}$ 传递模型（乃至最小 $\\mathrm{ZFC}+$不可达/马洛/弱紧传递模型，只要它们在 $L$ 中存在！）”的**头顶之上**！同时，**$\\delta^1_2$ 也是最后一个对模型选择完全“免疫”的超级里程碑**——从下一格 $\\delta^1_3$ 起，绝对性轰然破碎！",
+    applications: [
+      "在 $L$ 中，$L_{\\delta^1_2} \\cap \\mathcal{P}(\\omega)$ 恰好是全体 **$\\Delta^1_2$ 实数**集合（Kripke / Putnam），与 $L_{\\omega_1^{CK}} \\cap \\mathcal{P}(\\omega) = \\Delta^1_1$ 形成完美双星对称！",
+      "**无参数**一阶公式在 $L_{\\omega_1}$ 中所能证明存在的 $\\Sigma_1$ 见证全部被封存于 $\\delta^1_2$ 之下。",
+      "若 $L$ 中存在真类多个不可达基数，则 $L_{\\delta^1_2}$ 亦满足“存在真类多个不可达基数”（虽然从外界看 $|L_{\\delta^1_2}|$ 依旧是 $\\aleph_0$！）。",
+    ],
+    references: [
+      {
+        authors: "Jon Barwise",
+        title: "Admissible Sets and Structures (Chapter V: Stability)",
+        venue: "Springer-Verlag",
+        year: "1975",
+      },
+      {
+        authors: "Yiannis N. Moschovakis",
+        title: "Descriptive Set Theory (2nd ed.)",
+        venue: "AMS Mathematical Surveys and Monographs 155",
+        year: "2009",
+      },
+      {
+        authors: "Joseph R. Shoenfield",
+        title: "The problem of predicativity (Shoenfield Absoluteness)",
+        venue: "Essays on the Foundations of Mathematics, Magnes Press, 132–139",
+        year: "1961",
+      },
+    ],
+  },
+  {
+    id: "delta13",
+    rank: 47,
+    eraId: "era-6",
+    tex: "\\delta^1_3 < \\delta^1_4 < \\cdots < \\delta^1_\\omega",
+    altTex: ["\\sup \\{\\|{\\prec}\\| : {\\prec} \\in \\Delta^1_n\\}", "\\text{对比粗体 } \\boldsymbol{\\delta}^1_n"],
+    nameZh: "轻体高阶射影良序序数 δ¹ₙ",
+    nameEn: "Lightface Higher Projective Ordinals (δ¹₃, δ¹₄, …, δ¹_ω)",
+    searchAliases: ["delta13", "delta^1_3", "delta1n", "s_2", "Sigma2-stable", "AD", "PD", "决定性公理", "Kanovei", "粗体", "轻体", "二阶可定义"],
+    status: "independent",
+    kindLabel: "强模型依赖 · 字体极易混淆",
+    cardinalityTex: "\\aleph_0 \\;(\\text{轻体 } \\delta^1_n,\\; \\mathrm{ZFC})",
+    cofinalityTex: "\\omega \\;(\\text{在 } \\mathrm{ZFC} \\text{ 下})",
+    computabilityClass: "非递归 · 射影/高阶 $\\Sigma_n$-稳定",
+    fundamentalSeqOrClosure: "轻体 $\\delta^1_n$：无参数 $\\Delta^1_n$ 自然数良序上确界；$s_n = \\min\\{\\alpha : L_\\alpha \\prec_{\\Sigma_n} L\\}$（对每个具体有限 $n$ 在 $\\mathrm{ZFC}$ 内作为序数可定义！）",
+    theoryEquivalent: "在 $V = L$ 中 $\\delta^1_n = s_{n-1} < \\omega_1^L$；在 $\\mathrm{ZFC}$ 力迫扩张或大基数（$0^\\sharp$、$\\mathrm{PD}$）下，$\\delta^1_3$ 可与 $\\omega_1^L$ 发生**顺序倒置**！",
+    growthOrModelProperty: "粗体 **$\\boldsymbol{\\delta}^1_n$**（允许实数参数）在 $\\mathrm{ZF}+\\mathrm{AD}$ 中化身为不可数基数：$\\boldsymbol{\\delta}^1_1 = \\omega_1,\\; \\boldsymbol{\\delta}^1_2 = \\omega_2,\\; \\boldsymbol{\\delta}^1_3 = \\omega_{\\omega+1},\\; \\boldsymbol{\\delta}^1_4 = \\omega_{\\omega+2}$！",
+    summary:
+      "跨过 $\\delta^1_2$，我们迎来两套在 $V = L$ 下完美重合、但一旦离开 $L$ 便**分道扬镳**的超高阶可数序数族：可构造宇宙中的 **$\\Sigma_n$-稳定序数 $s_n$**，与自然数上的无参数 **$\\Delta^1_n$ 良序上确界 $\\delta^1_n$**。",
+    formalDefinition:
+      "• **$\\Sigma_n$-稳定序数 $s_n$**（在 $L$ 内部固定具体元数学 $n \\ge 1$）：$s_n = \\min\\{\\alpha : L_\\alpha \\prec_{\\Sigma_n} L\\}$。由反射定理与勒文海姆–斯科伦定理，$s_1 = \\delta^1_2 < s_2 < s_3 < \\dots < \\omega_1^L$ 全部是**$L$ 中的可数序数**！\n• **轻体射影序数 $\\delta^1_n$（lightface，不允许实数参数）**：全体无参数 $\\Delta^1_n$ 自然数良序的上确界。在 $\\mathrm{ZFC}$ 中因为无参数公式只有 $\\aleph_0$ 个且 $\\mathrm{cf}(\\omega_1) = \\omega_1$，**每个 $\\delta^1_n$ 以及它们的上确界 $\\delta^1_\\omega = \\sup_n \\delta^1_n$（全体二阶算术可定义良序上确界！）全都严格小于 $\\omega_1$**。\n• **粗体射影序数 $\\boldsymbol{\\delta}^1_n$（boldface，允许任意实数参数，以**预良序**长度计）**：$\\boldsymbol{\\delta}^1_1 = \\omega_1$ 自身就已经**不可数**了！",
+    crossNotations: [
+      { system: "L 内 Σ_n-稳定族", tex: "s_1 (= \\delta^1_2) < s_2 < s_3 < \\dots < \\omega_1^L" },
+      { system: "轻体分析良序极限", tex: "\\delta^1_\\omega = \\sup_{n<\\omega} \\delta^1_n < \\omega_1" },
+      { system: "粗体 (ZF + AD 下)", tex: "\\boldsymbol{\\delta}^1_1 = \\omega_1,\\; \\boldsymbol{\\delta}^1_2 = \\omega_2,\\; \\boldsymbol{\\delta}^1_3 = \\omega_{\\omega+1}" },
+    ],
+    complexityLeap:
+      "脱离 Shoenfield 绝对性的庇护：从 $n=3$ 起，集合论模型可以通过**力迫**或**大基数**塞入各种奇异的 $\\Pi^1_3$-单点实数（如 $0^\\sharp$ 或 Abraham–Kanovei–Lyubetsky 最小坍缩实数 $a$），从而剧烈抬高 $\\delta^1_3$！",
+    applications: [
+      "在 $ZFC$ 的普通语义下，**$\\delta^1_\\omega = \\sup_n \\delta^1_n$** 精确代表“所有能用**完整二阶算术**无参数公式定义的自然数良序”的长度极限。",
+      "若进一步把定义语言从二阶算术 $\\mathrm{PA}_2$ 抬升到三阶、四阶、高阶算术乃至 $\\Sigma_n$-公式的集合论（对任意**固定**具体 $n$），得到 $s_n^V = \\min\\{\\alpha : V_\\alpha \\prec_{\\Sigma_n} V\\}$（注意 $V_\\alpha$ 含幂集故通常不可数！要保持可数需取可数初等子模型坍缩或限定为“可数序数上的 $\\Sigma_n^V$-可定义良序上确界” $\\gamma_n < \\omega_1$）。",
+    ],
+    exactOrderCaveat:
+      "**顺序取决于集合论模型！** 在 $V = L$ 下 $\\delta^1_3 = s_2 < \\omega_1^L$；但在存在最小 $\\Delta^1_3$ 坍缩实数 $a$ 的力迫扩张（如 Abraham; Kanovei & Lyubetsky 2017/2024）或存在 $0^\\sharp$ 等强假设下，**$\\delta^1_3$ 与 $\\omega_1^L$ 的相对顺序可以倒置（$\\omega_1^L < \\delta^1_3$）**！",
+    statusNote: {
+      heading: "双重警示：模型独立性 + 轻体 δ¹_n vs 粗体 𝛅¹_n 字体陷阱",
+      body: "1. **公理独立性**：在 $V = L$ 中，实数集本身有一个良构的 $\\Delta^1_2$ 良序，每个无参数 $\\Delta^1_n$ 良序都在 $L$ 中且长度 $< \\omega_1^L$。但在 **Kanovei & Lyubetsky (2017; 2024)** 等利用 Jensen 型力迫构造的 $\\mathrm{ZFC}$ 模型中，可以精确操控哪一阶出现 $\\Delta^1_n$ 良序或坍缩实数使 $\\omega_1^L$ 被单个 $\\Pi^1_3$ 实数压成可数！在**射影决定性 $\\mathrm{PD}$**（由无穷多伍丁基数推出）下，$\\delta^1_3, \\delta^1_4, \\dots$ 则由 Kechris–Martin 与 Moschovakis 周期定理呈现截然不同的奇偶交替规律。<br/>2. **印刷字体消歧**：描述集合论中细体 $\\delta^1_3$（无参数）永远可数（在 $\\mathrm{ZFC}$ 中），**粗斜体 $\\boldsymbol{\\delta}^1_3$**（允许实数参数）则是不可数基数（在 $\\mathrm{ZF}+\\mathrm{AD}$ 下高达 $\\omega_{\\omega+1}$）！",
+      verdict: "$\\delta^1_3 < \\omega_1^L$ 还是 $\\omega_1^L < \\delta^1_3$ 独立于 $\\mathrm{ZFC}$；阅读文献务必盯紧 $\\delta$ 是否加粗！",
+    },
+    references: [
+      {
+        authors: "Alexander S. Kechris & Donald A. Martin",
+        title: "On the theory of Π¹₃ sets of reals",
+        venue: "Bulletin of the AMS 84(1), 149–151",
+        year: "1978",
+      },
+      {
+        authors: "Vladimir Kanovei & Vassily A. Lyubetsky",
+        title: "Definable minimal collapse functions at arbitrary projective levels",
+        venue: "Journal of Symbolic Logic 84(1), 266–289",
+        year: "2019",
+      },
+      {
+        authors: "Yiannis N. Moschovakis",
+        title: "Descriptive Set Theory (2nd ed.)",
+        venue: "AMS Mathematical Surveys and Monographs 155",
+        year: "2009",
+      },
+    ],
+  },
+
+  // ==================== ERA VII ====================
+  {
+    id: "definable-sup",
+    rank: 48,
+    eraId: "era-7",
+    tex: "\\text{“}\\sup\\{\\alpha < \\omega_1 : \\alpha\\text{ 在 }\\mathrm{ZFC}\\text{ 中可定义}\\}\\text{”}",
+    altTex: ["\\text{概念纠偏 · } \\gamma_n^V \\text{ vs } \\mathrm{Pointwise\\;Definable}"],
+    nameZh: "“ZFC 可定义可数序数上确界”与逐点可定义模型",
+    nameEn: "The 'Least Undefinable Ordinal' Trap & Pointwise Definable Models",
+    searchAliases: ["definable", "undefinable", "不可定义序数", "Berry", "贝里悖论", "Tarski", "Hamkins", "逐点可定义", "Rayo", "拉约数"],
+    status: "ambiguous",
+    kindLabel: "元数学陷阱纠偏 · 必读",
+    cardinalityTex: "\\aleph_0 \\;(\\text{若在外部元模型取上确界})",
+    cofinalityTex: "\\omega \\;(\\text{对可数 } M \\text{ 在元论中})",
+    computabilityClass: "**不可在 ZFC 对象理论内部定义！（Tarski 定理）**",
+    fundamentalSeqOrClosure: "在外部给定 $\\mathrm{ZFC}$ 模型 $M$ 后，记 $\\mathrm{Def}^M = \\{\\alpha \\in \\omega_1^M : \\exists \\varphi\\,(M \\models \\forall x\\,(\\varphi(x) \\leftrightarrow x = \\alpha))\\}$；**它未必是 $M$ 内部的集合！**",
+    theoryEquivalent: "**Hamkins–Linetsky–Reitz 定理（*JSL* 2013）**：若 $\\mathrm{ZFC}$ 一致，则存在**连续统多个逐点可定义（pointwise definable）的 $\\mathrm{ZFC}$ 模型**！",
+    growthOrModelProperty: "对**固定有限量词深度 $n$**，$\Sigma_n$-可定义可数序数上确界 $\\gamma_n$ 确实在 $\\mathrm{ZFC}$ 内良定义且 $< \\omega_1$；**但不能对所有 $n$ 统一取并！**",
+    summary:
+      "几乎每个科普视频讲到 $\\omega_1$ 之前都会祭出一句“直观论证”：“一阶公式只有可数个，而 $\\omega_1$ 有不可数个元素，所以必存在一个**最小不可定义可数序数 $\\alpha_{\\text{undef}} < \\omega_1$**！”——**但这个论证暗藏致命的贝里悖论与塔斯基陷阱！** 2013 年的里程碑定理甚至证明：**存在完美的 $\\mathrm{ZFC}$ 模型，里面没有哪怕一个不可定义序数！**",
+    formalDefinition:
+      "为何“素朴计数论证”会崩塌？\n1. **对象语言 vs 元语言**：要在 $\\mathrm{ZFC}$ **内部**形成集合 $D = \\{\\alpha < \\omega_1 : \\exists \\ulcorner\\varphi\\urcorner\\; \\mathrm{Sat}(\\ulcorner\\varphi\\urcorner, \\alpha)\\}$，需要一个能判定**任意**复杂度一阶公式真假的**全域满足谓词 $\\mathrm{Sat}$**。然而由 **塔斯基真理不可定义性定理（Tarski, 1936）**，任何一致强理论都**无法在自身内部定义自己的真谓词**！\n2. **固定复杂度可行**：对于每个**具体固定**的 $n$（如 $n = 100$），$\\Sigma_n$-真谓词 $\\mathrm{Sat}_{\\Sigma_n}$ 是**可以**在 $\\mathrm{ZFC}$ 内定义的！因此 $D_n = \\{\\alpha < \\omega_1 : \\alpha\\text{ 可被无参数 }\\Sigma_n\\text{ 公式唯一定义}\\}$ 确实是 $\\mathrm{ZFC}$ 中的可数集，且 $\\gamma_n = \\sup D_n < \\omega_1$ 严格良定义（顺带一提，类似的**有限阶集合论语言**造就了著名大数 **拉约数 Rayo's number**，但“任意阶”同样需要更强元理论，如 $\\mathrm{MK}$ 或含不可达基数的 $\\mathrm{ZFC}$ 提供真谓词 $V_\\kappa \\models \\mathrm{ZFC}$！）。\n3. **逐点可定义模型定理（Hamkins, Linetsky & Reitz, *JSL* 2013）**：只要 $\\mathrm{ZFC}$ 一致（若有传递模型则可取传递模型！），就存在连续统多个互不同构的 $\\mathrm{ZFC}$ 模型 $M$（它们在外部视角看都是可数模型，符合向下勒文海姆–斯科伦定理！），在 $M$ 之中，**每一个集合、每一个实数、每一个可数序数、乃至 $\\omega_1^M$ 本身，都各自拥有一条无参数一阶 $\\mathrm{ZFC}$ 公式将其唯一定义！**",
+    crossNotations: [
+      { system: "严格合法片段", tex: "\\gamma_1 < \\gamma_2 < \\gamma_3 < \\dots < \\omega_1 \\;(\\text{逐个 }n\\text{ 合法})" },
+      { system: "强元理论下（含 V_κ ⊨ ZFC）", tex: "\\sup \\mathrm{Def}^{V_\\kappa}(\\omega_1^{V_\\kappa}) < \\omega_1^{V_\\kappa}" },
+      { system: "逐点可定义模型 M", tex: "\\mathrm{Def}^M(\\omega_1^M) = \\omega_1^M\\;(\\text{无“最小不可定义序数”!})" },
+    ],
+    complexityLeap:
+      "迫使我们彻底分清 **“内部（$M$ 眼里不可数）”** 与 **“外部（元宇宙眼里可数）”**——即斯科伦悖论的终极深水区。只要你的元宇宙里多了一个真类满足谓词（例如假定存在不可达基数 $\\kappa$ 并在 $V$ 中考察模型 $V_\\kappa$），那么 $\\sup \\mathrm{Def}^{V_\\kappa}(\\omega_1^{V_\\kappa})$ 瞬间又变成一个严格小于 $\\omega_1^{V_\\kappa}$ 的真实可数序数——于是“被超越”的魔咒立刻在更高一层重演！",
+    applications: [
+      "彻底澄清著名逻辑悖论 **贝里悖论（Berry paradox）** 与 **柯尼希/理查德悖论（König's paradox，1905）**：若 $D$ 真能被单条 $\\mathrm{ZFC}$ 公式定义，那么“不在 $D$ 中的最小序数”本身就定义了一个属于 $D$ 的序数，矛盾！",
+      "与**高阶大数 Rayo / BIG FOOT（注：BIG FOOT 于 2018 年被证因一阶 oodle 理论不一致而良定义失败！）**的教训互相映照：跨越 Tarski 栅栏的任何定义都必须明示其元理论承诺！",
+    ],
+    statusNote: {
+      heading: "重大概念陷阱纠偏：不存在绝对的“ZFC 内最小不可定义序数”",
+      body: "如果在一场严肃集合论研讨会上直接写“令 $\\alpha$ 为最小的不可在 $\\mathrm{ZFC}$ 中定义的序数”，审稿人会立即拒稿——因为 **Hamkins–Linetsky–Reitz (2013, *JSL* 78:1)** 严格证明：在 $\\mathrm{ZFC}$ 中“每个对象都无参数可定义”虽然不能写成单条一阶公理，却与 $\\mathrm{ZFC}$（甚至 $\\mathrm{GBC}$ 与多数大基数！）的**存在模型**完全相容！只有在**额外指定了一个具真谓词的元宇宙**（如拥有真类满意度的 $\\mathrm{KM}$ 集合论，或 $V_\\kappa$ 置于更大宇宙 $V$ 中）时，才可严格谈论 $\\sup \\mathrm{Def}^{V_\\kappa}(\\omega_1)$。",
+      verdict: "将其放在此处的唯一严谨写法是：**逐阶 $\\Sigma_n$-可定义上确界族 $\\{\\gamma_n\\}_{n \\in \\mathbb{N}}$**，或在更强元理论 $T^+$ 下相对化定义的 $\\sup \\mathrm{Def}^T(\\omega_1)$。",
+    },
+    references: [
+      {
+        authors: "Joel David Hamkins, David Linetsky & Jonas Reitz",
+        title: "Pointwise definable models of set theory",
+        venue: "Journal of Symbolic Logic 78(1), 139–156 (arXiv:1105.4597)",
+        year: "2013",
+      },
+      {
+        authors: "Alfred Tarski",
+        title: "Der Wahrheitsbegriff in den formalisierten Sprachen",
+        venue: "Studia Philosophica 1, 261–405",
+        year: "1936",
+      },
+    ],
+  },
+  {
+    id: "omega1-l",
+    rank: 49,
+    eraId: "era-7",
+    tex: "\\omega_1^L \\;\\le\\; \\omega_1^{\\mathrm{HOD}} \\;\\le\\; \\omega_1",
+    altTex: ["(\\aleph_1)^L,\\; c_0\\;(\\text{首个 Silver 不可分辨元})"],
+    nameZh: "可构造宇宙中的 ω₁ᴸ 与 ω₁ᴴᴼᴰ",
+    nameEn: "First Uncountable Ordinal of L and of HOD",
+    searchAliases: ["omega1L", "w1L", "HOD", "V=L", "0#", "zero sharp", "Levy collapse", "Levy坍缩", "Silver", "不可分辨元", "可测基数"],
+    status: "independent",
+    kindLabel: "内模型赝不可数 · 强独立性",
+    cardinalityTex: "\\aleph_0 \\text{ 或 } \\aleph_1 \\;(\\text{独立于 } \\mathrm{ZFC}!)",
+    cofinalityTex: "\\omega \\text{ 或 } \\omega_1 \\;(\\text{独立于 } \\mathrm{ZFC}!)",
+    computabilityClass: "在 $\\mathrm{ZFC}$ 内无参数可定义（公式“$\\alpha = \\omega_1^L$”）",
+    fundamentalSeqOrClosure: "$\\omega_1^L = \\min\\{\\alpha : L \\models (\\alpha \\text{ 不可数})\\}$；$\\omega_1^{\\mathrm{HOD}} = \\min\\{\\alpha : \\mathrm{HOD} \\models (\\alpha \\text{ 不可数})\\}$",
+    theoryEquivalent: "在 $\\mathrm{ZFC} + (V=L)$ 中 $\\omega_1^L = \\omega_1$；在 **$\\mathrm{ZFC} + 0^\\sharp$ 存在**（如存在可测基数）或 **Levy 坍缩** $L[G]$ 中，**$\\omega_1^L < \\omega_1$ 竟是 $V$ 中的可数序数！**",
+    growthOrModelProperty: "当 $0^\\sharp$ 存在时，$\\omega_1^V$ 是 $L$ 中的一个 **Silver 不可分辨元**，在 $L$ 眼中不仅是不可达的、马洛的、弱紧的，更是 **Ramsey 之前各阶不可描述与 Erdős 级基数**！",
+    summary:
+      "在临近真实 $\\omega_1$ 的最后一道奇观：在哥德尔可构造宇宙 $L$ 内部的居民看来，$\\omega_1^L$ 就是“不可数”的终点——$L$ 里**没有任何双射**能把 $\\omega_1^L$ 对应到 $\\omega$。然而只要真实宇宙 $V$ 比 $L$ 更丰富（例如存在大基数 **$0^\\sharp$**，或通过力迫加入一个坍缩实数），**$V$ 就会从天而降一张双射表，一瞬间把整座 $\\omega_1^L$（连同 $\\omega_2^L, \\aleph_\\omega^L, (\\omega_{\\omega_1})^L$！）全部压扁成 $V$ 中的普通可数序数！**",
+    formalDefinition:
+      "因为内模型满足 $L \\subseteq \\mathrm{HOD} \\subseteq V$（$\\mathrm{HOD}$ 是全体**遗传序数可定义集**构成的内模型），子宇宙里的双射更少，所以“看起来最早数不完的序数”只会更小或相等，恒有 $\\mathrm{ZFC}$ 定理：$$\\omega_1^L \\le \\omega_1^{\\mathrm{HOD}} \\le \\omega_1$$ 但在 $\\mathrm{ZFC}$ 中，这两个 $\\le$ 号的**全部四种关系组合（$==$、$<=$、$=<$、$<<$）竟然全都是相对一致的！**（注：$= <$ 指 $\\omega_1^L = \\omega_1^{\\mathrm{HOD}} < \\omega_1$，即下文由齐次 Levy 坍缩得到的经典情形！）\n• $V = L \\implies \\omega_1^L = \\omega_1^{\\mathrm{HOD}} = \\omega_1$；\n• 在 $L$ 上用 **Levy 坍缩** $\\mathrm{Col}(\\omega, \\kappa)$ 压扁一个基数，同时用编码使其 $\\mathrm{HOD}$ 保留 $\\omega_1 \\implies \\omega_1^L < \\omega_1^{\\mathrm{HOD}} = \\omega_1$；\n• 直接做纯对称 **Levy 坍缩** $\\mathrm{Col}(\\omega, \\omega_1^L)$：因为该力迫偏序是**齐次的（homogeneous）**，故新模型的 $\\mathrm{HOD} = L$！从而 $\\omega_1^L = \\omega_1^{\\mathrm{HOD}} < \\omega_1$；\n• 两步力迫或大基数（如在 $\\mathrm{AD}^{L(\\mathbb{R})}$ 下！）$\\implies \\omega_1^L < \\omega_1^{\\mathrm{HOD}} < \\omega_1$（注：在 $\\mathrm{ZF}+\\mathrm{AD}$ 中 $\\omega_1^{L(\\mathbb{R})}$ 等大内模型更是惊心动魄，事实上 $\\Theta^{\\mathrm{HOD}}$ 等构成了 Woodin 的 **Ultimate-$L$** 纲领核心！）。",
+    crossNotations: [
+      { system: "内模型不等式", tex: "\\omega_1^L \\le \\omega_1^{\\mathrm{HOD}} \\le \\omega_1^{V}" },
+      { system: "0♯ 下的 Silver 链", tex: "\\omega_1^L < \\omega_2^L < \\dots < c_0 < c_1 < \\dots < c_\\omega < \\dots < c_{\\omega_1} = \\omega_1" },
+      { system: "内模型扩充", tex: "\\omega_1^L < \\omega_1^{L[0^\\sharp]} < \\omega_1^{L[\\mu]} < \\dots < \\omega_1" },
+    ],
+    complexityLeap:
+      "想象当 $0^\\sharp$ 存在时，$\\omega_1$ 之下藏着何等壮丽的废墟：$\\omega_1^L$ 是可数的、$\\omega_2^L$ 是可数的、$(\\aleph_{\\aleph_1})^L$ 是可数的、$L$ 中第一个不可达基数是可数的、第一个弱紧基数是可数的……然后是**第一个 Silver 不可分辨元 $c_0$**、$c_1, c_2, \\dots, c_\\omega, c_{\\varepsilon_0}, c_{\\omega_1^{CK}}, c_{\\omega_1^L}$——整条长度为 $\\omega_1$ 的**不可分辨元星链**全都匍匐在真正的 $\\omega_1$ 脚下！",
+    applications: [
+      "**Solovay 模型（1970）**：假设存在不可达基数 $\\kappa$，做 Levy 坍缩 $\\mathrm{Col}(\\omega, <\\kappa)$ 把所有 $< \\kappa$ 的基数全部变成可数，使 $\\kappa$ 变成新的 $\\omega_1$！在所得内模型 $L(\\mathbb{R})$ 中（满足 $\\mathrm{ZF}+\\mathrm{DC}$），**每一个实数子集都是勒贝格可测的、具有贝尔性质且具有完美集性质！**",
+      "由于“$\\omega_1^L$”是**无参数一阶可定义的**，只要 $0^\\sharp$ 存在，$\\omega_1^L$ 本身就直接成为一个比 $\\delta^1_2$ 和一切 $s_n$ 都庞大无比的**显式可数序数**！",
+    ],
+    exactOrderCaveat:
+      "唯有在 $\\omega_1^L < \\omega_1$ 的模型（如 $\\mathrm{ZFC}+0^\\sharp$ 或 Levy 坍缩扩张）中，$\\omega_1^L$ 才属于“阿列夫零内的可数序数”；若 $V = L$，则它与下一条 $\\omega_1$ 合二为一！",
+    statusNote: {
+      heading: "完全独立于 ZFC：基数性不是绝对的！",
+      body: "与“是否有限”和“是否为序数”不同，**“是否可数”不是传递模型间的绝对性质（not absolute）**！**“可数”仅向上绝对**——一旦子模型 $M$ 里存在双射 $f: \\omega \\to \\alpha$，那么在更大的宇宙 $V \\supseteq M$ 中 $f$ 依然是双射；反之**“不可数”仅向下绝对**——大宇宙随时可能包含新双射，把小宇宙里的“不可数基数”瞬间坍缩为可数序数。因此 $\\mathrm{ZFC}$ 既不能证明 $|\\omega_1^L| = \\aleph_0$，也不能证明 $|\\omega_1^L| = \\aleph_1$。",
+      verdict: "标准 $\\mathrm{ZFC}$ 独立性定理（Gödel 1938; Cohen 1963; Lévy 1970; Silver 1971）。",
+    },
+    references: [
+      {
+        authors: "Robert M. Solovay",
+        title: "A model of set-theory in which every set of reals is Lebesgue measurable",
+        venue: "Annals of Mathematics 92(1), 1–56",
+        year: "1970",
+      },
+      {
+        authors: "Akihiro Kanamori",
+        title: "The Higher Infinite (2nd ed.)",
+        venue: "Springer Monographs in Mathematics",
+        year: "2003",
+      },
+    ],
+  },
+  {
+    id: "omega-1",
+    rank: 50,
+    eraId: "era-7",
+    tex: "\\omega_1",
+    altTex: ["\\aleph_1\\;(\\text{作为基数})", "\\Omega\\;(\\text{经典证明论})", "Z(\\aleph_0) \\cup \\omega"],
+    nameZh: "欧米茄一（第一不可数序数）",
+    nameEn: "Omega-One / First Uncountable Ordinal",
+    searchAliases: ["w1", "omega1", "欧姆1", "不可数", "aleph1", "第二数类", "Hartogs", "Feferman-Levy", "奇异", "CH", "连续统假设", "长直线"],
+    status: "independent",
+    kindLabel: "不可数起点 · 旅程终点",
+    cardinalityTex: "\\aleph_1 \\;(\\text{首次超越 } \\aleph_0!)",
+    cofinalityTex: "\\omega_1 \\;(\\text{在 } \\mathrm{ZFC} / \\mathrm{ZF}+\\mathrm{AC}_\\omega\\text{ 下})",
+    computabilityClass: "**不可数！无任何可数基本列（在 AC_ω 下）**",
+    fundamentalSeqOrClosure: "**$\\omega_1 = \\{\\alpha \\in \\mathrm{On} : \\alpha\\text{ 为有限或可数无限}\\}$**；对任意可数子集 $A \\subset \\omega_1$，必有 $\\sup A < \\omega_1$（需 $\\mathrm{AC}_\\omega$）！",
+    theoryEquivalent: "存在性**无需选择公理**（**Hartogs 定理, 1915**，直接在 $\\mathrm{ZF}$ 中由 $\\mathcal{P}(\\omega \\times \\omega)$ 里的全体良序序型商集构造！）",
+    growthOrModelProperty: "连续统假设 **$\\mathrm{CH}$** 即断言 $|\\mathbb{R}| = 2^{\\aleph_0} = \\aleph_1 = |\\omega_1|$（独立于 $\\mathrm{ZFC}$，Gödel 1940 & Cohen 1963）",
+    summary:
+      "口语常称“欧姆₁”，正确读法为 **omega-one（$\\omega_1$）**。它是**全体有限序数与可数无限序数聚合成的唯一集合**，也是康托尔第二数类 $Z(\\aleph_0) = [\\omega, \\omega_1)$ 的精确上界与**第一个不可数序数**！至此，基数终于从 $\\aleph_0$ 发生了整趟旅程中**唯一一次、也是惊天动地的跃迁——抵达 $\\aleph_1$**。",
+    formalDefinition:
+      "在 $\\mathrm{ZF}$ 集合论中（甚至完全不用选择公理！），收集自然数集 $\\omega$ 上所有**良序关系**的集合：$$W = \\{R \\subseteq \\omega \\times \\omega : (\\omega, R)\\text{ 是良序集}\\} \\subseteq \\mathcal{P}(\\omega \\times \\omega)$$ 利用**替换公理模式**把每个良序关系映射为其唯一序型（冯·诺依曼序数），再并上全体有限序数 $\\omega$，即得 **Hartogs 数 $h(\\omega) = \\omega_1$**：$$\\omega_1 = \\omega \\cup \\{\\mathrm{ord}(\\omega, R) : R \\in W\\}$$ 容易用反证法确认 $\\omega_1$ 必不可数：若 $\\omega_1$ 可数，则它自身必与某个 $R \\in W$ 同构，从而 $\\omega_1 \\in \\omega_1$，违背良基/正则公理！\n**绝望的距离感**：在 $\\mathrm{ZFC}$ 下，$\\omega_1$ 是**正则基数**（$\\mathrm{cf}(\\omega_1) = \\omega_1$）。把本文前面的 66 级条目——无论 $\\varepsilon_0, \\Gamma_0, \\mathrm{BHO}, |\\mathrm{ZFC}|, \\omega_1^{CK}, \\lambda, \\zeta, \\Sigma, \\beta_0, \\beta_{\\mathrm{ZFC}}, \\delta^1_2$ 还是 $c_0, c_1, \\dots$——全部装进一个口袋，这只口袋**只有可数个元素**，它的上确界 $\\sup$ 依然**死死趴在 $\\omega_1$ 的最底端，上方剩下的区间 $[\\sup, \\omega_1)$ 依然同构于整整一个完好无损的 $\\omega_1$！**",
+    crossNotations: [
+      { system: "序数记法", tex: "\\omega_1" },
+      { system: "基数记法", tex: "\\aleph_1 = |\\omega_1| = h(\\omega)" },
+      { system: "第二康托尔数类", tex: "\\omega_1 \\setminus \\omega = [\\omega, \\omega_1)" },
+      { system: "粗体描述集合论", tex: "\\omega_1 = \\boldsymbol{\\delta}^1_1" },
+    ],
+    complexityLeap:
+      "从 $\\omega$ 到前面任何一格，共尾度不是 $1$ 就是 $\\omega$（总能踩着可数块垫脚石登顶）；而 $\\omega_1$（在 $\\mathrm{AC}_\\omega$ 下）是**第一道任何可数阶梯都彻底无法搭到顶端的正则天壁**！你不可能给出 $\\omega_1$ 的基本列 $\\omega_1[0] < \\omega_1[1] < \\omega_1[2] < \\cdots$！",
+    applications: [
+      "**点集拓扑的传奇反例工厂**：赋予序拓扑的 $[0, \\omega_1)$ 是**第一可数、正则、正规、列紧（可数紧）、局部紧、处处连通缺失（零维）**的空间，却**既非紧致、非第二可数、非可分、非林德勒夫、也不可度量化**！在其每对相邻序数间粘贴一条单位开区间 $(0, 1)$ 即得**亚历山德罗夫长直线（Long Line）**——一个局限于 1 维欧氏空间、却“长到无法赋予黎曼度量、不可仿紧”的非度量流形！",
+      "**测度论**：$\\omega_1$ 上的 **Dieudonné 测度**（对任意博雷尔集 $B \\subseteq \\omega_1$，若 $B$ 包含一个闭无界集 club 则 $\\mu(B) = 1$，否则 $\\mu(B) = 0$！）是经典的非正则 $0\\text{-}1$ 博雷尔概率测度。",
+      "**波莱尔层次的精确长度**：$\\mathbb{R}$ 上的博雷尔集族 $\\mathcal{B}(\\mathbb{R}) = \\bigcup_{\\alpha < \\omega_1} \\boldsymbol{\\Sigma}^0_\\alpha = \\bigcup_{\\alpha < \\omega_1} \\boldsymbol{\\Pi}^0_\\alpha$ 恰好需要**整整 $\\omega_1$ 步**超限迭代（取可数并与补集）才能完全封口，且每一步都有严格新增的博雷尔集！",
+      "**Suslin 问题与组合原理 $\\diamondsuit$**：$\\omega_1$ 上是否存在 Suslin 树（满足 ccc 但不可分的 $\\omega_1$-树）独立于 $\\mathrm{ZFC}$（Jech 1967, Tennenbaum 1968, Solovay–Tennenbaum 1971 $\\mathrm{MA}+\\neg\\mathrm{CH}$）。",
+    ],
+    statusNote: {
+      heading: "惊世公理依赖：离开可数选择公理后，ω₁ 竟可沦为奇异序数！",
+      body: "1. **正则性依赖 $\\mathrm{AC}_\\omega$**：证明“可数个可数序数的上确界仍可数”，必须为每个 $\\alpha_n$ **同时挑选**一个双射 $f_n: \\omega \\to \\alpha_n$，这隐含使用了**可数选择公理 $\\mathrm{AC}_\\omega$**！在纯 $\\mathrm{ZF}$（无选择公理）中，**Feferman & Lévy（1963）** 构造出惊人的对称模型：实数集 $\\mathbb{R}$ 居然是**可数个可数集的并**，并且 **$\\mathrm{cf}(\\omega_1) = \\omega$**——即存在一条普通的无穷序列 $\\alpha_0 < \\alpha_1 < \\alpha_2 < \\dots < \\omega_1$，其极限居然**就是不可数的 $\\omega_1$**（虽然每个 $\\alpha_n$ 各自都可数，但宇宙里缺少同时把它们的编号表拼在一起的选择函数）！<br/>2. **连续统假设 $\\mathrm{CH}$ 独立性**：$\\omega_1$ 的基数 $\\aleph_1$ 是否等于实数轴的基数 $2^{\\aleph_0}$，完全独立于 $\\mathrm{ZFC}$；它可以是 $2^{\\aleph_0}$，也可以远小于 $2^{\\aleph_0}$（如 $\\aleph_2, \\aleph_{17}, \\aleph_{\\omega_1}$ 等，只需满足 König 定理 $\\mathrm{cf}(2^{\\aleph_0}) > \\omega$）。<br/>3. **在 $\\mathrm{ZF}+\\mathrm{AD}$ 中**：更神奇的是，Solovay 证明在决定性公理 $\\mathrm{AD}$ 下，**$\\omega_1$ 甚至是一个可测基数**（club 滤子竟是 $\\omega_1$-完备超滤子！）！",
+      verdict: "$\\omega_1$ 的存在性在纯 $\\mathrm{ZF}$ 中绝对确立；但其**正则性（$\\mathrm{cf}(\\omega_1)=\\omega_1$）**、**是否等于 $|\\mathbb{R}|$（$\\mathrm{CH}$）**、**是否含 Suslin 树**乃至**是否可测（$\\mathrm{AD}$ 下）**均高度依赖额外公理！",
+    },
+    references: [
+      {
+        authors: "Friedrich Hartogs",
+        title: "Über das Problem der Wohlordnung",
+        venue: "Mathematische Annalen 76(4), 438–443",
+        year: "1915",
+      },
+      {
+        authors: "Solomon Feferman & Azriel Lévy",
+        title: "Independence results in set theory by Cohen's method II",
+        venue: "Notices of the AMS 10, 593",
+        year: "1963",
+      },
+      {
+        authors: "Paul J. Cohen",
+        title: "The independence of the continuum hypothesis",
+        venue: "PNAS 50(6), 1143–1148 & 51(1), 105–110",
+        year: "1963–1964",
+      },
+      {
+        authors: "Thomas Jech",
+        title: "Set Theory (3rd Millennium Edition)",
+        venue: "Springer Monographs in Mathematics",
+        year: "2003",
+      },
+    ],
+  },
+];

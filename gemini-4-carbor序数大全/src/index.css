@@ -1,0 +1,352 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+:root {
+  --bg-canvas: #f7f4ec;
+  --bg-paper: #fffdf8;
+  --bg-subtle: #efeae0;
+  --bg-elevated: #ffffff;
+  --ink-primary: #171513;
+  --ink-secondary: #433e37;
+  --ink-muted: #6e675d;
+  --rule: #ddd6c7;
+  --rule-strong: #bfb5a2;
+  --accent-primary: #182944;
+  --accent-primary-soft: rgba(24, 41, 68, 0.07);
+  --accent-primary-text: #ffffff;
+
+  /* Burnished brass accent for literary marginalia & engraved ornaments */
+  --brass-ink: #7a5618;
+  --brass-border: #b88c3a;
+  --brass-bg: rgba(184, 140, 58, 0.075);
+  --brass-chip-bg: rgba(184, 140, 58, 0.12);
+
+  /* Epistemic plate palettes */
+  --frontier-ink: #0a5c5c;
+  --frontier-border: #0e7474;
+  --frontier-bg: #f1f8f7;
+  --frontier-badge-bg: rgba(14, 116, 116, 0.12);
+
+  --ambiguous-ink: #8f4104;
+  --ambiguous-border: #c2610c;
+  --ambiguous-bg: #fdf7ef;
+  --ambiguous-badge-bg: rgba(194, 97, 12, 0.12);
+
+  --conjectural-ink: #881337;
+  --conjectural-border: #be123c;
+  --conjectural-bg: #fdf2f4;
+  --conjectural-badge-bg: rgba(190, 18, 60, 0.11);
+
+  --independent-ink: #3f2e88;
+  --independent-border: #5b43c2;
+  --independent-bg: #f5f3fc;
+  --independent-badge-bg: rgba(91, 67, 194, 0.11);
+
+  --shadow-card: 0 1px 2px rgba(23, 21, 19, 0.04);
+  --shadow-card-hover: 0 8px 24px -10px rgba(23, 21, 19, 0.14);
+  --shadow-drawer: -12px 0 40px rgba(23, 21, 19, 0.18);
+}
+
+[data-theme="ink"] {
+  --bg-canvas: #0f1116;
+  --bg-paper: #161922;
+  --bg-subtle: #1d212d;
+  --bg-elevated: #202533;
+  --ink-primary: #f1eee7;
+  --ink-secondary: #cbc5b9;
+  --ink-muted: #938d82;
+  --rule: #2a3040;
+  --rule-strong: #40485e;
+  --accent-primary: #dcc69a;
+  --accent-primary-soft: rgba(220, 198, 154, 0.12);
+  --accent-primary-text: #11141c;
+
+  --brass-ink: #e5cb94;
+  --brass-border: rgba(220, 194, 134, 0.58);
+  --brass-bg: rgba(220, 194, 134, 0.085);
+  --brass-chip-bg: rgba(220, 194, 134, 0.15);
+
+  --frontier-ink: #5eead4;
+  --frontier-border: #2dd4bf;
+  --frontier-bg: rgba(17, 94, 89, 0.19);
+  --frontier-badge-bg: rgba(45, 212, 191, 0.16);
+
+  --ambiguous-ink: #fdba74;
+  --ambiguous-border: #f59e0b;
+  --ambiguous-bg: rgba(146, 64, 14, 0.2);
+  --ambiguous-badge-bg: rgba(245, 158, 11, 0.17);
+
+  --conjectural-ink: #fda4af;
+  --conjectural-border: #f43f5e;
+  --conjectural-bg: rgba(136, 19, 55, 0.22);
+  --conjectural-badge-bg: rgba(244, 63, 94, 0.17);
+
+  --independent-ink: #c4b5fd;
+  --independent-border: #8b5cf6;
+  --independent-bg: rgba(76, 29, 149, 0.22);
+  --independent-badge-bg: rgba(139, 92, 246, 0.18);
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+  --shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.65);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  margin: 0;
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-serif-editorial {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia,
+    "Times New Roman", serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+}
+
+/* Archival background faint coordinate sheet */
+.atlas-hero-grid {
+  background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Epistemic special plates — visually unmistakable beyond color alone */
+.plate-canonical {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-card);
+}
+
+.plate-frontier {
+  background-color: var(--frontier-bg);
+  background-image: radial-gradient(
+    var(--frontier-badge-bg) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+  border: 1px solid var(--frontier-border);
+  border-left: 4px solid var(--frontier-border);
+  box-shadow: var(--shadow-card);
+}
+
+.plate-ambiguous {
+  background-color: var(--ambiguous-bg);
+  border: 1.5px dashed var(--ambiguous-border);
+  border-left: 4px dashed var(--ambiguous-border);
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.plate-ambiguous::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    var(--ambiguous-badge-bg) 4px,
+    var(--ambiguous-badge-bg) 7px
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  border-top-right-radius: 6px;
+}
+
+.plate-conjectural {
+  background-color: var(--conjectural-bg);
+  border: 1px solid var(--conjectural-border);
+  border-left: 6px double var(--conjectural-border);
+  box-shadow: var(--shadow-card);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 47px,
+    rgba(190, 18, 60, 0.04) 47px,
+    rgba(190, 18, 60, 0.04) 48px
+  );
+}
+
+.plate-independent {
+  background-color: var(--independent-bg);
+  border: 1px solid var(--independent-border);
+  border-left: 4px solid var(--independent-border);
+  border-right: 4px dotted var(--independent-border);
+  box-shadow: var(--shadow-card);
+}
+
+.plate-hover {
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.plate-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* KaTeX typography harmony with CJK */
+.katex {
+  font-size: 1.03em;
+  color: inherit;
+}
+
+.katex-display {
+  margin: 0.7rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+.katex-formula-hero .katex {
+  font-size: clamp(1.38rem, 2.2vw, 1.85rem);
+}
+
+/* Custom slim scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* Editorial poetic marginalia quote strip */
+.marginalia-quote {
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    var(--brass-bg) 0%,
+    transparent 96%
+  );
+  border-left: 2.5px solid var(--brass-border);
+  border-radius: 0 6px 6px 0;
+}
+
+.marginalia-card {
+  background-color: var(--brass-bg);
+  border: 1px solid var(--brass-border);
+  border-left: 4px solid var(--brass-border);
+  border-radius: 8px;
+}
+
+/* Engraved brass horizontal rule */
+.brass-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--brass-border) 0%,
+    var(--rule) 55%,
+    transparent 100%
+  );
+}
+
+/* Continuous elevation gradient for the vertical minimap spine */
+.spine-spectrum {
+  background: linear-gradient(
+    180deg,
+    #3b5978 0%,
+    #2d6a6a 32%,
+    #0e7474 44%,
+    #9a5114 66%,
+    #9f1239 80%,
+    #5b43c2 100%
+  );
+}
+
+/* Subtle interactive table row highlight (works in both paper & ink modes) */
+.row-hoverable {
+  transition: background-color 0.14s ease, filter 0.14s ease;
+}
+
+.row-hoverable:hover {
+  filter: brightness(0.968);
+}
+
+[data-theme="ink"] .row-hoverable:hover {
+  filter: brightness(1.13);
+}
+
+.tabular-rank {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle motion refinements */
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(28px);
+    opacity: 0.72;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes gentleReveal {
+  from {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-reveal {
+  animation: gentleReveal 0.18s ease-out both;
+}
+
+/* Subtle chasm hairline stripe */
+.chasm-band {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    transparent,
+    transparent 10px,
+    var(--accent-primary-soft) 10px,
+    var(--accent-primary-soft) 12px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drawer-in,
+  .animate-reveal,
+  .plate-hover {
+    animation: none !important;
+    transition: none !important;
+  }
+}
