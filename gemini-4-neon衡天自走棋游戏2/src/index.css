@@ -1,0 +1,418 @@
+@import "tailwindcss";
+@import "./styles/fonts.css";
+
+@layer base {
+  html {
+    font-size: 16px;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0b0e13;
+    color: #f3efe6;
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    font-synthesis: none;
+  }
+}
+
+.font-serif-display {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "Noto Sans SC", serif;
+}
+
+.font-num {
+  font-family: "Cinzel", "Noto Sans SC", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 器物化非模板表面系统 ==================== */
+@layer components {
+  /* 弹窗 / 浮卷专用雕刻黑曜石板 */
+  .plate-obsidian {
+    position: relative;
+    background: linear-gradient(168deg, rgba(22, 26, 35, 0.94) 0%, rgba(11, 14, 20, 0.97) 100%);
+    border: 1px solid rgba(212, 182, 122, 0.32);
+    box-shadow:
+      0 18px 42px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 244, 214, 0.12),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(10px);
+    border-radius: 6px;
+  }
+
+  .plate-silver {
+    position: relative;
+    background: linear-gradient(168deg, rgba(24, 29, 39, 0.92) 0%, rgba(12, 15, 22, 0.95) 100%);
+    border: 1px solid rgba(198, 209, 222, 0.38);
+    box-shadow:
+      0 16px 36px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(240, 246, 255, 0.16),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 6px;
+  }
+
+  /* 左侧流线渐隐铭带（无死板四周方框，自然融入云海画作） */
+  .ribbon-left {
+    position: relative;
+    background: linear-gradient(95deg, rgba(13, 16, 23, 0.9) 0%, rgba(15, 19, 27, 0.78) 68%, rgba(15, 19, 27, 0.18) 100%);
+    backdrop-filter: blur(6px);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+  }
+
+  /* 右侧悬浮渐隐战绩条 */
+  .ribbon-right {
+    position: relative;
+    background: linear-gradient(270deg, rgba(12, 15, 22, 0.9) 0%, rgba(14, 18, 26, 0.76) 76%, rgba(14, 18, 26, 0.25) 100%);
+    backdrop-filter: blur(6px);
+    border-right: 2px solid rgba(218, 186, 120, 0.48);
+    border-radius: 6px 2px 2px 6px;
+  }
+
+  /* 悬浮无框玻璃牌架（用于右侧棋子检视与左侧卡池架） */
+  .glass-scroll {
+    position: relative;
+    background: linear-gradient(180deg, rgba(16, 20, 28, 0.88) 0%, rgba(11, 14, 20, 0.84) 78%, rgba(10, 12, 18, 0.68) 100%);
+    backdrop-filter: blur(10px);
+    border-top: 1.5px solid rgba(224, 194, 130, 0.55);
+    border-bottom: 1px solid rgba(224, 194, 130, 0.2);
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
+    border-radius: 8px;
+  }
+
+  /* 圆形古铜铸造图标按钮（右上角功能组） */
+  .orb-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 28%, rgba(42, 48, 60, 0.92), rgba(14, 17, 24, 0.95));
+    border: 1px solid rgba(214, 184, 124, 0.38);
+    box-shadow:
+      0 6px 14px rgba(0, 0, 0, 0.5),
+      inset 0 1px 1px rgba(255, 246, 220, 0.2);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
+    cursor: pointer;
+  }
+  .orb-btn:hover {
+    border-color: rgba(245, 218, 152, 0.85);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6), 0 0 12px rgba(232, 194, 112, 0.28);
+    transform: translateY(-1px);
+  }
+
+  /* 底部居中悬浮商店牌匣 */
+  .shop-chest {
+    position: relative;
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgba(218, 182, 108, 0.11) 0%, rgba(16, 19, 27, 0) 60%),
+      linear-gradient(180deg, rgba(22, 25, 34, 0.95) 0%, rgba(12, 14, 20, 0.98) 100%);
+    border: 1px solid rgba(214, 180, 112, 0.42);
+    border-bottom: none;
+    border-radius: 18px 18px 0 0;
+    box-shadow:
+      0 -10px 36px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 242, 204, 0.25);
+    backdrop-filter: blur(12px);
+  }
+
+  /* 顶部倒挂青铜阶段盾牌 */
+  .stage-crest {
+    position: relative;
+    background: linear-gradient(180deg, rgba(22, 25, 34, 0.96) 0%, rgba(12, 14, 20, 0.94) 100%);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 20px 100%);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.68);
+  }
+}
+
+.chamfer-sm {
+  clip-path: polygon(
+    7px 0,
+    calc(100% - 7px) 0,
+    100% 7px,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    7px 100%,
+    0 calc(100% - 7px),
+    0 7px
+  );
+}
+
+.chamfer-md {
+  clip-path: polygon(
+    11px 0,
+    calc(100% - 11px) 0,
+    100% 11px,
+    100% calc(100% - 11px),
+    calc(100% - 11px) 100%,
+    11px 100%,
+    0 calc(100% - 11px),
+    0 11px
+  );
+}
+
+.chamfer-hex {
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 50%,
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 50%
+  );
+}
+
+/* 斜切金属扳机按钮（买经验 / 搜牌） */
+.trigger-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px 14px 6px 14px;
+  transition: transform 160ms ease, filter 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.trigger-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+/* 金属按钮斜向镜面流光 */
+.sheen-btn {
+  position: relative;
+  overflow: hidden;
+}
+.sheen-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    108deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 252, 238, 0.34) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.sheen-btn:hover:not(:disabled)::after {
+  left: 155%;
+}
+
+/* 商店卡牌悬停动态反光 */
+.shop-card-btn {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, filter 220ms ease;
+}
+.shop-card-btn:hover:not(:disabled) {
+  transform: translateY(-5px) scale(1.025);
+  z-index: 10;
+}
+
+/* 商店听牌升星呼吸金光 */
+@keyframes upgradeShimmer {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(242, 206, 118, 0.36), 0 6px 14px rgba(0, 0, 0, 0.58);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(255, 226, 140, 0.78), 0 8px 18px rgba(0, 0, 0, 0.62);
+  }
+}
+.upgrade-glow-3 {
+  animation: upgradeShimmer 1.7s ease-in-out infinite;
+}
+
+@keyframes upgradeSilverShimmer {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(210, 226, 245, 0.32), 0 6px 14px rgba(0, 0, 0, 0.52);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(232, 244, 255, 0.68), 0 8px 16px rgba(0, 0, 0, 0.58);
+  }
+}
+.upgrade-glow-2 {
+  animation: upgradeSilverShimmer 2.0s ease-in-out infinite;
+}
+
+@keyframes astroSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes astroSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.astro-spin {
+  animation: astroSpinSlow 46s linear infinite;
+  transform-origin: center;
+}
+.astro-spin-rev {
+  animation: astroSpinReverse 64s linear infinite;
+  transform-origin: center;
+}
+.drum-ring-spin {
+  animation: astroSpinSlow 24s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes goldFloatUp {
+  0% { opacity: 0; transform: translateY(4px) scale(0.9); }
+  20% { opacity: 1; transform: translateY(-6px) scale(1.06); }
+  100% { opacity: 0; transform: translateY(-24px) scale(0.96); }
+}
+.gold-float {
+  animation: goldFloatUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes toastFade {
+  0% { opacity: 0; transform: translate(-50%, -8px); }
+  12% { opacity: 1; transform: translate(-50%, 0); }
+  84% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -4px); }
+}
+.toast-pop {
+  animation: toastFade 2.3s ease forwards;
+}
+
+@keyframes mergePulse {
+  0% { transform: scale(0.9); filter: brightness(1.7); }
+  55% { transform: scale(1.08); filter: brightness(1.22); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+.bench-merge-pop {
+  animation: mergePulse 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 精致暗金滚动条 */
+.custom-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(10, 12, 16, 0.45);
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(226, 190, 118, 0.55), rgba(162, 126, 62, 0.42));
+  border-radius: 3px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 210, 136, 0.8);
+}
+
+/* ==================== 全局胶片颗粒与电影暗角 ==================== */
+.grain-overlay {
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.vignette-overlay {
+  background:
+    radial-gradient(122% 94% at 50% 44%, rgba(0, 0, 0, 0) 58%, rgba(4, 6, 10, 0.36) 100%),
+    linear-gradient(180deg, rgba(11, 14, 19, 0.32) 0%, rgba(0, 0, 0, 0) 13%, rgba(0, 0, 0, 0) 82%, rgba(11, 14, 19, 0.52) 94%, #0b0e13 100%);
+}
+
+/* ==================== 标题页 Aurora 流光 ==================== */
+@keyframes auroraDriftA {
+  0%, 100% { transform: translate3d(-6%, -2%, 0) scale(1); opacity: 0.55; }
+  50% { transform: translate3d(5%, 4%, 0) scale(1.14); opacity: 0.85; }
+}
+@keyframes auroraDriftB {
+  0%, 100% { transform: translate3d(6%, 3%, 0) scale(1.08); opacity: 0.5; }
+  50% { transform: translate3d(-5%, -4%, 0) scale(0.96); opacity: 0.8; }
+}
+.title-aurora-a { animation: auroraDriftA 13s ease-in-out infinite; }
+.title-aurora-b { animation: auroraDriftB 17s ease-in-out infinite; }
+
+/* 圆形战鼓开战印章呼吸金光 */
+@keyframes startBreath {
+  0%, 100% {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), 0 0 16px rgba(242, 202, 112, 0.3), inset 0 2px 4px rgba(255, 250, 224, 0.55);
+  }
+  50% {
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7), 0 0 34px rgba(255, 224, 136, 0.62), inset 0 2px 6px rgba(255, 252, 232, 0.75);
+  }
+}
+.start-breath {
+  animation: startBreath 2.4s ease-in-out infinite;
+}
+
+button:not(:disabled):active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* ==================== 开战书法战幕 ==================== */
+@keyframes introBannerLife {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.intro-banner-root {
+  animation: introBannerLife 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes introLineExpand {
+  0% { transform: scaleX(0); opacity: 0; }
+  16% { transform: scaleX(1); opacity: 1; }
+  80% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(0.92); opacity: 0; }
+}
+.intro-line {
+  transform-origin: center;
+  animation: introLineExpand 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes introPlateIn {
+  0% { transform: translateY(-10px) scale(0.96); opacity: 0; filter: blur(4px); }
+  12% { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
+  82% { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
+  100% { transform: translateY(-6px) scale(0.99); opacity: 0; filter: blur(2px); }
+}
+.intro-plate {
+  animation: introPlateIn 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes introDiamondPop {
+  0% { transform: scaleX(0.2); opacity: 0; }
+  18% { transform: scaleX(1); opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.intro-diamond {
+  animation: introDiamondPop 1.85s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astro-spin,
+  .astro-spin-rev,
+  .drum-ring-spin,
+  .upgrade-glow-2,
+  .upgrade-glow-3,
+  .title-aurora-a,
+  .title-aurora-b,
+  .start-breath {
+    animation: none !important;
+  }
+  .gold-float,
+  .toast-pop,
+  .bench-merge-pop,
+  .intro-banner-root,
+  .intro-line,
+  .intro-plate,
+  .intro-diamond {
+    animation-duration: 0.01ms !important;
+  }
+}

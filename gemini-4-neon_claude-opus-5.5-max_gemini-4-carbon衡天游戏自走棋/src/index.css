@@ -1,0 +1,373 @@
+@import "tailwindcss";
+@import "./styles/fonts.css";
+
+@theme {
+  --font-sans: "HengtianSans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "HengtianSerif", "Songti SC", "STSong", serif;
+}
+
+:root {
+  --ink: #080c12;
+  --slate: #101722;
+  --plate: #141c28;
+  --plate-hi: #1b2534;
+  --silver: #dbe4ee;
+  --silver-dim: #9aabbd;
+  --bronze: #d2a96a;
+  --bronze-dim: #8c6a3c;
+  --jade: #5fd3b1;
+  --cinnabar: #e2615a;
+  --azure: #6fb4ff;
+  --line: rgba(205, 218, 232, 0.14);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: var(--ink);
+    color: #eef3f8;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  button {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+/* —— 星仪铭板：暗刻丝纹渐变底 + 四角铭刻括号 + 顶缘微芒 —— */
+.hx-plate {
+  --c: rgba(214, 226, 238, 0.48);
+  --k: 10px;
+  position: relative;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--k) 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 1.5px var(--k) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--k) 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 1.5px var(--k) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--k) 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 1.5px var(--k) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--k) 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 1.5px var(--k) no-repeat,
+    linear-gradient(90deg, transparent 10%, var(--c) 50%, transparent 90%) top / 100% 1px no-repeat,
+    radial-gradient(ellipse at 50% 0%, rgba(220, 232, 246, 0.06), transparent 62%),
+    linear-gradient(180deg, rgba(26, 36, 50, 0.92), rgba(12, 18, 27, 0.95));
+  box-shadow:
+    inset 0 0 0 1px rgba(205, 218, 232, 0.09),
+    0 12px 30px rgba(0, 0, 0, 0.42);
+}
+
+/* —— 悬浮星匣：用于弹窗、模式切换菜单 —— */
+.hx-vault {
+  --c: rgba(226, 190, 130, 0.65);
+  --k: 16px;
+  position: relative;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--k) 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 2px var(--k) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--k) 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 2px var(--k) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--k) 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 2px var(--k) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--k) 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 2px var(--k) no-repeat,
+    linear-gradient(90deg, transparent 8%, rgba(226, 190, 130, 0.42) 50%, transparent 92%) top / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent 8%, rgba(205, 218, 232, 0.22) 50%, transparent 92%) bottom / 100% 1px no-repeat,
+    linear-gradient(180deg, rgba(22, 31, 44, 0.98) 0%, rgba(11, 16, 24, 0.99) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(205, 218, 232, 0.14),
+    0 34px 96px rgba(0, 0, 0, 0.88);
+}
+
+/* —— 轻薄雕刻横眉 —— */
+.hx-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hx-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(210, 169, 106, 0.4), rgba(205, 218, 232, 0.06));
+}
+.hx-plate-bronze {
+  --c: rgba(226, 186, 120, 0.6);
+}
+.hx-plate-jade {
+  --c: rgba(110, 226, 190, 0.55);
+}
+.hx-plate-cinnabar {
+  --c: rgba(240, 120, 110, 0.6);
+}
+
+/* —— 刻度分隔线 —— */
+.hx-ticks {
+  height: 6px;
+  background:
+    repeating-linear-gradient(90deg, rgba(205, 218, 232, 0.28) 0 1px, transparent 1px 8px) bottom / 100% 4px no-repeat,
+    linear-gradient(rgba(205, 218, 232, 0.2), rgba(205, 218, 232, 0.2)) bottom / 100% 1px no-repeat;
+}
+
+/* —— 小标题：左侧菱形 + 字距 —— */
+.hx-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #c3cfdb;
+}
+.hx-label::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--bronze);
+  box-shadow: 0 0 6px rgba(210, 169, 106, 0.7);
+}
+
+/* —— 切角金属按钮 —— */
+.hx-btn {
+  --cut: 7px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+.hx-btn:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+.hx-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+}
+.hx-btn:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.6) brightness(0.6);
+}
+.hx-btn-silver {
+  color: #0e141c;
+  background: linear-gradient(180deg, #f6f9fc 0%, #d3dce7 45%, #a7b4c4 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(60, 74, 92, 0.35);
+}
+.hx-btn-bronze {
+  color: #1b1307;
+  background: linear-gradient(180deg, #ffe2a8 0%, #e2b062 48%, #a8762f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 220, 0.9), inset 0 -2px 0 rgba(90, 56, 14, 0.45);
+}
+.hx-btn-azure {
+  color: #e8f4ff;
+  background: linear-gradient(180deg, #2f5d8e 0%, #22436a 55%, #16304d 100%);
+  box-shadow: inset 0 1px 0 rgba(170, 214, 255, 0.45), inset 0 0 0 1px rgba(111, 180, 255, 0.35);
+}
+.hx-btn-ember {
+  color: #fff0dc;
+  background: linear-gradient(180deg, #5b3b19 0%, #43290f 55%, #2f1d0b 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 214, 150, 0.4), inset 0 0 0 1px rgba(226, 176, 98, 0.45);
+}
+.hx-btn-ghost {
+  color: #d2dde8;
+  background: linear-gradient(180deg, rgba(36, 48, 64, 0.9), rgba(22, 30, 42, 0.9));
+  box-shadow: inset 0 0 0 1px rgba(205, 218, 232, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.hx-btn-ghost[data-active="true"] {
+  color: #10161e;
+  background: linear-gradient(180deg, #eef3f8, #c4cfdc);
+}
+.hx-btn-jade {
+  color: #062019;
+  background: linear-gradient(180deg, #b6f5dd 0%, #5fd3b1 50%, #2e9c7c 100%);
+  box-shadow: inset 0 1px 0 rgba(230, 255, 246, 0.9), inset 0 -2px 0 rgba(10, 70, 52, 0.4);
+}
+
+/* —— 键位铭牌 —— */
+.hx-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 3px;
+  color: inherit;
+  opacity: 0.8;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* —— 分段切换 —— */
+.hx-seg {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  background: rgba(8, 12, 18, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(205, 218, 232, 0.12);
+  border-radius: 6px;
+}
+.hx-seg > button {
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 4px;
+  color: #8fa1b3;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.hx-seg > button:hover {
+  color: #fff;
+}
+.hx-seg > button[data-active="true"] {
+  color: #0f151d;
+  background: linear-gradient(180deg, #eef3f8, #c2cddb);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+} /* end @layer components */
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(186, 200, 214, 0.25);
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes hx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hx-rise {
+  animation: hx-rise 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hx-pulse-gold {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 210, 120, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 14px 2px rgba(255, 210, 120, 0.55);
+  }
+}
+.hx-pulse-gold {
+  animation: hx-pulse-gold 1.4s ease-in-out infinite;
+}
+@keyframes hx-shine {
+  from {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+.hx-shine {
+  position: relative;
+  overflow: hidden;
+}
+.hx-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: hx-shine 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes hx-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hx-drop {
+  animation: hx-drop 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hx-card-morph {
+  0% {
+    transform: scaleX(1) scale(1);
+    filter: brightness(1);
+  }
+  42% {
+    transform: scaleX(0.08) scale(1.04);
+    filter: brightness(1.45);
+  }
+  100% {
+    transform: scaleX(1) scale(1);
+    filter: brightness(1);
+  }
+}
+.hx-card-morph {
+  animation: hx-card-morph 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes hx-gold-delta {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.95);
+  }
+}
+.hx-gold-delta {
+  animation: hx-gold-delta 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hx-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.hx-spin-slow {
+  animation: hx-spin-slow 72s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-rise,
+  .hx-drop,
+  .hx-card-morph,
+  .hx-gold-delta,
+  .hx-spin-slow,
+  .hx-pulse-gold,
+  .hx-shine::after {
+    animation: none !important;
+  }
+}
