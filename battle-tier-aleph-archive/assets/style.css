@@ -1,8 +1,10 @@
 /* ==========================================================================
    汪吧战力体系档案馆 · 纯静态样式
-   零外部依赖：无 CDN、无 Web Font、无网络请求
-   字体：系统字体栈（中文优先思源/微软雅黑/苹方，回退 sans-serif）
+   零外部依赖：无 CDN 或运行时网络字体请求
+   中文字体通过仓库共享的本地 showroom-fonts 离线字体包提供。
    ========================================================================== */
+
+@import url('../../showroom-fonts/fonts.css');
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -26,9 +28,9 @@
   --shadow: 0 1px 2px rgba(28, 25, 23, .05), 0 10px 30px rgba(28, 25, 23, .07);
   --radius: 14px;
   --head-bg: rgba(247, 244, 238, .92);
-  --serif: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif;
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
-  --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", "Courier New", monospace;
+  --serif: "Noto Serif SC", "Iowan Old Style", "Palatino Linotype", "Songti SC", "Source Han Serif SC", "SimSun", serif;
+  --sans: "Noto Sans SC", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", "Courier New", "Noto Sans SC", monospace;
 }
 
 [data-theme="dark"] {

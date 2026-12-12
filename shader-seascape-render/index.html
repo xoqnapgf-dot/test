@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-local-cjk-font="sans">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,6 +7,9 @@
 <title>从一条射线到一片海 — 实时着色器解构</title>
 <meta name="description" content="九个步骤，一段 WebGL 着色器，从零实时渲染海、云与夕阳。可拆解、可验证、可自由调参。">
 <link rel="stylesheet" href="assets/style.css">
+
+<link rel="stylesheet" href="../showroom-fonts/fonts.css">
+<style>html[data-local-cjk-font]{--font-sans:"Noto Sans SC",sans-serif;--default-font-family:"Noto Sans SC",sans-serif;--font-serif:"Noto Serif SC",serif}html[data-local-cjk-font="sans"] body{font-family:"Noto Sans SC",sans-serif !important}</style>
 </head>
 <body class="booting">
   <canvas id="stage" aria-label="实时渲染画面"></canvas>
