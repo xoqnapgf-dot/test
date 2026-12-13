@@ -13,6 +13,8 @@ import {
 import { FontEntry, FontLoadStatus } from '../types/font';
 import {
   getDisplayFontStack,
+  hasSpecimen,
+  loadExtraGlyphs,
   getFontStatus,
   requestFontLoad,
 } from '../utils/fontLoader';
@@ -89,6 +91,10 @@ export const FontDrawer: React.FC<FontDrawerProps> = ({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [font, hasPrev, hasNext, onClose, onPrev, onNext]);
+
+  useEffect(() => {
+    if (font && status === 'loaded') loadExtraGlyphs(font, draftText.trim());
+  }, [font, draftText, status]);
 
   if (!font) return null;
 
@@ -353,10 +359,10 @@ export const FontDrawer: React.FC<FontDrawerProps> = ({
                 )}
                 <span className="text-[11px]" style={{ color: 'var(--ink-muted)' }}>
                   {status === 'loaded'
-                    ? '字形已就绪'
+                    ? (hasSpecimen(font) ? '样张已内嵌 · 扩展字形需联网' : '在线字形已就绪')
                     : status === 'loading'
                       ? '字体加载中…'
-                      : '显示回退字形'}
+                      : '显示回退字形 · 需联网'}
                 </span>
               </div>
             </div>

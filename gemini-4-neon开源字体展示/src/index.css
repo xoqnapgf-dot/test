@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./local-fonts.css";
+@import "./specimens.css";
 
 :root {
   --paper: #f8f6f1;
@@ -18,9 +20,9 @@
   --jade-soft: rgba(45, 106, 79, 0.08);
   --amber: #8a5a19;
   --accent: var(--seal);
-  --font-ui: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
-  --font-editorial: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-ui: "Inter", "Noto Sans SC", "Script Labels", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Noto Serif SC", "Script Labels", "Songti SC", "STSong", Georgia, serif;
+  --font-mono: "JetBrains Mono", "Noto Sans SC", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .dark {

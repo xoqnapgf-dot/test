@@ -9,7 +9,7 @@ Each project is a fresh test: it is built from scratch, without reading earlier 
 
 ## Gallery and iPhone home-screen app
 
-The root [`index.html`](index.html) is the gallery. It lists 151 project folders and 11 standalone HTML works in [`standalone/`](standalone/), with search, category filters with live counts, sorting and links to the full works. Works open in the same tab, so the browser back button or supported system gesture returns to the gallery without covering the artwork.
+The root [`index.html`](index.html) is the gallery. It lists 157 project folders and 11 standalone HTML works in [`standalone/`](standalone/), with search, category filters with live counts, sorting and links to the full works. Works open in the same tab, so the browser back button or supported system gesture returns to the gallery without covering the artwork.
 
 **This is a public, unencrypted website.** Anyone with the URL or repository access can browse the works and the Suno data. Do not publish private content or credentials here. Making the repository private later does not necessarily make GitHub Pages private, and old public versions may remain in copies or caches.
 
@@ -168,3 +168,9 @@ GitHub Pages publishes `main:/` at <https://xoqnapgf-dot.github.io/test/>; chang
 | [`gemini-4-neon-xhigh后期序数小说/`](gemini-4-neon-xhigh后期序数小说/dist/index.html) | **回阶 · 一册长阶寻人记** — A search for a missing sister on an endless staircase, with cross-referenced mathematical notes and interactive diagrams. |
 | [`gemini-4-neon民国小说设定/`](gemini-4-neon民国小说设定/dist/index.html) | **京师地下声浪案卷 · 1910—1919** — Seven volumes of alternate-history hip-hop lore, with a dual-track timeline, 22 character dossiers, and interactive audio. |
 | [`gpt-6.2-sol-maX_FABLE5.2HIGHm民国小说设定/`](gpt-6.2-sol-maX_FABLE5.2HIGHm民国小说设定/dist/index.html) | **地下声档 · 民国异闻卷** — A searchable alternate-history sound archive with filterable chronology, playable evidence, and four beat battles. |
+| [`gemini-4-neon_claude-opus-5.5-max_gemini-4-carbon衡天游戏自走棋/`](gemini-4-neon_claude-opus-5.5-max_gemini-4-carbon衡天游戏自走棋/dist/index.html) | **衡天棋局 · 卡牌自走棋** — 在十格战场上布阵，观察孙悟空、至高王座、伊邪那岐和御兔实时交锋，也可翻阅 41 枚卡牌档案。 |
+| [`gemini-4-neon衡天自走棋游戏2/`](gemini-4-neon衡天自走棋游戏2/dist/index.html) | **衡天 · 弈册** — 在无格十阶天盘上排兵布阵，试用盘古、天师与四位一费棋子，查看 41 位角色的卡牌档案。 |
+| [`car-neon-后期序数小说/`](car-neon-后期序数小说/dist/index.html) | **底页 · 南廊账局退档抄手记事** — 跟着退档抄手走进南廊账局，从旧格、借签一路追到尽头的底页。七节正文后附序数解读。 |
+| [`claude-opus-55-neon后期序数小说/`](claude-opus-55-neon后期序数小说/dist/index.html) | **往前寄** — 汀在驿站写了十二年门牌，却找不到能把信寄给岚的地址。沿一条只往前去的路读十二章小说与数学附录。 |
+| [`gemini-4-neon开源字体展示/`](gemini-4-neon开源字体展示/dist/index.html) | **开源字帖 · 525 谱** — 用原创诗句比较中、英、日及多种文字的字体，支持筛选、收藏和自定义试排。475 款样张已内嵌，其余按需联网。 |
+| [`gemini-4-carbor序数大全/`](gemini-4-carbor序数大全/dist/index.html) | **第二数类星图 · 从 ω 到 ω₁** — 沿 67 个阶位浏览超限序数，翻阅八章核心定义，逐项对照数学公式、概念与注记。 |

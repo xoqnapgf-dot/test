@@ -34,10 +34,11 @@ before(async () => {
 });
 after(async () => { await browser?.close(); if (server) await new Promise(resolve => server.close(resolve)); });
 
-test('gallery opens directly and all 162 works link to real pages', async () => {
+test('gallery opens directly and all 168 works link to real pages', async () => {
   await page.goto(origin, {waitUntil:'load'});
+  await page.locator(".exhibit-card").first().waitFor();
   assert.equal(await page.locator('#gate').count(), 0);
-  assert.equal(await page.locator('.exhibit-card').count(), 162);
+  assert.equal(await page.locator('.exhibit-card').count(), 168);
   const links = await page.locator('.exhibit-card .full-link').evaluateAll(nodes => nodes.map(n => n.href));
   for (const link of links) {
     const result = await page.request.get(link);
@@ -133,4 +134,27 @@ test('AI cubes and the monkey app load and use ordinary browser back', async () 
   await page.locator('.exhibit-card').filter({hasText:'无限猴子'}).locator('.full-link').click();
   assert.ok(await page.evaluate(() => localStorage.getItem('infinite-monkey-lab.state.v1')));
   await backToGallery();
+});
+
+test('embedded type specimens decode without external font services', async () => {
+  const specimen = await browser.newPage();
+  try {
+    await specimen.route('https://**', route => route.abort());
+    await specimen.goto(`${origin}/gemini-4-neon开源字体展示/dist/index.html`);
+    await specimen.locator('#font-zh-1').waitFor();
+    const result = await specimen.evaluate(async () => {
+      const faces = [...document.fonts].filter(face => face.family.startsWith('Specimen-'));
+      const decoded = await Promise.allSettled(faces.map(face => face.load()));
+      return {
+        families: new Set(faces.map(face => face.family)).size,
+        failed: faces.filter((_, i) => decoded[i].status === 'rejected').map(face => face.family),
+        first: getComputedStyle(document.querySelector('#font-zh-1 .specimen-text')).fontFamily,
+      };
+    });
+    assert.ok(result.families >= 475);
+    assert.deepEqual(result.failed, []);
+    assert.match(result.first, /^Specimen-zh-1,/);
+  } finally {
+    await specimen.close();
+  }
 });

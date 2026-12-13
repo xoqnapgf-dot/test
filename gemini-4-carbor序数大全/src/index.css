@@ -1,5 +1,11 @@
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
+@import "./local-fonts.css";
+
+@theme {
+  --font-sans: "Noto Sans SC", system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Noto Sans SC", serif;
+}
 
 :root {
   --bg-canvas: #f7f4ec;
@@ -115,7 +121,7 @@ body {
 }
 
 .font-mono-code {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+  font-family: "JetBrains Mono", "Noto Sans SC", ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, monospace;
 }
 

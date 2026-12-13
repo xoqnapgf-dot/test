@@ -1,8 +1,6 @@
+import { specimenCss as gfCss } from '../utils/fontSource';
 import { FontEntry, JpCategory } from '../types/font';
 import { JAPANESE_CREATIVE_ADDITIONS } from './creativeExtra';
-
-const gfCss = (family: string) =>
-  `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}&display=swap`;
 
 const gfPage = (family: string) =>
   `https://fonts.google.com/specimen/${family.replace(/\s+/g, '+')}`;

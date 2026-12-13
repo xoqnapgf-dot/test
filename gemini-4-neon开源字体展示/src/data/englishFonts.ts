@@ -1,12 +1,6 @@
+import { specimenCss as gfCss } from '../utils/fontSource';
 import { FontEntry } from '../types/font';
 import { ENGLISH_CREATIVE_ADDITIONS } from './creativeExtra';
-
-const gfCss = (family: string, weight?: number) => {
-  const encoded = encodeURIComponent(family);
-  return weight && weight !== 400
-    ? `https://fonts.googleapis.com/css2?family=${encoded}:wght@${weight}&display=swap`
-    : `https://fonts.googleapis.com/css2?family=${encoded}&display=swap`;
-};
 
 const gfPage = (family: string) =>
   `https://fonts.google.com/specimen/${family.replace(/\s+/g, '+')}`;
