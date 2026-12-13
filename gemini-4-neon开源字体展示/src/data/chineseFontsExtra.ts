@@ -1,3 +1,4 @@
+import { specimenCss as gfCss } from '../utils/fontSource';
 import { FontEntry, ZhCategory } from '../types/font';
 
 type ChineseScript = 'zh-Hans' | 'zh-Hant';
@@ -38,9 +39,6 @@ function zsft(
     note,
   };
 }
-
-const gfCss = (family: string) =>
-  `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}&display=swap`;
 
 const gfPage = (family: string) =>
   `https://fonts.google.com/specimen/${family.replace(/\s+/g, '+')}`;

@@ -3,7 +3,7 @@
 
 @theme {
   --font-sans: "HengtianSans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --font-serif: "HengtianSerif", "Songti SC", "STSong", serif;
+  --font-serif: "HengtianSerif", "HengtianSans", "Songti SC", "STSong", serif;
 }
 
 :root {

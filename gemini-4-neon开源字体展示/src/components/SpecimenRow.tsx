@@ -3,6 +3,8 @@ import { ArrowUpRight, Bookmark, Check, Copy, Maximize2 } from 'lucide-react';
 import { FontEntry, FontLoadStatus, ViewMode } from '../types/font';
 import {
   getDisplayFontStack,
+  hasSpecimen,
+  loadExtraGlyphs,
   getFontStatus,
   requestFontLoad,
 } from '../utils/fontLoader';
@@ -76,6 +78,10 @@ export const SpecimenRow: React.FC<SpecimenRowProps> = React.memo(
         if (cancelPending) cancelPending();
       };
     }, [font]);
+
+    useEffect(() => {
+      if (status === 'loaded' && isCustom) loadExtraGlyphs(font, displayText);
+    }, [font, displayText, isCustom, status]);
 
     const handleCopyUrl = async (e: React.MouseEvent) => {
       e.stopPropagation();
@@ -251,12 +257,12 @@ export const SpecimenRow: React.FC<SpecimenRowProps> = React.memo(
               />
               <span className="hidden sm:inline">
                 {status === 'loaded'
-                  ? '已载入'
+                  ? (hasSpecimen(font) ? '已内嵌' : '在线载入')
                   : status === 'loading'
                     ? '载入中'
                     : status === 'fallback'
-                      ? '重试'
-                      : '待载入'}
+                      ? '回退 · 重试'
+                      : (hasSpecimen(font) ? '待载入' : '需联网')}
               </span>
             </button>
 
@@ -296,7 +302,7 @@ export const SpecimenRow: React.FC<SpecimenRowProps> = React.memo(
             dir={meta.direction}
             className="specimen-text m-0 break-words"
             style={{
-              fontFamily: getDisplayFontStack(font),
+              fontFamily: status === 'idle' ? 'var(--font-ui)' : getDisplayFontStack(font),
               fontWeight: font.fontWeight,
               fontStyle: font.fontStyle ?? 'normal',
               fontSize: `clamp(19px, ${isGallery ? 5 : 4.3}vw, ${effectiveSize}px)`,

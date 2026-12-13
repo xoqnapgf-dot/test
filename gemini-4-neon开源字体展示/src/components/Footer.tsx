@@ -24,11 +24,7 @@ export const Footer: React.FC<FooterProps> = ({
           <p style={{ color: 'var(--ink-secondary)' }}>
             致敬所有开源与公益字体创作者。本站 {totalCount}{' '}
             款字体共配 {totalCount}{' '}
-            首独立创作的诗句（中文对句、日文俳句、各语种原文短诗）；在线字形由{' '}
-            <span style={{ fontFamily: 'var(--font-mono)' }}>Google Fonts</span>、
-            <span style={{ fontFamily: 'var(--font-mono)' }}>ZeoSeven Fonts</span>、
-            <span style={{ fontFamily: 'var(--font-mono)' }}>@chinese-fonts</span> 与{' '}
-            <span style={{ fontFamily: 'var(--font-mono)' }}>cn-fontsource</span> 按需提供。
+            首独立创作的诗句（中文对句、日文俳句、各语种原文短诗）。已内嵌的样张无需联网。标注「需联网」的字体及自定义试排中未内嵌的字符按需从原字体服务加载，缺字时将显示备用字形。
           </p>
           <p style={{ color: 'var(--ink-muted)' }}>
             日文与其他复杂文字排印提示：同一字体中的汉字、假名、声调符号往往来自不同字形传统，混排时请留意字面大小、笔画粗细与整体灰度是否协调；泰文、高棉文、天城文等带有上下叠置符号的文种，请预留更宽的行高。

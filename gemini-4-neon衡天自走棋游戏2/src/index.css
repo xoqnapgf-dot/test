@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @import "./styles/fonts.css";
 
+@theme {
+  --font-sans: "Noto Sans SC", system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Noto Sans SC", serif;
+}
+
 @layer base {
   html {
     font-size: 16px;

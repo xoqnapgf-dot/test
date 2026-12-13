@@ -61,6 +61,7 @@ function injectStylesheet(cssUrl: string, fontId: string): Promise<boolean> {
     link.dataset.specimenUrl = cssUrl;
 
     const timer = window.setTimeout(() => {
+      link.remove();
       resolve(false);
     }, LOAD_TIMEOUT_MS);
 
@@ -72,6 +73,7 @@ function injectStylesheet(cssUrl: string, fontId: string): Promise<boolean> {
 
     link.onerror = () => {
       window.clearTimeout(timer);
+      link.remove();
       resolve(false);
     };
 
@@ -80,49 +82,29 @@ function injectStylesheet(cssUrl: string, fontId: string): Promise<boolean> {
 }
 
 async function executeFontLoad(font: FontEntry, sampleText: string): Promise<FontLoadStatus> {
-  const ok = await injectStylesheet(font.cssUrl, font.id);
-  if (!ok) {
-    statusCache.set(font.id, 'fallback');
-    notify();
-    return 'fallback';
-  }
-
+  const embedded = hasSpecimen(font);
+  const family = embedded ? `Specimen-${font.id}` : font.fontFamily;
+  let status: FontLoadStatus = 'fallback';
+  let timer: number | undefined;
   try {
-    if (typeof document !== 'undefined' && 'fonts' in document) {
-      const textToLoad = (sampleText || font.poem).slice(0, 24);
-      const spec = `${font.fontStyle ?? 'normal'} ${font.fontWeight} 32px "${font.fontFamily}"`;
-
-      const loaded = await Promise.race<FontFace[] | null>([
-        document.fonts.load(spec, textToLoad),
-        new Promise<null>((resolve) => window.setTimeout(() => resolve(null), LOAD_TIMEOUT_MS)),
+    if (embedded || await injectStylesheet(font.cssUrl, font.id)) {
+      const spec = `${font.fontStyle ?? 'normal'} ${font.fontWeight} 32px "${family}"`;
+      const faces = await Promise.race([
+        document.fonts.load(spec, sampleText || font.poem),
+        new Promise<null>(resolve => {
+          timer = window.setTimeout(() => resolve(null), LOAD_TIMEOUT_MS);
+        }),
       ]);
-
-      if (loaded && loaded.length > 0) {
-        statusCache.set(font.id, 'loaded');
-        notify();
-        return 'loaded';
-      }
-
-      // Check if browser already marked matching FontFace as loaded
-      const alreadyLoaded = Array.from(document.fonts).some(
-        (ff) =>
-          ff.family.replace(/^["']|["']$/g, '') === font.fontFamily &&
-          ff.status === 'loaded'
-      );
-      const finalStatus: FontLoadStatus = alreadyLoaded ? 'loaded' : 'fallback';
-      statusCache.set(font.id, finalStatus);
-      notify();
-      return finalStatus;
+      if (faces?.length) status = 'loaded';
     }
-
-    statusCache.set(font.id, 'loaded');
-    notify();
-    return 'loaded';
   } catch {
-    statusCache.set(font.id, 'fallback');
-    notify();
-    return 'fallback';
+    // An invalid font or a blocked host must not count as a loaded specimen.
+  } finally {
+    window.clearTimeout(timer);
   }
+  statusCache.set(font.id, status);
+  notify();
+  return status;
 }
 
 function drainQueue() {
@@ -210,6 +192,19 @@ export function requestFontLoad(
   };
 }
 
+// Each poem uses a private alias so UI fonts and online fonts cannot mask a missing file.
+const embeddedFamilies = new Set(Array.from(document.fonts, face => face.family.replace(/^["']|["']$/g, '')));
+
+export function hasSpecimen(font: FontEntry): boolean {
+  return embeddedFamilies.has(`Specimen-${font.id}`);
+}
+
+export function loadExtraGlyphs(font: FontEntry, text: string): void {
+  if (!hasSpecimen(font) || !text || text === font.poem) return;
+  // Let the browser select only needed unicode ranges, after the local face.
+  void injectStylesheet(font.cssUrl, font.id);
+}
+
 export function getDisplayFontStack(font: FontEntry): string {
   const fallbackMap: Record<FontEntry['fallbackStack'], string> = {
     serif: '"Songti SC", "STSong", "Noto Serif SC", Georgia, serif',
@@ -217,5 +212,5 @@ export function getDisplayFontStack(font: FontEntry): string {
     cursive: '"Kaiti SC", "STKaiti", "KaiTi", Georgia, serif',
     monospace: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
   };
-  return `"${font.fontFamily}", ${fallbackMap[font.fallbackStack]}`;
+  return `"Specimen-${font.id}", "${font.fontFamily}", ${fallbackMap[font.fallbackStack]}, "Noto Sans SC", "Script Labels"`;
 }
