@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@fontsource/barlow-condensed/latin-700.css";
+
+:root {
+  color-scheme: dark;
+  font-family: "IBM Plex Mono", monospace;
+  color: #f8f5ee;
+  background: #080808;
+  font-synthesis: none;
+  --red: #ff281b;
+  --inset: clamp(21px, 3.48vw, 88px);
+  --bottom: clamp(16px, 3.52vh, 60px);
+  --edge: max(var(--inset), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+body { overflow: hidden; }
+button, input { -webkit-tap-highlight-color: transparent; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+.theater {
+  height: 100vh;
+  height: 100dvh;
+  background-color: #080808;
+}
+
+.picture {
+  touch-action: manipulation;
+}
+
+.picture:empty::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  width: min(104vh, 100vw);
+  background: #ec1b10 var(--print) center / contain no-repeat;
+  background-blend-mode: multiply;
+}
+
+.picture canvas {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, #030303e0, #0505054f 10%, transparent 16%, transparent 86%, #03030359 100%);
+}
+
+.motto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  gap: 1em;
+  opacity: 0;
+  pointer-events: none;
+  font: 700 clamp(12px, min(1.83vh, 1.45vw), 25px) / 1 "Barlow Condensed", sans-serif;
+  white-space: nowrap;
+  letter-spacing: .31em;
+  word-spacing: .12em;
+  text-shadow: 0 1px 3px #000, 0 1px 12px #000;
+}
+
+.motto svg { width: .94em; height: .94em; color: var(--red); margin-left: -.31em; }
+.motto.reversed svg { color: #12100a; }
+.motto.reversed ~ .mast .wave i { background-color: #110c09; }
+.motto.reversed ~ .mast .signature img { filter: brightness(.07); }
+
+.mast, .transport {
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  transition: opacity 350ms ease, transform 350ms ease;
+}
+
+.immersive, .immersive * { cursor: none; }
+.immersive .mast, .immersive .transport { opacity: 0; pointer-events: none; }
+.immersive .mast { transform: translateY(-7px); }
+.immersive .transport { transform: translateY(7px); }
+
+.mast { top: max(clamp(20px, 4.1vh, 62px), env(safe-area-inset-top)); }
+
+.signature {
+  margin-left: -.245em;
+  font-size: clamp(20px, min(1.64vw, 2.9vh), 34px);
+  gap: .22em;
+}
+
+.signature img { width: 2.24em; height: 2.24em; }
+.signature svg { width: 4.21em; height: auto; }
+
+.sound {
+  gap: 1.1em;
+  font-size: clamp(12px, .92vw, 17px);
+  font-weight: 500;
+  letter-spacing: .06em;
+  line-height: 1;
+  transition: color .2s;
+}
+
+.wave { gap: .18em; height: 1.85em; }
+.wave i { width: .16em; min-width: 2px; background-color: var(--red); }
+.wave.live i { animation: beat .6s ease-in-out infinite alternate; }
+@keyframes beat {
+  0% { transform: scaleY(.25); }
+  40% { transform: scaleY(1.14); }
+  65% { transform: scaleY(.44); }
+  100% { transform: scaleY(1.05); }
+}
+
+.transport {
+  bottom: max(var(--bottom), env(safe-area-inset-bottom));
+  gap: clamp(14px, 1.74vw, 45px);
+  font-size: clamp(12px, .95vw, 17px);
+  font-weight: 500;
+}
+
+.tool {
+  height: 44px;
+  width: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-inline: -11px;
+  transition: color .18s, transform .2s;
+}
+
+.tool svg {
+  width: clamp(20px, 1.57vw, 26px);
+  height: auto;
+}
+
+.play svg { width: clamp(23px, 1.78vw, 30px); }
+.tool:active { transform: scale(.86); }
+.save[aria-expanded="true"] { color: var(--red); }
+
+.downloads {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: -11px;
+  min-width: 15em;
+  background-color: #0b0b0bfa;
+  border: 1px solid #ffffff38;
+  animation: lift .18s ease-out;
+}
+
+.downloads a {
+  display: flex;
+  min-height: 44px;
+  justify-content: space-between;
+  align-items: center;
+  padding: .9em 1.2em;
+  font-size: max(12px, .92em);
+  letter-spacing: .08em;
+}
+
+.downloads a + a { border-top: 1px solid #ffffff21; }
+.downloads a span { color: #ff493c; }
+.downloads a:is(:hover, :focus-visible) { background-color: #272726; }
+
+@keyframes lift {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (hover: hover) {
+  .sound:hover, .tool:hover { color: var(--red); }
+  .rewind:hover svg { transform: rotate(-44deg); }
+  .expand:hover svg { transform: scale(1.15); }
+  .tool svg { transition: transform .32s cubic-bezier(.2,.74,.3,1); }
+}
+
+.readout { gap: .65em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.duration { color: #a6a49e; }
+.divider { width: 1px; height: .95em; background: #706f6b; transform: skewX(-19deg); }
+
+.track {
+  --played: 0%;
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  height: 42px;
+  background: linear-gradient(to right, var(--red) var(--played), #efede766 var(--played)) center / 100% 2px no-repeat;
+  touch-action: none;
+}
+
+.track::-webkit-slider-thumb {
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 100%;
+  background-color: var(--red);
+  transition: transform .15s;
+}
+
+.track::-moz-range-thumb {
+  border: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 100%;
+  background-color: var(--red);
+  transition: transform .15s;
+}
+
+.track:is(:hover, :active)::-webkit-slider-thumb { transform: scale(1.46); }
+.track:is(:hover, :active)::-moz-range-thumb { transform: scale(1.46); }
+
+@media (max-aspect-ratio: 98/100) {
+  .motto { font-size: clamp(13px, min(3.16vw, 1.94vh), 20px); letter-spacing: .27em; }
+}
+
+@media (max-width: 640px) {
+  .mast { top: max(17px, env(safe-area-inset-top)); }
+  .signature { font-size: clamp(16px, 4.3vw, 21px); }
+  .sound { font-size: 11px; gap: 10px; }
+  .wave { height: 18px; gap: 2px; }
+  .transport { bottom: max(15px, env(safe-area-inset-bottom)); gap: 15px; font-size: 11px; }
+  .tool svg { width: 19px; }
+  .play svg { width: 22px; }
+  .tool { width: 36px; margin-inline: -8px; }
+  .readout { gap: .53em; }
+}
+
+@media (max-width: 365px) {
+  .duration, .divider { display: none; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .signature { font-size: 15px; }
+  .mast { top: max(5px, env(safe-area-inset-top)); }
+  .transport { bottom: max(4px, env(safe-area-inset-bottom)); font-size: 11px; }
+  .motto { font-size: max(9px, 1.96vh); letter-spacing: .2em; gap: .68em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important; transition: none !important; }
+}
